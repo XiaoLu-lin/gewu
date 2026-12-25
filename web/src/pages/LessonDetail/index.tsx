@@ -15,7 +15,7 @@ export function LessonDetail() {
   const badgeVariant = lesson.grade === 'pri' ? 'pri' : lesson.grade === 'hi' ? 'hi' : 'mid'
 
   return (
-    <div className="mx-auto w-full max-w-5xl px-5 pb-16">
+    <div className="mx-auto w-full max-w-6xl px-5 pb-16">
       <div className="animate-rise py-6">
         <Button asChild variant="ghost" size="sm" className="-ml-2">
           <Link to="/">
@@ -44,9 +44,9 @@ export function LessonDetail() {
         {lesson.hook}
       </div>
 
-      {/* 实验台 */}
+      {/* 实验台：课堂演示主角，全宽呈现 */}
       <section
-        className="animate-rise mb-8 rounded-2xl border border-border bg-muted/25 p-4 sm:p-6"
+        className="animate-rise mb-10 rounded-2xl border border-border bg-muted/25 p-4 sm:p-6"
         style={{ animationDelay: '160ms' }}
       >
         <div className="mb-4 flex items-center justify-between">
@@ -56,41 +56,40 @@ export function LessonDetail() {
         <LessonExperiment lesson={lesson} />
       </section>
 
-      <div className="grid items-start gap-6 lg:grid-cols-[1.3fr_1fr]">
-        {/* 分步拆解 */}
-        {lesson.steps && (
-          <section className="animate-rise" style={{ animationDelay: '240ms' }}>
-            <h2 className="mb-3 text-[15px] font-semibold">一步步拆开看</h2>
-            <div className="space-y-2.5">
-              {lesson.steps.map((step, i) => (
-                <details
-                  key={step.title}
-                  open={i === 0}
-                  className="group rounded-xl border border-border bg-card px-4 py-3 shadow-sm transition-colors open:border-primary/30"
-                >
-                  <summary className="flex cursor-pointer list-none items-center gap-3 text-sm font-medium select-none [&::-webkit-details-marker]:hidden">
-                    <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-primary/10 font-mono text-xs font-semibold text-primary">
-                      {i + 1}
-                    </span>
-                    {step.title}
-                    <span className="ml-auto text-text-3 transition-transform group-open:rotate-90">›</span>
-                  </summary>
-                  <p className="mt-2 pl-9 text-sm leading-6 text-text-2">{step.body}</p>
-                </details>
-              ))}
-            </div>
-          </section>
-        )}
+      {/* 分步拆解：两列卡片，全部摊开，方便逐条讲解 */}
+      {lesson.steps && lesson.steps.length > 0 && (
+        <section className="animate-rise mb-10" style={{ animationDelay: '240ms' }}>
+          <h2 className="mb-3 text-[15px] font-semibold">一步步拆开看</h2>
+          <div className="grid gap-3 md:grid-cols-2">
+            {lesson.steps.map((step, i) => (
+              <div key={step.title} className="rounded-xl border border-border bg-card px-4 py-3.5 shadow-sm">
+                <div className="flex items-center gap-3 text-sm font-medium">
+                  <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-primary/10 font-mono text-xs font-semibold text-primary">
+                    {i + 1}
+                  </span>
+                  {step.title}
+                </div>
+                <p className="mt-2 pl-9 text-sm leading-6 text-text-2">{step.body}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
-        {/* 随堂小测：课堂提问用，答完即反馈，不记录 */}
-        {lesson.quizzes && lesson.quizzes.length > 0 && (
-          <section className="animate-rise space-y-4 lg:sticky lg:top-20" style={{ animationDelay: '320ms' }}>
+      {/* 随堂小测：并排网格，课堂提问用，答完即反馈，不记录 */}
+      {lesson.quizzes && lesson.quizzes.length > 0 && (
+        <section className="animate-rise" style={{ animationDelay: '320ms' }}>
+          <div className="mb-3 flex items-baseline justify-between">
+            <h2 className="text-[15px] font-semibold">随堂小测</h2>
+            <span className="text-xs text-text-3">先让学生说结论，再点「检查答案」</span>
+          </div>
+          <div className="grid items-start gap-4 md:grid-cols-2 lg:grid-cols-3">
             {lesson.quizzes.map((quiz, i) => (
               <QuizCard key={quiz.id} quiz={quiz} order={{ index: i + 1, total: lesson.quizzes!.length }} />
             ))}
-          </section>
-        )}
-      </div>
+          </div>
+        </section>
+      )}
     </div>
   )
 }
