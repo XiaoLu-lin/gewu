@@ -1,0 +1,215 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * 格物品牌主题（Notion 设计系统移植版，仅改 token，不动组件与交互）：
+ * 参考 awesome-design-md/design-md/notion/DESIGN.md（MIT）：
+ * - 页面底：纯白 canvas #FFFFFF，次级分区暖灰 #F6F5F4；
+ * - 主色：Notion 紫 #5645D4（按下 #4534B3 / 深 #3A2A99）；
+ * - 文本：暖炭 #37352F 主文、Slate #5D5B54 次文、Stone #A4A097 三级；
+ * - 学段色：小学哑橙 #DD5B00 / 初中品牌紫 / 高中青 #2A9D99，配粉彩卡片底；
+ * - 描边：暖 hairline #E5E3DF；字体：系统无衬线（Inter 观感）。
+ * token 命名与 shadcn 对齐，项目专有 token 以 --gw-* 前缀。
+ */
+:root {
+  --radius: 16px;
+
+  --background: #ffffff;
+  --foreground: #37352f;
+  --card: #ffffff;
+  --card-foreground: #37352f;
+  --popover: #ffffff;
+  --popover-foreground: #37352f;
+
+  --primary: #5645d4;
+  --primary-foreground: #ffffff;
+  --secondary: #e6e0f5;
+  --secondary-foreground: #3a2a99;
+  --muted: #f6f5f4;
+  --muted-foreground: #787671;
+  --accent: #e6e0f5;
+  --accent-foreground: #3a2a99;
+
+  --destructive: #e03131;
+  --success: #1aae39;
+
+  --border: #e5e3df;
+  --input: #c8c4be;
+  --ring: #5645d4;
+
+  /* 学段色：小学哑橙、初中品牌紫（同 primary）、高中青，Notion 粉彩软底 */
+  --gw-coral: #dd5b00;
+  --gw-coral-soft: #ffe8d4;
+  --gw-grape: #5645d4;
+  --gw-grape-soft: #e6e0f5;
+  --gw-teal: #2a9d99;
+  --gw-teal-soft: #d9f3e1;
+  --gw-amber: #0075de;
+
+  /* 文本梯度（次级 / 三级） */
+  --text-2: #5d5b54;
+  --text-3: #a4a097;
+}
+
+.dark {
+  --background: #0f1117;
+  --foreground: #e8e6e3;
+  --card: #1a1d24;
+  --card-foreground: #e8e6e3;
+  --popover: #1a1d24;
+  --popover-foreground: #e8e6e3;
+
+  --primary: #8b7ce8;
+  --primary-foreground: #0f1117;
+  --secondary: #26233a;
+  --secondary-foreground: #d6ccf8;
+  --muted: #1c1e23;
+  --muted-foreground: #9b9891;
+  --accent: #26233a;
+  --accent-foreground: #d6ccf8;
+
+  --destructive: #f2555a;
+  --success: #4cd88a;
+
+  --border: #2b2e36;
+  --input: #3a3e48;
+  --ring: #8b7ce8;
+
+  --gw-coral: #e8814d;
+  --gw-coral-soft: #3a2a1c;
+  --gw-grape: #8b7ce8;
+  --gw-grape-soft: #26233a;
+  --gw-teal: #45b8b3;
+  --gw-teal-soft: #16302e;
+  --gw-amber: #4d9fef;
+
+  --text-2: #c3c0ba;
+  --text-3: #8a877f;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-gw-coral: var(--gw-coral);
+  --color-gw-coral-soft: var(--gw-coral-soft);
+  --color-gw-grape: var(--gw-grape);
+  --color-gw-grape-soft: var(--gw-grape-soft);
+  --color-gw-teal: var(--gw-teal);
+  --color-gw-teal-soft: var(--gw-teal-soft);
+  --color-gw-amber: var(--gw-amber);
+  --color-text-2: var(--text-2);
+  --color-text-3: var(--text-3);
+
+  --radius-sm: calc(var(--radius) - 8px);
+  --radius-md: calc(var(--radius) - 4px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 8px);
+
+  /* mathlearn 同款系统无衬线栈 */
+  --font-display: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Segoe UI", system-ui, sans-serif;
+
+  --ease-gw: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@theme {
+  --animate-rise: rise 0.55s cubic-bezier(0.23, 1, 0.32, 1) backwards;
+  --animate-bump: bump 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  --animate-pop: pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  --animate-shake: shake 0.35s ease;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+  }
+  @keyframes bump {
+    0% {
+      transform: scale(1);
+    }
+    45% {
+      transform: scale(1.12);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+  @keyframes pop {
+    0% {
+      opacity: 0;
+      transform: scale(0.6);
+    }
+    60% {
+      transform: scale(1.08);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  @keyframes shake {
+    0%,
+    100% {
+      transform: translateX(0);
+    }
+    25% {
+      transform: translateX(-5px);
+    }
+    50% {
+      transform: translateX(5px);
+    }
+    75% {
+      transform: translateX(-3px);
+    }
+  }
+}
+
+/* hero 底纹：mathlearn 同款极淡数学符号水印（√ π ∑ ∞ ∠ α，5% 蓝） */
+@utility bg-paper-dots {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='170'%3E%3Cg font-family='Georgia,serif' fill='%235645D4' fill-opacity='0.05'%3E%3Ctext x='22' y='62' font-size='38'%3E%26%23960;%3C/text%3E%3Ctext x='128' y='102' font-size='30' transform='rotate(-12 128 102)'%3E%26%238730;%3C/text%3E%3Ctext x='216' y='48' font-size='32'%3E%26%238721;%3C/text%3E%3Ctext x='66' y='148' font-size='28'%3E%26%238734;%3C/text%3E%3Ctext x='176' y='150' font-size='30' transform='rotate(9 176 150)'%3E%26%238736;%3C/text%3E%3Ctext x='262' y='118' font-size='24'%3E%26%23916;%3C/text%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* 标题渐变字：Notion 紫三段 */
+@utility text-gw-gradient {
+  background: linear-gradient(100deg, #7b3ff2 10%, #5645d4 55%, #3a2a99 92%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "tnum" on;
+  }
+  ::selection {
+    background: rgba(86, 69, 212, 0.18);
+  }
+}
