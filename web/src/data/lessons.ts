@@ -40,6 +40,19 @@ export interface LessonStep {
   body: string
 }
 
+/** 板书公式卡：公式 + 名称 + 一句难点点拨。 */
+export interface Formula {
+  expr: string
+  name: string
+  tip: string
+}
+
+/** 每个知识点的公式清单与高频易错点。 */
+export interface LessonInsight {
+  formulas: Formula[]
+  pitfall: string
+}
+
 export interface Lesson {
   id: string
   grade: GradeId
@@ -881,6 +894,165 @@ export const LESSONS: Lesson[] = [
     ],
   },
 ]
+
+/** 公式速查与易错点：按知识点 id 索引，详情页「公式与难点」板块使用。 */
+export const LESSON_INSIGHTS: Record<string, LessonInsight> = {
+  // ---------- 小学 ----------
+  'number-detective': {
+    formulas: [
+      { expr: '左边 < 0 < 右边', name: '大小法则', tip: '越往右数越大，数轴就是一把"横放的直尺"。' },
+      { expr: '右移加、左移减', name: '轴上加减', tip: '从起点出发：加 3 向右跳 3 格，减 3 向左跳 3 格。' },
+    ],
+    pitfall: '负数比较最容易反直觉：−5 在 −3 左边，所以 −5 < −3——"数字部分"大的反而小。',
+  },
+  'shape-mirror': {
+    formulas: [
+      { expr: '对应点连线被对称轴垂直平分', name: '镜像性质', tip: '每个点与它的像到对称轴的距离相等。' },
+      { expr: '形状大小不变，只左右调换', name: '翻折不变性', tip: '对称的两个图形全等，但朝向是反的。' },
+    ],
+    pitfall: '画对称图形时"数格子"别目测：对应点到轴的距离必须一格一格数出来，这是失分重灾区。',
+  },
+  'fraction-cake': {
+    formulas: [
+      { expr: 'a/b = a ÷ b', name: '分数即除法', tip: '3/4 就是把 3 块蛋糕平均分给 4 个人。' },
+      { expr: '同分母：分子相加减', name: '加减法则', tip: '分母不变——每块的大小没变，变的只是块数。' },
+      { expr: '分子分母同乘除，值不变', name: '基本性质', tip: '2/3 = 4/6 = 6/9：切得更细，蛋糕没变多。' },
+    ],
+    pitfall: '通分时分母千万别相加：1/2 + 1/3 = 5/6，不是 2/5——"分母加分母"是最经典的错误。',
+  },
+  'circle-area': {
+    formulas: [
+      { expr: 'C = 2πr', name: '周长公式', tip: '滚一圈，长度约等于 3.14 个直径。' },
+      { expr: 'S = πr²', name: '面积公式', tip: '切拼成近似长方形：长 = πr、宽 = r，面积就是 πr × r。' },
+    ],
+    pitfall: 'r² 不是 2r：半径 3 时 3² = 9，而 2×3 = 6，算错一处整题全错。',
+  },
+  'decimal-point': {
+    formulas: [
+      { expr: '×10 → 点右移 1 位', name: '扩大规律', tip: '×100 移 2 位、×1000 移 3 位。' },
+      { expr: '÷10 → 点左移 1 位', name: '缩小规律', tip: '位数不够时前面补 0 占位。' },
+    ],
+    pitfall: '左移忘补 0 就差十倍：4.2 ÷ 100 = 0.042，不是 0.42。',
+  },
+  'parallelogram-cut': {
+    formulas: [
+      { expr: 'S = 底 × 高', name: '面积公式', tip: '剪拼成长方形：底变长、高变宽，面积一分不少。' },
+      { expr: '高 ⊥ 对应的底', name: '底高对应', tip: '同一个平行四边形有两组底高，乘出来面积相同。' },
+    ],
+    pitfall: '把斜边当"高"是最大陷阱：底乘斜边算不出面积，高必须是垂直的那段。',
+  },
+  'cylinder-cone': {
+    formulas: [
+      { expr: 'V柱 = πr²h', name: '圆柱体积', tip: '底面积 × 高：一层层圆片摞起来。' },
+      { expr: 'V锥 = ⅓πr²h', name: '圆锥体积', tip: '实验里倒 3 次才装满——正好是等底等高圆柱的三分之一。' },
+    ],
+    pitfall: '忘乘 ⅓ 是最高频错误；而且"锥 = 柱的 1/3"只在等底等高时成立，底或高不同就不成立。',
+  },
+  'meeting-problem': {
+    formulas: [
+      { expr: '相遇时间 = 总路程 ÷ 速度和', name: '相遇公式', tip: '两人每过 1 分钟共同缩短 (v₁ + v₂) 的距离。' },
+      { expr: '甲走的路 + 乙走的路 = 总路程', name: '路程关系', tip: '相遇那一刻，两段路正好拼满全程。' },
+    ],
+    pitfall: '总路程除以一个人的速度，算出来是"他走完全程"的时间，不是相遇时间。',
+  },
+  'three-view': {
+    formulas: [
+      { expr: '主视看长高、俯视看长宽、左视看宽高', name: '三视口诀', tip: '每个视图只反映物体的两个方向。' },
+      { expr: '长对正、高平齐、宽相等', name: '投影规律', tip: '三个图之间按这三句话互相对位。' },
+    ],
+    pitfall: '俯视图的"上下边"对应物体的"前后"，脑补翻转时方向最容易搞反。',
+  },
+  'op-laws': {
+    formulas: [
+      { expr: 'a+b = b+a；(a+b)+c = a+(b+c)', name: '交换律 + 结合律', tip: '先凑整十再算，又快又准。' },
+      { expr: '(a+b)×c = a×c + b×c', name: '乘法分配律', tip: '括号里每一项都要分别去乘，一个都不能漏。' },
+    ],
+    pitfall: '分配律最容易漏乘：25×44 = 25×40 + 25×4，算成 25×40 + 4 就差了一千。',
+  },
+  // ---------- 初中 ----------
+  'rational-line': {
+    formulas: [
+      { expr: '|a| = 到原点的距离', name: '绝对值', tip: '距离不带符号，所以 |a| ≥ 0。' },
+      { expr: 'a 与 −a 关于 0 对称', name: '相反数', tip: '数轴上分居原点两侧、到原点距离相同。' },
+    ],
+    pitfall: '两个负数比大小：绝对值大的反而小。|−5| > |−3|，但 −5 < −3。',
+  },
+  'parabola-lab': {
+    formulas: [
+      { expr: 'y = ax² + bx + c（a ≠ 0）', name: '一般式', tip: 'a 定开口方向，|a| 定开口胖瘦。' },
+      { expr: '对称轴 x = −b / 2a', name: '对称轴与顶点', tip: '顶点坐标 (−b/2a, (4ac−b²)/4a)，在对称轴上。' },
+    ],
+    pitfall: '对称轴公式别丢负号：y = 2x² − 4x 的对称轴是 x = 1，不是 x = −1。',
+  },
+  'inverse-hyperbola': {
+    formulas: [
+      { expr: 'y = k / x（k ≠ 0）', name: '定义式', tip: '变形为 xy = k：横纵坐标乘积恒定。' },
+      { expr: '矩形面积 = |k|', name: 'k 的几何意义', tip: '图象上任一点向两轴作垂线，围出矩形面积都是 |k|，三角形是一半。' },
+    ],
+    pitfall: 'k 的符号定象限：k > 0 在一、三象限，k < 0 在二、四象限；但面积永远用 |k|，负的 k 面积也是正的。',
+  },
+  'rotation-geometry': {
+    formulas: [
+      { expr: 'OA = OA′', name: '到中心距离不变', tip: '每个点都绕中心画圆弧，半径就是它到中心的距离。' },
+      { expr: '∠AOA′ = 旋转角', name: '角度对应', tip: '旋转三要素：中心、方向、角度，缺一不可。' },
+    ],
+    pitfall: '顺时针转 90° 和逆时针转 90° 结果完全不同；题目没说方向时要分两种情况讨论。',
+  },
+  'linear-function': {
+    formulas: [
+      { expr: 'y = kx + b', name: '一般式', tip: 'k 是坡度（每右移 1 升高 k），b 是图象与 y 轴交点的纵坐标。' },
+      { expr: 'k = (y₂ − y₁) / (x₂ − x₁)', name: '两点求斜率', tip: 'k > 0 右上倾斜递增，k < 0 递减，b 正交于 y 轴上方。' },
+    ],
+    pitfall: '求斜率时把 x 和 y 的顺序弄反、或只对分子分母之一变号，是最常见的计算错。',
+  },
+  pythagorean: {
+    formulas: [
+      { expr: 'a² + b² = c²', name: '勾股定理', tip: '只适用于直角三角形，c 必须是斜边。' },
+      { expr: 'a² + b² = c² ⇒ 直角三角形', name: '逆定理', tip: '用三边数量关系判断形状。' },
+      { expr: '3-4-5、6-8-10、5-12-13、7-24-25', name: '常见勾股数', tip: '背熟这几组，选择题直接秒答。' },
+    ],
+    pitfall: 'c 一定是斜边：求斜边用加法开根号，求直角边要用减法，别拿到题就无脑代 a²+b²。',
+  },
+  // ---------- 高中 ----------
+  'unit-circle': {
+    formulas: [
+      { expr: 'sin²α + cos²α = 1', name: '平方关系', tip: '单位圆上点 (cosα, sinα) 满足 x² + y² = 1。' },
+      { expr: 'tanα = sinα / cosα', name: '商关系', tip: 'cosα = 0 时（α = π/2 + kπ）正切不存在。' },
+      { expr: 'π = 180°', name: '弧度制', tip: 'π/2 = 90°、π/3 = 60°、π/6 = 30°。' },
+    ],
+    pitfall: '象限符号用"全正、正弦、正切、余弦"（一三四二顺时针记）口诀定位，别硬推。',
+  },
+  'graph-transform': {
+    formulas: [
+      { expr: 'y = A·sin(ωx + φ) + k', name: '参数式', tip: 'A 管振幅、ω 管周期 T = 2π/ω、φ 管左右、k 管上下。' },
+      { expr: '括号内管左右，括号外管上下', name: '变换次序', tip: '横向伸缩先对 x 本身操作：ωx + φ = ω(x + φ/ω)。' },
+    ],
+    pitfall: '"左加右减"作用在 x 上而不是整体上：y = sin(2x + π/3) 是把 sin2x 向左平移 π/6，不是 π/3。',
+  },
+  sequences: {
+    formulas: [
+      { expr: 'aₙ = a₁ + (n − 1)d', name: '等差通项', tip: '从 a₁ 出发迈 n−1 级台阶，每级高 d。' },
+      { expr: 'Sₙ = n(a₁ + aₙ) / 2', name: '前 n 项和', tip: '倒序相加：每对都等于 a₁ + aₙ，共 n 对取一半。' },
+    ],
+    pitfall: '错位最常出在 n−1：a₁ 到 aₙ 共 n 项，但 d 只出现 n−1 次；代公式后先用 n = 1 验一遍。',
+  },
+  'derivative-slope': {
+    formulas: [
+      { expr: "f′(x₀) = lim(Δx→0) [f(x₀+Δx) − f(x₀)] / Δx", name: '导数定义', tip: '割线斜率的极限就是切线斜率。' },
+      { expr: '(xⁿ)′ = n·xⁿ⁻¹', name: '求导公式', tip: '(x²)′ = 2x、(x³)′ = 3x²，指数搬下来再减一。' },
+      { expr: 'y − y₀ = f′(x₀)(x − x₀)', name: '切线方程', tip: 'f′(x₀) 的几何意义就是切点处切线的斜率。' },
+    ],
+    pitfall: '平均变化率对应割线、瞬时变化率才对应切线；"在点 P 处的切线"与"过点 P 的切线"是两回事。',
+  },
+  'exp-vs-log': {
+    formulas: [
+      { expr: 'aˣ = N ⟺ logₐN = x', name: '指对互化', tip: '同一个关系的两种说法，底数 a 位置不变。' },
+      { expr: 'logₐ(MN) = logₐM + logₐN', name: '运算法则', tip: '对数的本行：把乘法降级成加法。' },
+      { expr: 'a > 0 且 a ≠ 1；N > 0', name: '存在前提', tip: '对数的真数必须为正，定义域题先看这条。' },
+    ],
+    pitfall: 'logₐN 不是一个分数或乘法，它是一个运算符号；求定义域时漏掉"真数 > 0"是最常见扣分点。',
+  },
+}
 
 export function lessonsOfGrade(grade: GradeId): Lesson[] {
   return LESSONS.filter((l) => l.grade === grade)
