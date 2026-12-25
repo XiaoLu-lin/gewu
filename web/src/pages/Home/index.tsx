@@ -1,19 +1,15 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
-import { Play, Sparkles } from 'lucide-react'
+import { Sparkles } from 'lucide-react'
 import { LessonCard } from './components/LessonCard'
 import { Badge } from '@/components/ui/badge'
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { snd } from '@/hooks/useSound'
-import { findLesson, GRADES, lessonsOfGrade, type GradeId } from '@/data/lessons'
-import { getLastVisit } from '@/lib/api'
+import { GRADES, lessonsOfGrade, type GradeId } from '@/data/lessons'
 
-/** 首页：品牌宣言 + 继续学习 + 学段切换 + 知识点实验卡片墙。 */
+/** 首页：品牌宣言 + 学段切换 + 知识点实验卡片墙。 */
 export function Home() {
   const [grade, setGrade] = useState<GradeId>('mid')
   const lessons = lessonsOfGrade(grade)
-  const lastId = getLastVisit()
-  const last = lastId ? findLesson(lastId) : undefined
 
   return (
     <div className="mx-auto w-full max-w-5xl px-5 pb-16">
@@ -33,30 +29,6 @@ export function Home() {
           答对了会撒彩带。先有直觉，再谈证明。
         </p>
       </section>
-
-      {/* 继续上次 */}
-      {last && last.status === 'ready' && (
-        <Link
-          to={`/lesson/${last.id}`}
-          onClick={() => {
-            setGrade(last.grade)
-            snd.click()
-          }}
-          className="animate-rise mb-6 flex items-center justify-between rounded-2xl border border-primary/30 bg-gw-grape-soft/50 px-5 py-3.5 transition-all hover:-translate-y-0.5 hover:shadow-sm"
-        >
-          <span className="flex items-center gap-3">
-            <span className="text-xl" aria-hidden>{last.glyph}</span>
-            <span>
-              <span className="block text-[11px] text-text-3">继续上次</span>
-              <span className="text-sm font-semibold">{last.title}</span>
-            </span>
-          </span>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-primary px-3.5 py-1.5 text-xs font-medium text-white">
-            <Play className="size-3 fill-current" />
-            回到实验
-          </span>
-        </Link>
-      )}
 
       {/* 学段切换 */}
       <div className="mb-6 flex flex-col items-center gap-3">
