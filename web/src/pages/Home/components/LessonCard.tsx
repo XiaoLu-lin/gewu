@@ -3,9 +3,7 @@ import { ArrowUpRight } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { cn } from '@/lib/utils'
 import { snd } from '@/hooks/useSound'
-import { GRADES, type Lesson } from '@/data/lessons'
-
-const GRADE_META = Object.fromEntries(GRADES.map((g) => [g.id, g]))
+import { type Lesson } from '@/data/lessons'
 
 const BADGE_VARIANT = { pri: 'pri', mid: 'mid', hi: 'hi' } as const
 const GLYPH_BG = {
@@ -19,11 +17,15 @@ const ACCENT_TEXT = {
   hi: 'text-gw-teal',
 } as const
 
-/** 首页知识点卡片：ready 直达实验，soon 虚线占位。 */
+/** 首页知识点卡片：点击进入实验。 */
 export function LessonCard({ lesson, index }: { lesson: Lesson; index: number }) {
-  const ready = lesson.status === 'ready'
-  const inner = (
-    <>
+  return (
+    <Link
+      to={`/lesson/${lesson.id}`}
+      style={{ animationDelay: `${Math.min(index, 8) * 60}ms` }}
+      onClick={() => snd.click()}
+      className="group animate-rise block rounded-2xl border border-border bg-card p-4 text-card-foreground shadow-[0_1px_2px_rgba(33,31,43,0.04),0_10px_28px_-18px_rgba(33,31,43,0.25)] transition-[transform,box-shadow,border-color] duration-200 ease-[var(--ease-gw)] hover:-translate-y-1 hover:border-primary/35 hover:shadow-[0_2px_4px_rgba(33,31,43,0.05),0_18px_36px_-18px_rgba(33,31,43,0.32)]"
+    >
       <div className="flex items-start gap-3.5">
         <span
           className={cn(
@@ -52,31 +54,8 @@ export function LessonCard({ lesson, index }: { lesson: Lesson; index: number })
           {'●'.repeat(lesson.difficulty)}
           <span className="text-text-3/50">{'○'.repeat(3 - lesson.difficulty)}</span>
         </span>
-        <Badge variant={ready ? BADGE_VARIANT[lesson.grade] : 'soon'}>
-          {ready ? '进入实验' : '即将上线'}
-        </Badge>
+        <Badge variant={BADGE_VARIANT[lesson.grade]}>进入实验</Badge>
       </div>
-    </>
-  )
-
-  const className = cn(
-    'group animate-rise block rounded-2xl border border-border bg-card p-4 text-card-foreground shadow-[0_1px_2px_rgba(33,31,43,0.04),0_10px_28px_-18px_rgba(33,31,43,0.25)]',
-    ready
-      ? 'cursor-pointer transition-[transform,box-shadow,border-color] duration-200 ease-[var(--ease-gw)] hover:-translate-y-1 hover:border-primary/35 hover:shadow-[0_2px_4px_rgba(33,31,43,0.05),0_18px_36px_-18px_rgba(33,31,43,0.32)]'
-      : 'border-dashed opacity-80',
-  )
-  const style = { animationDelay: `${Math.min(index, 8) * 60}ms` }
-
-  if (ready) {
-    return (
-      <Link to={`/lesson/${lesson.id}`} style={style} className={className} onClick={() => snd.click()}>
-        {inner}
-      </Link>
-    )
-  }
-  return (
-    <div style={style} className={className} title={`「${GRADE_META[lesson.grade].label}」${lesson.title} 正在打磨中`}>
-      {inner}
-    </div>
+    </Link>
   )
 }

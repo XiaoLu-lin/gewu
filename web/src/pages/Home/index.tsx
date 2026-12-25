@@ -49,7 +49,7 @@ export function Home() {
           </TabsList>
         </Tabs>
         <p className="text-xs text-text-3">
-          {GRADES.find((g) => g.id === grade)?.note} · 实心实验已开放，虚线卡片在路上
+          {GRADES.find((g) => g.id === grade)?.note} · {lessons.length} 个实验全部开放
         </p>
       </div>
 
