@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { Link, Outlet, useLocation } from 'react-router-dom'
 import { Volume2, VolumeX } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -7,6 +8,11 @@ import { setMuted, snd, useMuted } from '@/hooks/useSound'
 export function AppLayout() {
   const muted = useMuted()
   const { pathname } = useLocation()
+
+  // 切换页面时重置窗口滚动，避免带着上一页的位置进来
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [pathname])
 
   return (
     <div className="flex min-h-dvh flex-col">
