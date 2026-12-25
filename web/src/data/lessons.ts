@@ -26,6 +26,19 @@ export type ExperimentKey =
   | 'sequence'
   | 'tangent'
   | 'explog'
+  | 'explaw'
+  | 'multformula'
+  | 'equation'
+  | 'angle'
+  | 'coord'
+  | 'radical'
+  | 'factor'
+  | 'quadfamily'
+  | 'data'
+  | 'roots'
+  | 'trig'
+  | 'circleangle'
+  | 'prob'
 
 export interface Quiz {
   id: string
@@ -697,6 +710,514 @@ export const LESSONS: Lesson[] = [
       },
     ],
   },
+  // ---------- 初中 · 改编自 mathlearn 模块 ----------
+  {
+    id: 'power-laws',
+    grade: 'mid',
+    title: '幂的运算',
+    tagline: '指数是珠子个数，运算就是数珠子',
+    glyph: '🧮',
+    difficulty: 2,
+    status: 'ready',
+    experiment: 'explaw',
+    hook: '3 个 a 相乘再串上 2 个 a，一共几个 a？指数为什么要相加？',
+    steps: [
+      { title: '指数 = 乘的个数', body: 'a³ 不是 3a，是 a×a×a：指数记录"a 当了几次乘数"。' },
+      { title: '相乘即串珠', body: 'a³ × a² 把两串接起来，一共 5 个 a，所以指数相加：aᵐ·aⁿ = aᵐ⁺ⁿ。' },
+      { title: '除法退珠、乘方翻倍', body: '相除是划掉几个（指数相减）；(aᵐ)ⁿ 是整串重复 n 遍（指数相乘）。约定 a⁰ = 1：一串珠子都不剩，乘法的"空操作"就是 1。' },
+    ],
+    quizzes: [
+      {
+        id: 'power-laws:q1',
+        prompt: '2³ × 2⁴ 等于？',
+        options: ['2⁷', '2¹²', '4⁷', '2¹'],
+        answer: 0,
+        explain: '同底数相乘指数相加：3 + 4 = 7。底数不变——珠子串还是 a 串，只是变长。',
+      },
+      {
+        id: 'power-laws:q2',
+        prompt: '(a³)² 等于？',
+        options: ['a⁵', 'a⁶', 'a⁹', 'a³'],
+        answer: 1,
+        explain: '幂的乘方指数相乘：3 × 2 = 6。两串各 3 个，一共 6 个。',
+      },
+      {
+        id: 'power-laws:q3',
+        prompt: '5⁰ 等于？',
+        options: ['0', '1', '5', '没意义'],
+        answer: 1,
+        explain: '任何非零数的 0 次方都是 1：5² ÷ 5² = 5⁰，而它显然等于 1。',
+      },
+    ],
+  },
+  {
+    id: 'mult-formula',
+    grade: 'mid',
+    title: '乘法公式面积模型',
+    tagline: '(a+b)² 剪开拼图，面积自己会算',
+    glyph: '🟦',
+    difficulty: 2,
+    status: 'ready',
+    experiment: 'multformula',
+    hook: '(a+b)² 为什么不是 a² + b²？剪一刀，看看少了哪两块。',
+    steps: [
+      { title: '大正方形拆四块', body: '边长 a+b 的正方形切成：a² 紫块、b² 青块、两块 ab 橙条——漏掉 2ab 就是最常见的错误。' },
+      { title: '平方差的剪拼', body: 'a² 挖掉 b² 剩下的缺口，剪下来正好拼成 (a+b)×(a−b) 的长方形。' },
+      { title: '公式是省事的记账', body: '面积模型证完，公式就能放心用：102² = (100+2)² = 10000 + 400 + 4，口算出来。' },
+    ],
+    quizzes: [
+      {
+        id: 'mult-formula:q1',
+        prompt: '(x + 3)² 展开等于？',
+        options: ['x² + 9', 'x² + 3x + 9', 'x² + 6x + 9', 'x² + 6x + 3'],
+        answer: 2,
+        explain: '中间项是两块 3x：x² + 2·3·x + 3² = x² + 6x + 9。面积图上那两条橙色长方形。',
+      },
+      {
+        id: 'mult-formula:q2',
+        prompt: '101² − 99² 最快怎么算？',
+        options: ['逐个平方再减', '(101+99)(101−99) = 400', '≈200', '算不出来'],
+        answer: 1,
+        explain: '平方差公式：a²−b² = (a+b)(a−b) = 200 × 2 = 400，比硬平方快十倍。',
+      },
+      {
+        id: 'mult-formula:q3',
+        prompt: 'x² + kx + 9 是完全平方式，k = ？',
+        options: ['3', '6', '±6', '9'],
+        answer: 2,
+        explain: '(x±3)² = x² ± 6x + 9，中间项可正可负，所以 k = ±6——漏负根是经典失分。',
+      },
+    ],
+  },
+  {
+    id: 'one-variable-eq',
+    grade: 'mid',
+    title: '一元一次方程',
+    tagline: '天平两头同增同减，x 自己站出来',
+    glyph: '🟰',
+    difficulty: 2,
+    status: 'ready',
+    experiment: 'equation',
+    hook: '从天平两边同时拿走同样的小球，天平会歪吗？方程就是不放歪的天平。',
+    steps: [
+      { title: '解方程 = 保持平衡的逆操作', body: 'x 被包在"a 乘、再加 b"里，想拿出来就倒着剥：先减 b，再除 a。' },
+      { title: '两边必须做同一件事', body: '只动一边就是作弊：左边 −3 右边也得 −3，这就是"移项变号"的真身。' },
+      { title: '验算封底', body: '解出的 x 代回原方程，两边相等才算数——一秒养成检查习惯。' },
+    ],
+    quizzes: [
+      {
+        id: 'one-variable-eq:q1',
+        prompt: '解 2x + 1 = 7，x = ？',
+        options: ['2', '3', '4', '7'],
+        answer: 1,
+        explain: '两边先 −1 得 2x = 6，再 ÷2 得 x = 3。'
+      },
+      {
+        id: 'one-variable-eq:q2',
+        prompt: '3x − 5 = x + 3 的解是？',
+        options: ['x = 1', 'x = 3', 'x = 4', 'x = 8'],
+        answer: 1,
+        explain: '移项：3x − x = 3 + 5，2x = 8，x = 3。移项要变号——−5 过去变 +5。',
+      },
+      {
+        id: 'one-variable-eq:q3',
+        prompt: '解方程时"去分母"，应该？',
+        options: ['分子分母都乘', '每一项都乘最小公分母', '只乘含 x 的项', '直接约分'],
+        answer: 1,
+        explain: '天平原则：整条方程每一项同乘公分母，常数项最容易漏乘。',
+      },
+    ],
+  },
+  {
+    id: 'angle-set-square',
+    grade: 'mid',
+    title: '一副三角板拼角',
+    tagline: '30°、45°、60°、90° 里藏着所有 15° 的倍数',
+    glyph: '📐',
+    difficulty: 1,
+    status: 'ready',
+    experiment: 'angle',
+    hook: '不用量角器，只用两块三角板，你能拼出 75° 和 15° 吗？',
+    steps: [
+      { title: '两块板的家底', body: '一块等腰直角 45-45-90，一块细长 30-60-90，能用的角只有这四个。' },
+      { title: '拼加与做差', body: '叠着放：45° + 30° = 75°；嵌着放：45° − 30° = 15°。' },
+      { title: '结论', body: '能画出的角全是 15° 的整数倍：15、30、45、60、75、90、105…180。问 25°？画不出来。' },
+    ],
+    quizzes: [
+      {
+        id: 'angle-set-square:q1',
+        prompt: '下面哪个角用一副三角板拼不出来？',
+        options: ['75°', '105°', '25°', '15°'],
+        answer: 2,
+        explain: '75 = 45+30，105 = 60+45，15 = 45−30；25° 不是 15° 的倍数，拼不出。',
+      },
+      {
+        id: 'angle-set-square:q2',
+        prompt: '135° 怎么拼？',
+        options: ['90° + 45°', '60° + 75°', '30° + 105°', '拼不出'],
+        answer: 0,
+        explain: '直角板 + 等腰板的 45° 角背靠背：90 + 45 = 135。',
+      },
+      {
+        id: 'angle-set-square:q3',
+        prompt: '两块 30-60-90 板能拼出多少个小于平角的不同的角？',
+        options: ['4 个', '5 个', '6 个', '无数个'],
+        answer: 1,
+        explain: '30、60、90（两块 30+60 或 3 个 30）、120、150 共 5 个——都在 15 的倍数里但受限于手里的角。',
+      },
+    ],
+  },
+  {
+    id: 'coord-plane',
+    grade: 'mid',
+    title: '坐标平面三面镜',
+    tagline: '点 P 关于 x 轴、y 轴、原点的对称',
+    glyph: '📍',
+    difficulty: 2,
+    status: 'ready',
+    experiment: 'coord',
+    hook: '把点 P 扔进坐标系，它会在 x 轴、y 轴、原点三面"镜子"里各留下一个像。',
+    steps: [
+      { title: '象限的符号地图', body: '（+，+）一象限，（−，+）二，（−，−）三，（+，−）四——逆时针排队。' },
+      { title: '关于轴对称', body: '关于 x 轴：x 不动 y 变号（上下照镜子）；关于 y 轴：y 不动 x 变号。' },
+      { title: '关于原点对称', body: '两个坐标一起变号，等于把点旋转 180°。' },
+    ],
+    quizzes: [
+      {
+        id: 'coord-plane:q1',
+        prompt: '点 (3, −2) 在第几象限？',
+        options: ['第一', '第二', '第三', '第四'],
+        answer: 3,
+        explain: 'x 正 y 负 → 第四象限。口诀：符号 (+,−) 是四象限的身份证。',
+      },
+      {
+        id: 'coord-plane:q2',
+        prompt: '点 (−2, 5) 关于 x 轴的对称点是？',
+        options: ['(2, 5)', '(−2, −5)', '(2, −5)', '(5, −2)'],
+        answer: 1,
+        explain: '关于 x 轴对称：横坐标不变、纵坐标变号。'
+      },
+      {
+        id: 'coord-plane:q3',
+        prompt: '点 A(1, −3) 关于原点对称的点是？',
+        options: ['(−1, 3)', '(−1, −3)', '(1, 3)', '(3, −1)'],
+        answer: 0,
+        explain: '关于原点对称：两个坐标都变号。x 轴镜像再 y 轴镜像 = 原点镜像。',
+      },
+    ],
+  },
+  {
+    id: 'radical-sqrt',
+    grade: 'mid',
+    title: '二次根式',
+    tagline: '√12 是多大？画个面积 12 的正方形',
+    glyph: '🧱',
+    difficulty: 2,
+    status: 'ready',
+    experiment: 'radical',
+    hook: '一块面积 12 的正方形地砖，边长多少？答案是个"开不尽"的数。',
+    steps: [
+      { title: '根号问的是"谁的平方"', body: '√S = "平方等于 S 的非负数"。√9 = 3 开得尽；√12 开不尽，是无限不循环小数。' },
+      { title: '夹逼定位', body: '3² = 9 < 12 < 16 = 4²，所以 3 < √12 < 4——数轴上橙点就在 3.46 附近。' },
+      { title: '化简 = 搬出平方因子', body: '√12 = √(4×3) = √4 × √3 = 2√3：把能开尽的整块搬出来，剩下的留在根号里。' },
+    ],
+    quizzes: [
+      {
+        id: 'radical-sqrt:q1',
+        prompt: '√18 化简等于？',
+        options: ['2√3', '3√2', '9√2', '√18 已最简'],
+        answer: 1,
+        explain: '√18 = √(9×2) = 3√2。找最大平方因子 9 搬出来。',
+      },
+      {
+        id: 'radical-sqrt:q2',
+        prompt: '√7 在哪两个整数之间？',
+        options: ['1 和 2', '2 和 3', '3 和 4', '7 和 8'],
+        answer: 1,
+        explain: '4 < 7 < 9，开方得 2 < √7 < 3。夹逼法：找最近的完全平方数。',
+      },
+      {
+        id: 'radical-sqrt:q3',
+        prompt: '√(3²) 等于？',
+        options: ['±3', '3', '9', '√3'],
+        answer: 1,
+        explain: '根号只取非负：√(3²) = |3| = 3。±3 是方程 x² = 9 的解，别混。',
+      },
+    ],
+  },
+  {
+    id: 'factor-tiles',
+    grade: 'mid',
+    title: '因式分解拼图',
+    tagline: 'x² + 5x + 6 拼回长方形',
+    glyph: '🧩',
+    difficulty: 2,
+    status: 'ready',
+    experiment: 'factor',
+    hook: '把 x² + 5x + 6 拼成一块长方形，两条边就是答案——因式分解是乘法倒放。',
+    steps: [
+      { title: '四块拼图', body: 'x² 大方块、两块一次项长方形（px 和 qx）、常数小方块 pq——正好拼成一个大长方形。' },
+      { title: '找边的规则', body: '两条"加出来的边"：p + q = 一次项系数 5，p × q = 常数项 6 → p=2、q=3。' },
+      { title: '验货方式', body: '把 (x+2)(x+3) 乘回去应得 x² + 5x + 6。因式分解永远可以用乘法回查。' },
+    ],
+    quizzes: [
+      {
+        id: 'factor-tiles:q1',
+        prompt: 'x² + 7x + 12 分解为？',
+        options: ['(x+2)(x+6)', '(x+3)(x+4)', '(x+1)(x+12)', '(x−3)(x−4)'],
+        answer: 1,
+        explain: '找和为 7、积为 12 的一对：3 和 4。',
+      },
+      {
+        id: 'factor-tiles:q2',
+        prompt: 'x² − 5x + 6 分解为？',
+        options: ['(x−2)(x−3)', '(x+2)(x+3)', '(x−1)(x−6)', '(x+1)(x−6)'],
+        answer: 0,
+        explain: '和 −5、积 +6：两个都得是负数，−2 和 −3。常数项为正时两根同号，看一次项定符号。',
+      },
+      {
+        id: 'factor-tiles:q3',
+        prompt: '因式分解和整式乘法的关系是？',
+        options: ['完全相同', '互逆运算', '没关系', '前者更难'],
+        answer: 1,
+        explain: '乘法把 (x+2)(x+3) 摊成 x²+5x+6；因式分解再把它拼回长方形。可以互相验算。',
+      },
+    ],
+  },
+  {
+    id: 'quad-family',
+    grade: 'mid',
+    title: '平行四边形家族',
+    tagline: '矩形、菱形、正方形都是它亲戚',
+    glyph: '🚪',
+    difficulty: 2,
+    status: 'ready',
+    experiment: 'quadfamily',
+    hook: '校门口的伸缩门能自由拉伸，靠的就是平行四边形"不稳定"；锁成直角就变矩形，锁成等边就变菱形。',
+    steps: [
+      { title: '祖传性质', body: '两组对边平行且相等、对角相等、对角线互相平分——这是"平行四边形"姓氏里的全部家产。' },
+      { title: '加一个直角 → 矩形', body: '继承全部家产，外加对角线相等。' },
+      { title: '加一组邻边 → 菱形', body: '继承全部家产，外加对角线互相垂直、每条对角线平分一组对角。直角 + 等边都加 → 正方形。' },
+    ],
+    quizzes: [
+      {
+        id: 'quad-family:q1',
+        prompt: '对角线互相垂直的平行四边形一定是？',
+        options: ['矩形', '菱形', '正方形', '梯形'],
+        answer: 1,
+        explain: '垂直加在平行四边形上得到菱形；还想是正方形需要再补"对角线相等（直角）"。',
+      },
+      {
+        id: 'quad-family:q2',
+        prompt: '矩形具有而一般平行四边形没有的性质是？',
+        options: ['对边相等', '对角线相等', '对角线互相平分', '邻角互补'],
+        answer: 1,
+        explain: '把倾斜滑回 0° 看：只有矩形对角线一样长。其余三条大家都有。',
+      },
+      {
+        id: 'quad-family:q3',
+        prompt: '伸缩门利用的正是平行四边形的？',
+        options: ['轴对称性', '不稳定性（易变形）', '对角线相等', '四边相等'],
+        answer: 1,
+        explain: '边长定了形状还能动（角度可变），所以能收能放；三角形才稳定。',
+      },
+    ],
+  },
+  {
+    id: 'data-analysis',
+    grade: 'mid',
+    title: '数据的分析',
+    tagline: '平均 8 分的奶茶，真的一定好喝吗',
+    glyph: '🧋',
+    difficulty: 2,
+    status: 'ready',
+    experiment: 'data',
+    hook: '给 6 杯奶茶打分，平均分 8 很好看——直到你发现有人打了 0 分。',
+    steps: [
+      { title: '三兄弟分工', body: '平均数管"总量均摊"，中位数管"站中间那个人"，众数管"最多人打几分"。' },
+      { title: '平均数怕极端值', body: '一个 0 分差评把平均从 8 拖到 6.83，中位数几乎不动——极端值下看中位数更诚实。' },
+      { title: '方差管波动', body: '两台机器平均分都 8，方差小的那台更稳定——"平均好"和"次次好"是两回事。' },
+    ],
+    quizzes: [
+      {
+        id: 'data-analysis:q1',
+        prompt: '数据 2, 3, 3, 5, 7 的中位数是？',
+        options: ['3', '5', '4', '3.8'],
+        answer: 0,
+        explain: '排序后取正中间：第 3 个数是 3。平均数 (4) 才是被 7 拉高的。',
+      },
+      {
+        id: 'data-analysis:q2',
+        prompt: '射击选拔：甲乙平均环数相同，甲方差 0.8、乙方差 1.6，选谁？',
+        options: ['甲，成绩更稳定', '乙，波动大有潜力', '一样', '无法判断'],
+        answer: 0,
+        explain: '方差小 = 波动小 = 发挥稳。比赛要的是"次次好"，不是"平均好"。',
+      },
+      {
+        id: 'data-analysis:q3',
+        prompt: '鞋店进货最该关注销量的？',
+        options: ['平均数', '中位数', '众数', '方差'],
+        answer: 2,
+        explain: '店主要知道"卖得最多的码"，正是众数。平均鞋码（如 23.6 码）没有意义。',
+      },
+    ],
+  },
+  {
+    id: 'quadratic-roots',
+    grade: 'mid',
+    title: '一元二次方程',
+    tagline: '扔小球看抛物线，落地几次就是几个根',
+    glyph: '🎯',
+    difficulty: 3,
+    status: 'ready',
+    experiment: 'roots',
+    hook: '小球抛出去什么时候落地？抛物线和地面的交点个数，就是方程根的个数。',
+    steps: [
+      { title: '图象翻译方程', body: 'x² + bx + c = 0 问的是"y = 0 时 x 取什么"，即图象与 x 轴的交点。' },
+      { title: 'Δ 是交点预报员', body: 'Δ = b² − 4c：正 → 两个交点；0 → 顶点相切；负 → 整条抛物线悬在 x 轴上方。' },
+      { title: '求根公式', body: 'x = (−b ± √Δ) / 2，那个 ± 就是"两个交点分居对称轴两侧"的数学写法。' },
+    ],
+    quizzes: [
+      {
+        id: 'quadratic-roots:q1',
+        prompt: 'x² − 4x + 4 = 0 的根的情况是？',
+        options: ['两个不等实根', '两个相等实根 x=2', '无实根', '只有一个根 0'],
+        answer: 1,
+        explain: 'Δ = 16 − 16 = 0，抛物线恰好相切：x = 4/2 = 2，重根。',
+      },
+      {
+        id: 'quadratic-roots:q2',
+        prompt: 'x² + x + 1 = 0 有几个实数根？',
+        options: ['2 个', '1 个', '0 个', '无数'],
+        answer: 2,
+        explain: 'Δ = 1 − 4 = −3 < 0：抛物线整个浮在 x 轴上方，不落地、无实根。',
+      },
+      {
+        id: 'quadratic-roots:q3',
+        prompt: '方程 x² − 5x + 6 = 0 的两根是？',
+        options: ['2 和 3', '−2 和 −3', '1 和 6', '−1 和 6'],
+        answer: 0,
+        explain: '因式分解 (x−2)(x−3)：交点在 2 和 3——正好的和 5 积 6 那一对。',
+      },
+    ],
+  },
+  {
+    id: 'acute-trig',
+    grade: 'mid',
+    title: '锐角三角函数',
+    tagline: '滑梯陡不陡，量一个角就知道',
+    glyph: '🛝',
+    difficulty: 3,
+    status: 'ready',
+    experiment: 'trig',
+    hook: '想知道滑梯的坡度，不用爬上去——高、水平距离、坡长，三个比值锁定一个角。',
+    steps: [
+      { title: '比值只认角', body: '把滑梯整体放大缩小，三条边同比例变，但 sin/cos/tan 一动不动——它们是"角的函数"。' },
+      { title: '记牢对边邻边斜边', body: 'sin = 对/斜，cos = 邻/斜，tan = 对/邻。30° 时 sin=1/2，45° 时 tan=1。' },
+      { title: '互余的秘密', body: 'sin α = cos(90° − α)：同一个比值换个角叫。tan 就是工程中坡度 i 的本体。' },
+    ],
+    quizzes: [
+      {
+        id: 'acute-trig:q1',
+        prompt: 'sin 30° 等于？',
+        options: ['1/2', '√2/2', '√3/2', '√3'],
+        answer: 0,
+        explain: '30° 直角三角形里对边是斜边的一半。特殊值必须刻进肌肉记忆。',
+      },
+      {
+        id: 'acute-trig:q2',
+        prompt: '滑梯高 3 米、坡角 45°，水平占地约？',
+        options: ['3 米', '4.2 米', '6 米', '1.5 米'],
+        answer: 0,
+        explain: 'tan 45° = 高/水平 = 1，所以水平 = 3 米。45° 滑梯又陡又省地。',
+      },
+      {
+        id: 'acute-trig:q3',
+        prompt: 'α 从 30° 增大到 60°，tan α 怎么变？',
+        options: ['变小', '不变', '从 √3/3 增到 √3', '先增后减'],
+        answer: 2,
+        explain: 'tan 30° = √3/3 ≈ 0.58，tan 60° = √3 ≈ 1.73：角越大坡越陡，tan 一路增大。',
+      },
+    ],
+  },
+  {
+    id: 'circle-inscribed',
+    grade: 'mid',
+    title: '圆周角定理',
+    tagline: '站在圆周任何位置看同一段弧，张角都一样',
+    glyph: '🍥',
+    difficulty: 3,
+    status: 'ready',
+    experiment: 'circleangle',
+    hook: '站在摩天轮边缘不同位置看同一根辐条，张角居然永远不变？',
+    steps: [
+      { title: '两种角的名字', body: '顶点在圆心的是圆心角，顶点在圆上且两边交圆的是圆周角——对的都是同一段弧 BC。' },
+      { title: '2 倍关系', body: '定理：同弧所对圆周角 = 圆心角的一半。拖 A 点沿大弧跑一圈，读数纹丝不动。' },
+      { title: '最强推论', body: '直径（圆心角 180°）所对圆周角 = 90°。反过来，90° 圆周角必对直径。' },
+    ],
+    quizzes: [
+      {
+        id: 'circle-inscribed:q1',
+        prompt: '弧 BC 所对圆心角 100°，同弧圆周角是？',
+        options: ['100°', '50°', '200°', '80°'],
+        answer: 1,
+        explain: '圆周角定理：一半。且 A 在优弧上任意位置都成立。',
+      },
+      {
+        id: 'circle-inscribed:q2',
+        prompt: '∠BAC 是直径 AB 所对的圆周角，它等于？',
+        options: ['45°', '60°', '90°', '随 A 位置变'],
+        answer: 2,
+        explain: '直径对 180° 圆心角，圆周角取其半 = 90°——与 A 在哪无关。',
+      },
+      {
+        id: 'circle-inscribed:q3',
+        prompt: '圆内接四边形对角互补，是因为？',
+        options: ['对称', '两组对角各对整圆 360° 的两段弧', '边长相等', '与圆周角无关'],
+        answer: 1,
+        explain: '一对对角分别对着两段弧，合起来是整个圆周 360°，圆周角各取一半之和 180°。',
+      },
+    ],
+  },
+  {
+    id: 'probability-dice',
+    grade: 'mid',
+    title: '概率初步',
+    tagline: '掷 1000 次骰子，频率自己走向 1/6',
+    glyph: '🎲',
+    difficulty: 1,
+    status: 'ready',
+    experiment: 'prob',
+    hook: '骰子各面理论概率 1/6，可掷 20 次柱子明明高高低低——谁在撒谎？',
+    steps: [
+      { title: '频率 vs 概率', body: '频率是"实际掷出来"的占比，会变；概率是大量重复后频率的"归宿"，是常数。' },
+      { title: '大数定律', body: '掷 20 次波动大，掷 200 次贴边，掷几千次全聚到 16.7% 虚线附近——试验次数越大越稳。' },
+      { title: '等可能的前提', body: '用 1/6 算概率的前提是骰子均匀。灌铅骰子掷一万次也不会收敛到 1/6。' },
+    ],
+    quizzes: [
+      {
+        id: 'probability-dice:q1',
+        prompt: '掷一枚均匀骰子，出现偶数的概率是？',
+        options: ['1/6', '1/3', '1/2', '2/3'],
+        answer: 2,
+        explain: '偶数有 2、4、6 三面，3/6 = 1/2。',
+      },
+      {
+        id: 'probability-dice:q2',
+        prompt: '连续掷 20 次没有出现 6，说明？',
+        options: ['骰子坏了', '下一次必出 6', '正常波动，每次仍 1/6', '出 6 概率变小了'],
+        answer: 2,
+        explain: '骰子没有记忆，20 次不出 6 概率 (5/6)²⁰ ≈ 2.6% 不算罕见；下一掷依旧 1/6。',
+      },
+      {
+        id: 'probability-dice:q3',
+        prompt: '同时掷两枚硬币，都正面朝上的概率是？',
+        options: ['1/2', '1/3', '1/4', '2/4'],
+        answer: 2,
+        explain: '等可能结果：正正、正反、反正、反反 共 4 种，都正只有 1 种。列表/树状图是防漏神器。',
+      },
+    ],
+  },
   // ---------- 高中 ----------
   {
     id: 'unit-circle',
@@ -1012,6 +1533,108 @@ export const LESSON_INSIGHTS: Record<string, LessonInsight> = {
       { expr: '3-4-5、6-8-10、5-12-13、7-24-25', name: '常见勾股数', tip: '背熟这几组，选择题直接秒答。' },
     ],
     pitfall: 'c 一定是斜边：求斜边用加法开根号，求直角边要用减法，别拿到题就无脑代 a²+b²。',
+  },
+  // ---------- 初中 · 改编模块 ----------
+  'power-laws': {
+    formulas: [
+      { expr: 'aᵐ · aⁿ = aᵐ⁺ⁿ', name: '同底数幂相乘', tip: '串珠子：个数相加，底数不变。' },
+      { expr: 'aᵐ ÷ aⁿ = aᵐ⁻ⁿ（a≠0）', name: '同底数幂相除', tip: '退珠子：划掉 n 个。' },
+      { expr: '(aᵐ)ⁿ = aᵐⁿ；a⁰ = 1（a≠0）', name: '乘方与零指数', tip: '整串重复 n 遍是相乘；一个都不剩记作 1。' },
+    ],
+    pitfall: 'a³·a² ≠ a⁶：加法还是乘法看运算——幂相乘指数加，幂的乘方才指数乘。',
+  },
+  'mult-formula': {
+    formulas: [
+      { expr: '(a + b)² = a² + 2ab + b²', name: '和的完全平方', tip: '面积图里两条 ab 橙色长方形，一个都不能少。' },
+      { expr: '(a − b)² = a² − 2ab + b²', name: '差的完全平方', tip: '中间项变号，末项仍是 +b²。' },
+      { expr: '(a + b)(a − b) = a² − b²', name: '平方差', tip: '只有"一边加一边减同个数"才能用。' },
+    ],
+    pitfall: '(a+b)² ≠ a² + b²：2ab 那两块面积丢不掉；另外 x²+9 配 (x+3)² 还差中间项 6x。',
+  },
+  'one-variable-eq': {
+    formulas: [
+      { expr: 'ax + b = c（a ≠ 0）', name: '标准形式', tip: '目标：把 x 从 "+b、×a" 的包装里倒着剥出来。' },
+      { expr: 'x = (c − b) ÷ a', name: '求解路线', tip: '先两边减 b，再两边除 a——顺序别反。' },
+    ],
+    pitfall: '移项必须变号：3x − 5 = x + 3 移成 3x − x = 3 + 5，把 −5 原样搬过去就全错。',
+  },
+  'angle-set-square': {
+    formulas: [
+      { expr: '可用角：30° 45° 60° 90°', name: '三角板家底', tip: '一块等腰直角、一块 30-60 细长板。' },
+      { expr: '拼出角 = 15° 的倍数', name: '可作范围', tip: '加或减：45+30=75，45−30=15。' },
+    ],
+    pitfall: '不是所有 15 的倍数两块板一次都能拼（如 165° 要靠平角减 15°），先问"加减谁"再下笔。',
+  },
+  'coord-plane': {
+    formulas: [
+      { expr: '关于 x 轴：(x, y) → (x, −y)', name: '上下翻', tip: 'x 不动——贴着镜面的坐标保留。' },
+      { expr: '关于 y 轴：(x, y) → (−x, y)', name: '左右翻', tip: 'y 不动。' },
+      { expr: '关于原点：(x, y) → (−x, −y)', name: '旋转 180°', tip: '两个都变号 = 两面镜子接连照。' },
+    ],
+    pitfall: '象限顺序是逆时针排（右上起 1→2→3→4），和时钟反着走，别按顺时针记。',
+  },
+  'radical-sqrt': {
+    formulas: [
+      { expr: '√a ≥ 0（a ≥ 0）', name: '算术平方根', tip: '根号只取非负答案，± 是解方程时补的。' },
+      { expr: '√(ab) = √a · √b（a,b ≥ 0）', name: '乘法拆分', tip: '化简就是搬出平方因子：√12 = 2√3。' },
+      { expr: '(√a)² = a', name: '还原', tip: '先平方再开方要加绝对值：√(a²) = |a|。' },
+    ],
+    pitfall: '√(a²) = |a| 不是 a：√(−3)² = √9 = 3。漏绝对值是高一仍会犯的初中旧账。',
+  },
+  'factor-tiles': {
+    formulas: [
+      { expr: 'x² + (p+q)x + pq = (x+p)(x+q)', name: '十字相乘', tip: '和给一次项、积给常数项，反推 p、q。' },
+      { expr: 'ma + mb = m(a + b)', name: '提公因式', tip: '十字相乘前先看有没有公因式可提。' },
+    ],
+    pitfall: 'x² − 5x + 6 分解成 (x−2)(x−3)：常数项为正、一次项为负时两个因子同负，符号最容易抄反。',
+  },
+  'quad-family': {
+    formulas: [
+      { expr: '平行四边形：对角线互相平分', name: '祖传性质', tip: '矩形、菱形、正方形全都继承这一条。' },
+      { expr: '矩形 + 对角线相等', name: '直角加成', tip: '把倾斜拉回 90° 才出现的新财产。' },
+      { expr: '菱形 + 对角线垂直，面积 = d₁d₂/2', name: '等边加成', tip: '对角线互相垂直平分，面积是对角线乘积的一半。' },
+    ],
+    pitfall: '"对角线相等的四边形"不是矩形——必须先是平行四边形这个前提；跳阶级判定最易被反例（等腰梯形）伏击。',
+  },
+  'data-analysis': {
+    formulas: [
+      { expr: '平均数 x̄ = Σxᵢ / n', name: '均摊值', tip: '怕极端值：一个 0 分拖垮全线。' },
+      { expr: '中位数：排序取中间', name: '位置代表', tip: '偶数个取中间两数的平均；抗极端值。' },
+      { expr: '方差 s² = Σ(xᵢ − x̄)² / n', name: '波动大小', tip: '越小越稳定；比较"稳不稳"看它。' },
+    ],
+    pitfall: '中位数要先排序再取中间，原序取中是错的；众数可能不止一个，也可能没有。',
+  },
+  'quadratic-roots': {
+    formulas: [
+      { expr: 'x = (−b ± √(b² − 4ac)) / 2a', name: '求根公式', tip: '先把方程化成一般式再代，注意符号整体代入。' },
+      { expr: 'Δ = b² − 4ac', name: '判别式', tip: 'Δ>0 两根、Δ=0 重根、Δ<0 无实根。' },
+      { expr: 'x₁ + x₂ = −b/a；x₁x₂ = c/a', name: '韦达定理', tip: '不解方程就能问"两根之和"。' },
+    ],
+    pitfall: '代入公式时 −b 的负号别丢：x²−3x+2 里 b=−3，−b=3；忘记 a≠0 化成一般式就直接代是第一大坑。',
+  },
+  'acute-trig': {
+    formulas: [
+      { expr: 'sin A = 对/斜，cos A = 邻/斜', name: '定义', tip: '直角三角形里才有；先找对边邻边。' },
+      { expr: 'tan A = 对/邻', name: '坡度之比', tip: '工程坡度 i = 垂直:水平 = tan A。' },
+      { expr: 'sin30°=1/2, sin45°=√2/2, sin60°=√3/2', name: '特殊值', tip: 'cos 倒着对应：cos60°=1/2……' },
+    ],
+    pitfall: 'tan45° = 1 常被记成 √2/2；特殊值表建议按"30/45/60 行"整表背，单独抠容易串。',
+  },
+  'circle-inscribed': {
+    formulas: [
+      { expr: '∠BAC = ½ ∠BOC', name: '圆周角定理', tip: '同弧所对圆周角是圆心角的一半，与 A 位置无关。' },
+      { expr: '直径 ⇒ 90° 圆周角', name: '最强推论', tip: '看到"直径 + 圆上一点"直接标直角。' },
+      { expr: '同弧/等弧的圆周角相等', name: '等角搬运', tip: '证明角相等的暗器。' },
+    ],
+    pitfall: '定理前提是"同弧所对"：A 换到劣弧上，角变成补角（180° − 原角），别在错弧上喊相等。',
+  },
+  'probability-dice': {
+    formulas: [
+      { expr: 'P(A) = 有利结果数 / 等可能结果总数', name: '古典概型', tip: '前提：每种结果等可能，缺一不可。' },
+      { expr: '0 ≤ P(A) ≤ 1', name: '取值范围', tip: '必然事件 1，不可能事件 0。' },
+      { expr: '频率 →(大量重复) 概率', name: '大数定律', tip: '次数越多频率越贴理论值。' },
+    ],
+    pitfall: '"掷了 5 次没出 6，下次该出了"——赌徒谬误：骰子无记忆，每掷独立、概率不变。',
   },
   // ---------- 高中 ----------
   'unit-circle': {

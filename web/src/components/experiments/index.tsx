@@ -1,22 +1,35 @@
+import { AngleLab } from './AngleLab'
 import { BalanceLab } from './BalanceLab'
+import { CircleAngleLab } from './CircleAngleLab'
 import { CircleAreaLab } from './CircleAreaLab'
 import { ConeCylinderLab } from './ConeCylinderLab'
+import { CoordLab } from './CoordLab'
+import { DataLab } from './DataLab'
 import { DecimalShiftLab } from './DecimalShiftLab'
+import { EquationLab } from './EquationLab'
+import { ExpLawLab } from './ExpLawLab'
 import { ExpLogLab } from './ExpLogLab'
-import { FunctionLab } from './FunctionLab'
+import { FactorLab } from './FactorLab'
 import { FractionCakeLab } from './FractionCakeLab'
+import { FunctionLab } from './FunctionLab'
 import { GraphTransformLab } from './GraphTransformLab'
 import { HyperbolaLab } from './HyperbolaLab'
 import { LinearLab } from './LinearLab'
 import { MeetingLab } from './MeetingLab'
 import { MirrorLab } from './MirrorLab'
+import { MultFormulaLab } from './MultFormulaLab'
 import { NumberLineLab } from './NumberLineLab'
 import { ParallelogramLab } from './ParallelogramLab'
+import { ProbLab } from './ProbLab'
 import { PythagoreanLab } from './PythagoreanLab'
+import { QuadFamilyLab } from './QuadFamilyLab'
+import { RadicalLab } from './RadicalLab'
+import { RootsLab } from './RootsLab'
 import { RotateLab } from './RotateLab'
 import { SequenceLab } from './SequenceLab'
 import { TangentLab } from './TangentLab'
 import { ThreeViewLab } from './ThreeViewLab'
+import { TrigLab } from './TrigLab'
 import { UnitCircleLab } from './UnitCircleLab'
 import type { ExperimentKey, Lesson } from '@/data/lessons'
 
@@ -64,6 +77,32 @@ export function LessonExperiment({ lesson }: { lesson: Lesson }) {
       return <TangentLab />
     case 'explog':
       return <ExpLogLab />
+    case 'explaw':
+      return <ExpLawLab />
+    case 'multformula':
+      return <MultFormulaLab />
+    case 'equation':
+      return <EquationLab />
+    case 'angle':
+      return <AngleLab />
+    case 'coord':
+      return <CoordLab />
+    case 'radical':
+      return <RadicalLab />
+    case 'factor':
+      return <FactorLab />
+    case 'quadfamily':
+      return <QuadFamilyLab />
+    case 'data':
+      return <DataLab />
+    case 'roots':
+      return <RootsLab />
+    case 'trig':
+      return <TrigLab />
+    case 'circleangle':
+      return <CircleAngleLab />
+    case 'prob':
+      return <ProbLab />
     default:
       return null
   }
@@ -89,4 +128,17 @@ export { GraphTransformLab } from './GraphTransformLab'
 export { SequenceLab } from './SequenceLab'
 export { TangentLab } from './TangentLab'
 export { ExpLogLab } from './ExpLogLab'
+export { AngleLab } from './AngleLab'
+export { CircleAngleLab } from './CircleAngleLab'
+export { CoordLab } from './CoordLab'
+export { DataLab } from './DataLab'
+export { EquationLab } from './EquationLab'
+export { ExpLawLab } from './ExpLawLab'
+export { FactorLab } from './FactorLab'
+export { MultFormulaLab } from './MultFormulaLab'
+export { ProbLab } from './ProbLab'
+export { QuadFamilyLab } from './QuadFamilyLab'
+export { RadicalLab } from './RadicalLab'
+export { RootsLab } from './RootsLab'
+export { TrigLab } from './TrigLab'
 export { QuizCard } from './QuizCard'

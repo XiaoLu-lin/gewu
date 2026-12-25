@@ -50,6 +50,16 @@ export function AppLayout() {
 
       <footer className="border-t border-border/70 py-6 text-center text-xs text-text-3">
         格物 · 亲手拨动知识 —— 打开即用，无需注册
+        <span className="mx-1.5 text-border">|</span>
+        部分互动设计改编自 MIT 开源项目
+        <a
+          href="https://github.com/joeseesun/mathlearn"
+          target="_blank"
+          rel="noreferrer"
+          className="underline decoration-dotted underline-offset-2 hover:text-primary"
+        >
+          mathlearn
+        </a>
       </footer>
     </div>
   )
