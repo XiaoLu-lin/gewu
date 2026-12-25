@@ -12,7 +12,7 @@ export function Home() {
   const lessons = lessonsOfGrade(grade)
 
   return (
-    <div className="mx-auto w-full max-w-5xl px-5 pb-16">
+    <div className="mx-auto w-full max-w-6xl px-5 pb-16">
       {/* hero */}
       <section className="bg-paper-dots mt-6 mb-8 rounded-3xl border border-border bg-card px-6 py-10 text-center shadow-sm sm:px-10 sm:py-14">
         <Badge variant="outline" className="mb-4 gap-1.5">

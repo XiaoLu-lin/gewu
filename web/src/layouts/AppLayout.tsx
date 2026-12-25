@@ -17,7 +17,7 @@ export function AppLayout() {
   return (
     <div className="flex min-h-dvh flex-col">
       <header className="sticky top-0 z-40 border-b border-border bg-background">
-        <div className="mx-auto flex h-14 w-full max-w-5xl items-center justify-between px-5">
+        <div className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between px-5">
           <Link to="/" className="group flex items-center gap-2.5 select-none">
             <span className="flex size-8 items-center justify-center rounded-xl bg-primary text-sm font-bold text-white shadow-sm transition-transform ease-[var(--ease-spring)] group-hover:-rotate-6 group-hover:scale-105">
               格
