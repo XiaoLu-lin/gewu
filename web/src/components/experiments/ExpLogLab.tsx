@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { snd } from '@/hooks/useSound'
 import { Slider } from '@/components/ui/slider'
 import { fmtNum } from '@/lib/math'
 
@@ -112,7 +113,7 @@ export function ExpLogLab() {
       </div>
       <div className="mt-4 flex items-center gap-3">
         <span className="w-24 shrink-0 font-mono text-sm text-gw-grape">底数 a = {fmtNum(base)}</span>
-        <Slider value={[base]} min={0.4} max={3} step={0.1} onValueChange={([v]) => setBase(v === 1 ? 1.1 : v)} aria-label="底数" />
+        <Slider value={[base]} min={0.4} max={3} step={0.1} onValueChange={([v]) => { setBase(v === 1 ? 1.1 : v); snd.scrub(v) }} aria-label="底数" />
       </div>
       <div className="mt-3 flex flex-wrap gap-2 text-[13px]">
         {(

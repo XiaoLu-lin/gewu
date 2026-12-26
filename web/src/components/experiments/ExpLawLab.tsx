@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { snd } from '@/hooks/useSound'
 import { Slider } from '@/components/ui/slider'
 
 type Mode = 'mul' | 'div' | 'pow'
@@ -32,7 +33,7 @@ export function ExpLawLab() {
         {TABS.map((t) => (
           <button
             key={t.key}
-            onClick={() => setMode(t.key)}
+            onClick={() => { setMode(t.key); snd.pick() }}
             className={`rounded-full border px-3.5 py-1.5 text-[13px] transition-colors ${
               mode === t.key ? 'border-primary bg-primary text-white' : 'border-border bg-card text-text-2 hover:border-primary/40'
             }`}
@@ -79,11 +80,11 @@ export function ExpLawLab() {
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
         <div className="flex items-center gap-3 text-sm">
           <span className="w-16 shrink-0 font-mono text-gw-grape">m = {m}</span>
-          <Slider value={[m]} min={1} max={6} step={1} onValueChange={([v]) => setM(v)} aria-label="指数 m" />
+          <Slider value={[m]} min={1} max={6} step={1} onValueChange={([v]) => { setM(v); snd.scrub(v) }} aria-label="指数 m" />
         </div>
         <div className="flex items-center gap-3 text-sm">
           <span className="w-16 shrink-0 font-mono text-gw-teal">n = {n}</span>
-          <Slider value={[n]} min={1} max={mode === 'div' ? 6 : mode === 'pow' ? 3 : 4} step={1} onValueChange={([v]) => setN(v)} aria-label="指数 n" />
+          <Slider value={[n]} min={1} max={mode === 'div' ? 6 : mode === 'pow' ? 3 : 4} step={1} onValueChange={([v]) => { setN(v); snd.scrub(v) }} aria-label="指数 n" />
         </div>
       </div>
 

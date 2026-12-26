@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { snd } from '@/hooks/useSound'
 import { Slider } from '@/components/ui/slider'
 
 /** 二次根式：面积滑出正方形，边长就是 √S——数轴上落点告诉你它是不是整数。 */
@@ -75,7 +76,7 @@ export function RadicalLab() {
 
       <div className="mt-4 flex items-center gap-3 text-sm">
         <span className="w-28 shrink-0 font-mono text-gw-grape">面积 S = {area}</span>
-        <Slider value={[area]} min={1} max={25} step={1} onValueChange={([v]) => setArea(v)} aria-label="正方形面积" />
+        <Slider value={[area]} min={1} max={25} step={1} onValueChange={([v]) => { setArea(v); snd.scrub(v) }} aria-label="正方形面积" />
       </div>
       <p className="mt-3 text-xs text-text-3">
         √ 读作"根号"，问的是"谁平方后等于我"。它只取非负的那个答案——√9 = 3，不是 ±3（±3 是方程 x² = 9 的解）。

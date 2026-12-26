@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { snd } from '@/hooks/useSound'
 import { Slider } from '@/components/ui/slider'
 import { fmtNum } from '@/lib/math'
 
@@ -113,13 +114,13 @@ export function LinearLab() {
             min={-3}
             max={3}
             step={0.5}
-            onValueChange={([v]) => setRaw(v)}
+            onValueChange={([v]) => { setRaw(v); snd.scrub(Math.abs(v)) }}
             aria-label="斜率 k"
           />
         </div>
         <div className="flex items-center gap-3">
           <span className="w-24 shrink-0 font-mono text-sm text-gw-coral">b = {fmtNum(b)}</span>
-          <Slider value={[b]} min={-4} max={4} step={0.5} onValueChange={([v]) => setB(v)} aria-label="截距 b" />
+          <Slider value={[b]} min={-4} max={4} step={0.5} onValueChange={([v]) => { setB(v); snd.scrub(Math.abs(v)) }} aria-label="截距 b" />
         </div>
       </div>
       <div className="mt-3 flex flex-wrap gap-2 text-[13px]">

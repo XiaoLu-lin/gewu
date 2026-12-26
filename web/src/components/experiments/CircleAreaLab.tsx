@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { snd } from '@/hooks/useSound'
 import { Slider } from '@/components/ui/slider'
 import { fmtNum } from '@/lib/math'
 
@@ -106,7 +107,7 @@ export function CircleAreaLab() {
       </div>
       <div className="mt-4 flex items-center gap-3">
         <span className="w-24 shrink-0 font-mono text-sm text-text-2">{n} 等分</span>
-        <Slider value={[n]} min={4} max={64} step={4} onValueChange={([v]) => setN(v)} aria-label="等分份数" />
+        <Slider value={[n]} min={4} max={64} step={4} onValueChange={([v]) => { setN(v); snd.scrub(v) }} aria-label="等分份数" />
       </div>
       <div className="mt-3 flex flex-wrap gap-2 text-[13px]">
         {(

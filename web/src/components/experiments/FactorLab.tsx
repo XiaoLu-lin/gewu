@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { snd } from '@/hooks/useSound'
 import { Slider } from '@/components/ui/slider'
 
 function cssVar(name: string, fallback: string): string {
@@ -84,7 +85,7 @@ export function FactorLab() {
         ).map(([label, v, set]) => (
           <div key={label} className="flex items-center gap-3 text-sm">
             <span className="w-36 shrink-0 text-text-2">{label}</span>
-            <Slider value={[v]} min={1} max={6} step={1} onValueChange={([x]) => set(x)} aria-label={String(label)} />
+            <Slider value={[v]} min={1} max={6} step={1} onValueChange={([x]) => { set(x); snd.scrub(x) }} aria-label={String(label)} />
             <span className="w-6 text-right font-mono text-xs">{v}</span>
           </div>
         ))}

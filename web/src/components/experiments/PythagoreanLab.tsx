@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { snd } from '@/hooks/useSound'
 import { Slider } from '@/components/ui/slider'
 import { fmtNum } from '@/lib/math'
 
@@ -151,11 +152,11 @@ export function PythagoreanLab() {
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
         <div className="flex items-center gap-3">
           <span className="w-16 shrink-0 font-mono text-sm text-gw-coral">a = {a}</span>
-          <Slider value={[a]} min={2} max={5} step={1} onValueChange={([v]) => setA(v)} aria-label="直角边 a" />
+          <Slider value={[a]} min={2} max={5} step={1} onValueChange={([v]) => { setA(v); snd.scrub(v) }} aria-label="直角边 a" />
         </div>
         <div className="flex items-center gap-3">
           <span className="w-16 shrink-0 font-mono text-sm text-gw-grape">b = {b}</span>
-          <Slider value={[b]} min={2} max={5} step={1} onValueChange={([v]) => setB(v)} aria-label="直角边 b" />
+          <Slider value={[b]} min={2} max={5} step={1} onValueChange={([v]) => { setB(v); snd.scrub(v) }} aria-label="直角边 b" />
         </div>
       </div>
       <div className="mt-3 flex flex-wrap gap-2 text-[13px]">

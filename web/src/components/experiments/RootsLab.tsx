@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { snd } from '@/hooks/useSound'
 import { Slider } from '@/components/ui/slider'
 import { fmtNum } from '@/lib/math'
 
@@ -120,7 +121,7 @@ export function RootsLab() {
         ).map(([label, v, set]) => (
           <div key={label} className="flex items-center gap-3 text-sm">
             <span className="w-12 shrink-0 font-mono text-gw-grape">{label} = {v}</span>
-            <Slider value={[v]} min={-8} max={8} step={1} onValueChange={([x]) => set(x)} aria-label={label} />
+            <Slider value={[v]} min={-8} max={8} step={1} onValueChange={([x]) => { set(x); snd.scrub(Math.abs(x)) }} aria-label={label} />
           </div>
         ))}
       </div>

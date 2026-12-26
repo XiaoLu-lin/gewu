@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { snd } from '@/hooks/useSound'
 import { Slider } from '@/components/ui/slider'
 
 function cssVar(name: string, fallback: string): string {
@@ -140,7 +141,7 @@ export function CircleAngleLab() {
       </div>
       <div className="mt-4 flex items-center gap-3 text-sm">
         <span className="w-36 shrink-0 font-mono text-gw-teal">弧 BC 张角 {central}°</span>
-        <Slider value={[halfArc]} min={15} max={80} step={1} onValueChange={([v]) => setHalfArc(v)} aria-label="弧的大小" />
+        <Slider value={[halfArc]} min={15} max={80} step={1} onValueChange={([v]) => { setHalfArc(v); snd.scrub(v) }} aria-label="弧的大小" />
       </div>
       <div className="mt-3 flex justify-center gap-3 font-mono text-sm">
         <span className="rounded-full bg-gw-grape-soft px-4 py-1.5 text-gw-grape">圆心角 ∠BOC = {central}°</span>

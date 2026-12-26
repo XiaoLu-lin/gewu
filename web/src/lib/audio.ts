@@ -59,6 +59,8 @@ export function beep(
   }
 }
 
+let lastScrub = 0
+
 export const snd = {
   click: () => beep(520, 0.05, 'triangle', 0.06),
   pick: () => beep(440, 0.05, 'sine', 0.07),
@@ -72,7 +74,13 @@ export const snd = {
     [523.25, 659.25, 783.99].forEach((f, i) =>
       setTimeout(() => beep(f, 0.13, 'triangle', 0.16), i * 95),
     ),
-  scrub: (v: number) => beep(480 + v * 22, 0.03, 'sine', 0.05),
+  // 滑杆拖动节流，避免连续触发时音爆
+  scrub: (v: number) => {
+    const now = performance.now()
+    if (now - lastScrub < 45) return
+    lastScrub = now
+    beep(480 + v * 22, 0.03, 'sine', 0.05)
+  },
 }
 
 export function getMuted(): boolean {

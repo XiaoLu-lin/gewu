@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { snd } from '@/hooks/useSound'
 import { Slider } from '@/components/ui/slider'
 import { fmtNum } from '@/lib/math'
 
@@ -127,11 +128,11 @@ export function TangentLab() {
       <div className="mt-4 space-y-3">
         <div className="flex items-center gap-3">
           <span className="w-20 shrink-0 font-mono text-sm text-gw-grape">切点 a = {a}</span>
-          <Slider value={[a]} min={-2} max={3} step={0.5} onValueChange={([v]) => setA(v)} aria-label="切点横坐标" />
+          <Slider value={[a]} min={-2} max={3} step={0.5} onValueChange={([v]) => { setA(v); snd.scrub(Math.abs(v) + 1) }} aria-label="切点横坐标" />
         </div>
         <div className="flex items-center gap-3">
           <span className="w-20 shrink-0 font-mono text-sm text-gw-coral">Δx = {fmtNum(h)}</span>
-          <Slider value={[h]} min={0.05} max={2} step={0.05} onValueChange={([v]) => setH(v)} aria-label="增量 Δx" />
+          <Slider value={[h]} min={0.05} max={2} step={0.05} onValueChange={([v]) => { setH(v); snd.scrub(v * 2) }} aria-label="增量 Δx" />
         </div>
       </div>
       <div className="mt-3 flex flex-wrap gap-2 text-[13px]">

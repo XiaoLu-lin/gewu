@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { snd } from '@/hooks/useSound'
 import { Slider } from '@/components/ui/slider'
 import { fmtNum } from '@/lib/math'
 
@@ -106,15 +107,15 @@ export function ParallelogramLab() {
       <div className="mt-4 space-y-3">
         <div className="flex items-center gap-3">
           <span className="w-24 shrink-0 font-mono text-sm text-text-2">高 h = {h}</span>
-          <Slider value={[h]} min={2} max={4} step={1} onValueChange={([v]) => setH(v)} aria-label="高" />
+          <Slider value={[h]} min={2} max={4} step={1} onValueChange={([v]) => { setH(v); snd.scrub(v) }} aria-label="高" />
         </div>
         <div className="flex items-center gap-3">
           <span className="w-24 shrink-0 font-mono text-sm text-text-2">斜出 s = {s}</span>
-          <Slider value={[s]} min={0} max={4} step={1} onValueChange={([v]) => setS(v)} aria-label="斜出量" />
+          <Slider value={[s]} min={0} max={4} step={1} onValueChange={([v]) => { setS(v); snd.scrub(v) }} aria-label="斜出量" />
         </div>
         <div className="flex items-center gap-3">
           <span className="w-24 shrink-0 font-mono text-sm text-gw-coral">平移 {Math.round(t * 100)}%</span>
-          <Slider value={[t * 100]} min={0} max={100} step={5} onValueChange={([v]) => setT(v / 100)} aria-label="三角形平移进度" />
+          <Slider value={[t * 100]} min={0} max={100} step={5} onValueChange={([v]) => { setT(v / 100); snd.scrub(v / 10) }} aria-label="三角形平移进度" />
         </div>
       </div>
       <div className="mt-3 flex flex-wrap gap-2 text-[13px]">

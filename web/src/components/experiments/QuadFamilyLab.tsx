@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { snd } from '@/hooks/useSound'
 import { Slider } from '@/components/ui/slider'
 
 function cssVar(name: string, fallback: string): string {
@@ -109,11 +110,11 @@ export function QuadFamilyLab() {
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
         <div className="flex items-center gap-3 text-sm">
           <span className="w-24 shrink-0 text-text-2">倾斜 {90 - skew}°</span>
-          <Slider value={[skew]} min={0} max={60} step={skew === 0 ? 10 : 1} onValueChange={([v]) => setSkew(v === 0 && skew < 5 ? 10 : v)} aria-label="倾斜程度" />
+          <Slider value={[skew]} min={0} max={60} step={skew === 0 ? 10 : 1} onValueChange={([v]) => { setSkew(v === 0 && skew < 5 ? 10 : v); snd.scrub(v) }} aria-label="倾斜程度" />
         </div>
         <div className="flex items-center gap-3 text-sm">
           <span className="w-24 shrink-0 text-text-2">底 : 斜边 = {ratio.toFixed(1)}</span>
-          <Slider value={[Math.round(ratio * 10)]} min={10} max={25} step={1} onValueChange={([v]) => setRatio(v / 10)} aria-label="邻边比例" />
+          <Slider value={[Math.round(ratio * 10)]} min={10} max={25} step={1} onValueChange={([v]) => { setRatio(v / 10); snd.scrub(v) }} aria-label="邻边比例" />
         </div>
       </div>
       <div className="mt-3 flex flex-wrap items-center justify-center gap-2 text-sm">

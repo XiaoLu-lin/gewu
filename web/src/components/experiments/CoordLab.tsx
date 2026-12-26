@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { snd } from '@/hooks/useSound'
 
 function cssVar(name: string, fallback: string): string {
   if (typeof window === 'undefined') return fallback
@@ -113,7 +114,12 @@ export function CoordLab() {
     const unit = Math.min(rect.width, rect.height) / 12
     const gx = Math.round((e.clientX - rect.left - rect.width / 2) / unit * 2) / 2
     const gy = Math.round((rect.height / 2 - (e.clientY - rect.top)) / unit * 2) / 2
-    setPos({ x: Math.max(-5, Math.min(5, gx)), y: Math.max(-5, Math.min(5, gy)) })
+    const nx = Math.max(-5, Math.min(5, gx))
+    const ny = Math.max(-5, Math.min(5, gy))
+    if (nx !== pos.x || ny !== pos.y) {
+      setPos({ x: nx, y: ny })
+      snd.scrub(Math.abs(nx) + Math.abs(ny))
+    }
   }
 
   return (

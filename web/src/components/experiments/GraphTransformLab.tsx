@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { snd } from '@/hooks/useSound'
 import { Slider } from '@/components/ui/slider'
 import { fmtNum } from '@/lib/math'
 
@@ -92,7 +93,7 @@ export function GraphTransformLab() {
         ).map(([label, v, set, min, max, step]) => (
           <div key={label} className="flex items-center gap-3 text-sm">
             <span className="w-16 shrink-0 text-text-2">{label}</span>
-            <Slider value={[v]} min={min} max={max} step={step} onValueChange={([x]) => set(x)} aria-label={label} className="flex-1" />
+            <Slider value={[v]} min={min} max={max} step={step} onValueChange={([x]) => { set(x); snd.scrub(Math.abs(x)) }} aria-label={label} className="flex-1" />
             <span className="w-10 text-right font-mono text-xs">{fmtNum(v)}</span>
           </div>
         ))}

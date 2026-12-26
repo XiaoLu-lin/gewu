@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { snd } from '@/hooks/useSound'
 import { Slider } from '@/components/ui/slider'
 import { fmtNum } from '@/lib/math'
 
@@ -123,7 +124,7 @@ export function TrigLab() {
       </div>
       <div className="mt-4 flex items-center gap-3 text-sm">
         <span className="w-28 shrink-0 font-mono text-gw-coral">坡角 α = {deg}°</span>
-        <Slider value={[deg]} min={15} max={75} step={1} onValueChange={([v]) => setDeg(v)} aria-label="坡角" />
+        <Slider value={[deg]} min={15} max={75} step={1} onValueChange={([v]) => { setDeg(v); snd.scrub(v) }} aria-label="坡角" />
       </div>
       <div className="mt-3 grid gap-2 text-center font-mono text-[13px] sm:grid-cols-3">
         <span className="rounded-xl border border-border bg-muted/50 px-3 py-2">
