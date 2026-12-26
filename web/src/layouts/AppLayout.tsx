@@ -2,16 +2,28 @@ import { useEffect } from 'react'
 import { Link, Outlet, useLocation } from 'react-router-dom'
 import { Volume2, VolumeX } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { GRADES, findLesson } from '@/data/lessons'
 import { setMuted, snd, useMuted } from '@/hooks/useSound'
+import { setPageMeta } from '@/lib/pageMeta'
+import { trackPageView } from '@/lib/tracker'
 
 /** 全站布局：品牌头（音效开关）+ 页面出口 + 极简页脚。 */
 export function AppLayout() {
   const muted = useMuted()
   const { pathname } = useLocation()
 
-  // 切换页面时重置窗口滚动，避免带着上一页的位置进来
+  // 切换页面时重置滚动、同步标题与分享描述、上报页面访问
   useEffect(() => {
     window.scrollTo(0, 0)
+    trackPageView(pathname)
+    const lessonId = pathname.startsWith('/lesson/') ? pathname.slice('/lesson/'.length) : ''
+    const lesson = lessonId ? findLesson(lessonId) : undefined
+    if (lesson) {
+      const grade = GRADES.find((g) => g.id === lesson.grade)?.label ?? ''
+      setPageMeta(`${lesson.title}（${grade}）`, lesson.tagline)
+    } else {
+      setPageMeta()
+    }
   }, [pathname])
 
   return (
