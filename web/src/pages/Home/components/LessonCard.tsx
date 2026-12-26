@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
+import { LessonIcon } from '@/components/LessonIcon'
 import { cn } from '@/lib/utils'
 import { snd } from '@/hooks/useSound'
 import { LESSON_INSIGHTS, type Lesson } from '@/data/lessons'
@@ -27,13 +28,11 @@ export function LessonCard({ lesson, index }: { lesson: Lesson; index: number })
       onClick={() => snd.click()}
       className="group animate-rise block rounded-2xl border border-border bg-card p-3 text-card-foreground shadow-[0_1px_2px_rgba(33,31,43,0.04),0_10px_28px_-18px_rgba(33,31,43,0.25)] transition-[transform,box-shadow,border-color] duration-200 ease-[var(--ease-gw)] hover:-translate-y-1 hover:border-primary/35 hover:shadow-[0_2px_4px_rgba(33,31,43,0.05),0_18px_36px_-18px_rgba(33,31,43,0.32)]"
     >
-      <div className={cn('relative flex h-16 items-center justify-center overflow-hidden rounded-xl', STAGE_BG[lesson.grade])}>
-        <span
-          className="text-[34px] transition-transform duration-200 ease-[var(--ease-spring)] group-hover:-rotate-6 group-hover:scale-110"
-          aria-hidden
-        >
-          {lesson.glyph}
-        </span>
+      <div className={cn('bg-paper-dots relative flex h-16 items-center justify-center overflow-hidden rounded-xl', STAGE_BG[lesson.grade])}>
+        <LessonIcon
+          lesson={lesson}
+          className={cn('size-9 transition-transform duration-200 ease-[var(--ease-spring)] group-hover:-rotate-6 group-hover:scale-110', ACCENT_TEXT[lesson.grade])}
+        />
         {peek && (
           <span className={cn('absolute right-2.5 bottom-1 max-w-[85%] truncate font-mono text-[10px] opacity-55', ACCENT_TEXT[lesson.grade])}>
             {peek.length > 20 ? `${peek.slice(0, 20)}…` : peek}

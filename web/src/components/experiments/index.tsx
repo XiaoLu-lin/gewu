@@ -31,6 +31,9 @@ import { TangentLab } from './TangentLab'
 import { ThreeViewLab } from './ThreeViewLab'
 import { TrigLab } from './TrigLab'
 import { UnitCircleLab } from './UnitCircleLab'
+import { SetOpsLab } from './SetOpsLab'
+import { QuadIneqLab } from './QuadIneqLab'
+import { FuncPropsLab } from './FuncPropsLab'
 import type { ExperimentKey, Lesson } from '@/data/lessons'
 
 /** 实验注册表：知识点数据只声明 experiment key，页面按 key 取组件。 */
@@ -103,6 +106,12 @@ export function LessonExperiment({ lesson }: { lesson: Lesson }) {
       return <CircleAngleLab />
     case 'prob':
       return <ProbLab />
+    case 'setops':
+      return <SetOpsLab />
+    case 'quadineq':
+      return <QuadIneqLab />
+    case 'funcprops':
+      return <FuncPropsLab />
     default:
       return null
   }
@@ -141,4 +150,7 @@ export { QuadFamilyLab } from './QuadFamilyLab'
 export { RadicalLab } from './RadicalLab'
 export { RootsLab } from './RootsLab'
 export { TrigLab } from './TrigLab'
+export { SetOpsLab } from './SetOpsLab'
+export { QuadIneqLab } from './QuadIneqLab'
+export { FuncPropsLab } from './FuncPropsLab'
 export { QuizCard } from './QuizCard'

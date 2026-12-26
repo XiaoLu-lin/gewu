@@ -39,6 +39,9 @@ export type ExperimentKey =
   | 'trig'
   | 'circleangle'
   | 'prob'
+  | 'setops'
+  | 'quadineq'
+  | 'funcprops'
 
 export interface Quiz {
   id: string
@@ -1414,6 +1417,123 @@ export const LESSONS: Lesson[] = [
       },
     ],
   },
+  {
+    id: 'set-ops',
+    grade: 'hi',
+    title: '集合与韦恩图',
+    tagline: '把集合画成圈，交并补一眼看清',
+    glyph: '⭕',
+    difficulty: 1,
+    status: 'ready',
+    experiment: 'setops',
+    hook: '两个圈一靠一离，落在重叠区的数字就是交集，圈外就是补集。',
+    steps: [
+      { title: '元素、集合与全集', body: '把确定的研究对象叫元素，能放进去的整体叫集合；讨论范围固定为全集 U，补集才有意义。' },
+      { title: '交并补差四种运算', body: 'A∩B 取重叠，A∪B 取合起来，A\\B 只留属于 A 不属于 B 的元素，∁ᵤ(A∪B) 取两圈之外。' },
+      { title: '运算律与德摩根律', body: '交并满足交换、结合、分配律；德摩根律 ∁ᵤ(A∩B) = (∁ᵤA) ∪ (∁ᵤB)，"补交变并补"。' },
+    ],
+    quizzes: [
+      {
+        id: 'set-ops:q1',
+        prompt: 'A = {1, 2, 3}，B = {2, 3, 4}，则 A ∩ B = ?',
+        options: ['{1, 2, 3, 4}', '{2, 3}', '{1, 4}', '∅'],
+        answer: 1,
+        explain: '交集只取两个集合共有的元素：2 和 3。',
+      },
+      {
+        id: 'set-ops:q2',
+        prompt: 'U = {1, 2, 3, 4, 5, 6}，A = {1, 2, 3}，B = {3, 4}，则 ∁ᵤ(A ∪ B) = ?',
+        options: ['{5, 6}', '{3}', '{1, 2, 4}', '{1, 2, 3, 4}'],
+        answer: 0,
+        explain: '先并得 {1, 2, 3, 4}，再在全集 U 中取剩下的 {5, 6}。',
+      },
+      {
+        id: 'set-ops:q3',
+        prompt: 'A = {x | x > 1}，B = {x | x < 3}，则 A ∩ B = ?',
+        options: ['{x | x > 1 或 x < 3}', '{x | 1 < x < 3}', 'ℝ', '∅'],
+        answer: 1,
+        explain: '同时大于 1 且小于 3，就是开区间 (1, 3)。',
+      },
+    ],
+  },
+  {
+    id: 'quad-ineq',
+    grade: 'hi',
+    title: '一元二次不等式',
+    tagline: '抛物线在哪段高于 x 轴，解集就在哪',
+    glyph: '📈',
+    difficulty: 2,
+    status: 'ready',
+    experiment: 'quadineq',
+    hook: '把二次式画成抛物线，大于零就是曲线浮在 x 轴上方那几段。',
+    steps: [
+      { title: '先化标准形', body: '把不等式整理成 ax² + bx + c > 0（或 < 0），若 a < 0 先两边乘 −1 并反转不等号。' },
+      { title: '求根定分界', body: '解对应方程 ax² + bx + c = 0 得两根（或无实根），这两点把数轴分成若干区间。' },
+      { title: '看图象定区间', body: 'a > 0 开口向上时"大于取两边，小于取中间"；含等号取实心点，不含等号取空心点。' },
+    ],
+    quizzes: [
+      {
+        id: 'quad-ineq:q1',
+        prompt: '(x − 1)(x − 3) > 0 的解集是？',
+        options: ['1 < x < 3', 'x < 1 或 x > 3', 'x > 3', 'x < 1'],
+        answer: 1,
+        explain: '开口向上、大于零取两根之外：x < 1 或 x > 3。',
+      },
+      {
+        id: 'quad-ineq:q2',
+        prompt: 'x² − 4 ≤ 0 的解集是？',
+        options: ['−2 < x < 2', 'x ≤ −2 或 x ≥ 2', '−2 ≤ x ≤ 2', '∅'],
+        answer: 2,
+        explain: '两根 ±2，小于等于零取中间且含端点：−2 ≤ x ≤ 2。',
+      },
+      {
+        id: 'quad-ineq:q3',
+        prompt: 'x² + 1 > 0 的解集是？',
+        options: ['∅', '全体实数 ℝ', 'x > 1', 'x ≠ 0'],
+        answer: 1,
+        explain: '方程无实根且开口向上，抛物线恒在 x 轴上方，所以恒成立。',
+      },
+    ],
+  },
+  {
+    id: 'func-props',
+    grade: 'hi',
+    title: '函数的单调与奇偶',
+    tagline: '对称看镜像，增减看走势',
+    glyph: '🪞',
+    difficulty: 2,
+    status: 'ready',
+    experiment: 'funcprops',
+    hook: '同样一条曲线，先看它关于谁对称，再看从左往右是升还是降。',
+    steps: [
+      { title: '判奇偶先查定义域', body: '定义域必须关于原点对称，再验 f(−x) = −f(x)（奇）或 f(−x) = f(x)（偶），否则一律非奇非偶。' },
+      { title: '几何意义', body: '奇函数图象关于原点中心对称，偶函数图象关于 y 轴轴对称；两个橙点就是一对对称点。' },
+      { title: '单调性看走势', body: '在区间上任取 x₁ < x₂，f(x₁) < f(x₂) 为递增，反之为递减；a 的符号常常决定整体走势。' },
+    ],
+    quizzes: [
+      {
+        id: 'func-props:q1',
+        prompt: 'f(x) = x³ 的性质是？',
+        options: ['偶函数，在 ℝ 上先减后增', '奇函数，在 ℝ 上单调递增', '非奇非偶', '奇函数，在 ℝ 上单调递减'],
+        answer: 1,
+        explain: 'f(−x) = −x³ = −f(x) 为奇函数；立方函数在整个实数集上递增。',
+      },
+      {
+        id: 'func-props:q2',
+        prompt: 'f(x) = x² + 1 在区间 (−∞, 0] 上的单调性是？',
+        options: ['单调递增', '单调递减', '先增后减', '常数'],
+        answer: 1,
+        explain: '开口向上，对称轴 x = 0，左侧随 x 增大而下降。',
+      },
+      {
+        id: 'func-props:q3',
+        prompt: '图象关于 y 轴对称的函数满足？',
+        options: ['f(−x) = −f(x)', 'f(−x) = f(x)', 'f(x + 1) = f(x)', 'f(x) > 0'],
+        answer: 1,
+        explain: 'y 轴左右等距处函数值相同，即偶函数定义 f(−x) = f(x)。',
+      },
+    ],
+  },
 ]
 
 /** 公式速查与易错点：按知识点 id 索引，详情页「公式与难点」板块使用。 */
@@ -1674,6 +1794,30 @@ export const LESSON_INSIGHTS: Record<string, LessonInsight> = {
       { expr: 'a > 0 且 a ≠ 1；N > 0', name: '存在前提', tip: '对数的真数必须为正，定义域题先看这条。' },
     ],
     pitfall: 'logₐN 不是一个分数或乘法，它是一个运算符号；求定义域时漏掉"真数 > 0"是最常见扣分点。',
+  },
+  'set-ops': {
+    formulas: [
+      { expr: 'A ∩ B = {x | x ∈ A 且 x ∈ B}', name: '交集', tip: '两圈重叠部分，"且"字当头。' },
+      { expr: 'A ∪ B = {x | x ∈ A 或 x ∈ B}', name: '并集', tip: '两圈合起来，重复元素只算一次。' },
+      { expr: '∁ᵤ(A ∩ B) = (∁ᵤA) ∪ (∁ᵤB)', name: '德摩根律', tip: '补交变并补、补并变交补。' },
+    ],
+    pitfall: '求补集必须先指明全集 U，脱离 U 谈补集没有意义；A\\B 与 B\\A 一般不相等，别把差集当成对称差。',
+  },
+  'quad-ineq': {
+    formulas: [
+      { expr: 'Δ = b² − 4ac 定根的个数', name: '判别式', tip: 'Δ>0 两根、Δ=0 重根、Δ<0 无实根。' },
+      { expr: 'a > 0：大于取两边，小于取中间', name: '图象口诀', tip: '开口向上时，看抛物线在 x 轴哪一侧。' },
+      { expr: 'a < 0 ⇒ 两边乘 −1，不等号反向', name: '化正系数', tip: '先统一成开口向上再套口诀，最不容易错。' },
+    ],
+    pitfall: 'a < 0 忘记反转不等号是第一大坑；Δ < 0 也不能直接写"无解"，开口向上且 a > 0 的 > 0 解集是全体实数。',
+  },
+  'func-props': {
+    formulas: [
+      { expr: '奇函数：f(−x) = −f(x)', name: '原点对称', tip: '定义域关于原点对称，图象绕原点转 180° 重合。' },
+      { expr: '偶函数：f(−x) = f(x)', name: '轴对称', tip: '图象关于 y 轴左右镜像。' },
+      { expr: 'x₁ < x₂ 且 f(x₁) < f(x₂) ⇒ 递增', name: '单调定义', tip: '先任取再比较，不能只画个图就下结论。' },
+    ],
+    pitfall: '判奇偶前必须先查定义域是否关于原点对称：f(x) = x² 在 [−1, 2] 上既不是奇函数也不是偶函数，直接代 f(−x) 会漏掉这一关。',
   },
 }
 

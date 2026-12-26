@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, Flame, Search, X } from 'lucide-react'
 import { LessonCard } from './components/LessonCard'
+import { LessonIcon } from '@/components/LessonIcon'
 import { GRADES, LESSONS, LESSON_INSIGHTS, type Lesson, type GradeId } from '@/data/lessons'
 import { snd } from '@/hooks/useSound'
 
@@ -9,6 +10,11 @@ import { snd } from '@/hooks/useSound'
 const FEATURED = ['parabola-lab', 'circle-inscribed', 'probability-dice']
 
 const GRADE_LABEL: Record<GradeId, string> = { pri: '小学', mid: '初中', hi: '高中' }
+const FEATURED_ICON = {
+  pri: 'bg-gw-coral-soft text-gw-coral',
+  mid: 'bg-gw-grape-soft text-gw-grape',
+  hi: 'bg-gw-teal-soft text-gw-teal',
+} as const
 
 function matches(lesson: Lesson, q: string): boolean {
   if (!q.trim()) return true
@@ -121,8 +127,8 @@ export function Home() {
                     onClick={() => snd.click()}
                     className="group animate-rise flex items-center gap-4 rounded-2xl border border-border bg-card p-4 shadow-sm transition-[transform,box-shadow,border-color] duration-200 ease-[var(--ease-gw)] hover:-translate-y-1 hover:border-primary/35 hover:shadow-[0_2px_4px_rgba(33,31,43,0.05),0_18px_36px_-18px_rgba(33,31,43,0.32)]"
                   >
-                    <span className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-gw-grape-soft text-3xl transition-transform duration-200 ease-[var(--ease-spring)] group-hover:-rotate-6 group-hover:scale-110">
-                      {lesson.glyph}
+                    <span className={`flex size-14 shrink-0 items-center justify-center rounded-2xl transition-transform duration-200 ease-[var(--ease-spring)] group-hover:-rotate-6 group-hover:scale-110 ${FEATURED_ICON[lesson.grade]}`}>
+                      <LessonIcon lesson={lesson} className="size-8" />
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="block text-sm font-semibold">
