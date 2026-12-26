@@ -22,9 +22,9 @@ func TestAccountLearningSync(t *testing.T) {
 
 	call := func(method, path, body, username string, cookie *http.Cookie, expected int) *httptest.ResponseRecorder {
 		t.Helper()
-		req := httptest.NewRequest(method, "https://example.com/api/v1/"+path, strings.NewReader(body))
+		req := httptest.NewRequest(method, "https://localhost:5174/api/v1/"+path, strings.NewReader(body))
 		req.Header.Set("Content-Type", "application/json")
-		req.Header.Set("Origin", "https://example.com")
+		req.Header.Set("Origin", "http://localhost:5174")
 		if username != "" {
 			req.Header.Set("X-Learning-Account", username)
 		}
@@ -39,8 +39,9 @@ func TestAccountLearningSync(t *testing.T) {
 		return res
 	}
 
-	credentials := `{"username":"student","password":"a long test password"}`
+	credentials := `{"username":"student","password":"123456"}`
 	call("GET", "learning", "", "", nil, http.StatusUnauthorized)
+	call("POST", "auth/register", `{"username":"student","password":"12345"}`, "", nil, http.StatusBadRequest)
 	register := call("POST", "auth/register", credentials, "", nil, http.StatusOK)
 	first := register.Result().Cookies()[0]
 	if !first.HttpOnly || !first.Secure || first.SameSite != http.SameSiteLaxMode {

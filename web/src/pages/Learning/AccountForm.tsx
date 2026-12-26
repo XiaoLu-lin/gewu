@@ -28,7 +28,7 @@ export function AccountForm({ onSignedIn }: { onSignedIn: () => void }) {
   }
 
   return (
-    <section className="mt-6 max-w-md rounded-2xl border border-border bg-card p-5" aria-labelledby="account-title">
+    <section className="mx-auto mt-6 w-full max-w-md rounded-2xl border border-border bg-card p-5" aria-labelledby="account-title">
       <h2 id="account-title" className="text-lg font-semibold">{registering ? '注册账号' : '登录格物'}</h2>
       <form className="mt-4 grid gap-4" onSubmit={handleSubmit}>
         <label className="grid gap-1.5 text-sm">
@@ -39,10 +39,10 @@ export function AccountForm({ onSignedIn }: { onSignedIn: () => void }) {
         </label>
         <label className="grid gap-1.5 text-sm">
           密码
-          <input name="password" type="password" required minLength={12} maxLength={256}
+          <input name="password" type="password" required minLength={6} maxLength={256}
             autoComplete={registering ? 'new-password' : 'current-password'}
             className="rounded-lg border border-border bg-background px-3 py-2 text-base focus-visible:outline-primary" />
-          {registering && <span className="text-xs text-text-2">至少 12 个字符。</span>}
+          {registering && <span className="text-xs text-text-2">至少 6 个字符。</span>}
         </label>
         {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
         <Button type="submit" variant="gradient" disabled={busy}>

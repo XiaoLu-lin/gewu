@@ -38,11 +38,11 @@ type Handler struct {
 	store        *store.Store
 	lessons      []Lesson
 	authMu       sync.Mutex
-	authAttempts map[string]attemptWindow
+	rateAttempts map[string]attemptWindow
 }
 
 func New(st *store.Store, lessons []Lesson) *Handler {
-	return &Handler{store: st, lessons: lessons, authAttempts: make(map[string]attemptWindow)}
+	return &Handler{store: st, lessons: lessons, rateAttempts: make(map[string]attemptWindow)}
 }
 
 // Routes 返回业务路由表；跨域中间件与附加路由由 main 统一装配。

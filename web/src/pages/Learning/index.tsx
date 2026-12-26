@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { QuizCard } from '@/components/experiments/QuizCard'
 import { LESSONS, findLesson } from '@/data/lessons'
 import { lessonProgress, refreshLearning, saveAnswer, signOut, useLearning } from '@/lib/learning'
@@ -12,9 +12,8 @@ export function Learning() {
   const navigate = useNavigate()
   const [accountError, setAccountError] = useState('')
   const [signingOut, setSigningOut] = useState(false)
-  const [params, setParams] = useSearchParams()
   const [reviewFeedback, setReviewFeedback] = useState('')
-  const reviewing = params.get('view') === 'wrong'
+  const [reviewing, setReviewing] = useState(false)
   const visited = LESSONS.filter((lesson) => records[lesson.id])
     .sort((a, b) => records[b.id].visitedAt - records[a.id].visitedAt)
   const wrong = visited.flatMap((lesson) =>
@@ -77,7 +76,10 @@ export function Learning() {
           <button
             key={value}
             aria-pressed={reviewing === Boolean(value)}
-            onClick={() => setParams(value ? { view: value } : {})}
+            onClick={() => {
+              setReviewing(Boolean(value))
+              setReviewFeedback('')
+            }}
             className="rounded-full border border-border px-4 py-2 text-sm aria-pressed:border-primary aria-pressed:text-primary"
           >
             {label}

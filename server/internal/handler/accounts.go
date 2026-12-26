@@ -15,6 +15,7 @@ import (
 	"regexp"
 	"strings"
 	"time"
+	"unicode/utf8"
 
 	"gewu/server/internal/store"
 )
@@ -40,6 +41,43 @@ func (h *Handler) accountRoutes(mux *http.ServeMux) {
 	mux.HandleFunc("POST /api/v1/learning/answers", h.jsonMutation(h.withAccount(h.answer)))
 }
 
+func (h *Handler) allowRate(key string, limit int) bool {
+	h.authMu.Lock()
+	defer h.authMu.Unlock()
+	now := time.Now()
+	for key, window := range h.rateAttempts {
+		if !window.expires.After(now) {
+			delete(h.rateAttempts, key)
+		}
+	}
+	if _, exists := h.rateAttempts[key]; !exists && len(h.rateAttempts) >= 4096 {
+		return false
+	}
+	window := h.rateAttempts[key]
+	if window.expires.Before(now) {
+		window = attemptWindow{expires: now.Add(time.Minute)}
+	}
+	if window.count >= limit {
+		return false
+	}
+	window.count++
+	h.rateAttempts[key] = window
+	return true
+}
+
+func clientAddress(r *http.Request) string {
+	host, _, err := net.SplitHostPort(r.RemoteAddr)
+	if err != nil {
+		return r.RemoteAddr
+	}
+	if net.ParseIP(host).IsLoopback() {
+		if forwarded := net.ParseIP(r.Header.Get("X-Real-IP")); forwarded != nil {
+			return forwarded.String()
+		}
+	}
+	return host
+}
+
 func (h *Handler) jsonMutation(next http.HandlerFunc) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Cache-Control", "no-store")
@@ -50,7 +88,7 @@ func (h *Handler) jsonMutation(next http.HandlerFunc) http.HandlerFunc {
 		}
 		if origin := r.Header.Get("Origin"); origin != "" {
 			source, err := url.Parse(origin)
-			if err != nil || source.Host != r.Host || (source.Scheme != "http" && source.Scheme != "https") {
+			if err != nil || !allowedWebOrigin(source) {
 				writeErr(w, http.StatusForbidden, "请求来源不匹配")
 				return
 			}
@@ -59,41 +97,24 @@ func (h *Handler) jsonMutation(next http.HandlerFunc) http.HandlerFunc {
 	}
 }
 
-func (h *Handler) allowSignIn(r *http.Request) bool {
-	ip, _, err := net.SplitHostPort(r.RemoteAddr)
-	if err != nil {
-		ip = r.RemoteAddr
-	}
-	if peer := net.ParseIP(ip); peer != nil && peer.IsLoopback() {
-		if realIP := net.ParseIP(r.Header.Get("X-Real-IP")); realIP != nil {
-			ip = realIP.String()
-		}
-	}
-	h.authMu.Lock()
-	defer h.authMu.Unlock()
-	now := time.Now()
-	for key, window := range h.authAttempts {
-		if !window.expires.After(now) {
-			delete(h.authAttempts, key)
-		}
-	}
-	window, exists := h.authAttempts[ip]
-	if !exists {
-		if len(h.authAttempts) >= 4096 {
-			return false
-		}
-		window.expires = now.Add(time.Minute)
-	}
-	if window.count >= 10 {
+func allowedWebOrigin(source *url.URL) bool {
+	if source.Scheme != "http" && source.Scheme != "https" {
 		return false
 	}
-	window.count++
-	h.authAttempts[ip] = window
-	return true
+	switch strings.ToLower(source.Hostname()) {
+	case "localhost", "127.0.0.1", "::1", "gewu.xiaolu1128.cloud":
+		return true
+	default:
+		return false
+	}
 }
 
 func (h *Handler) signIn(w http.ResponseWriter, r *http.Request, register bool) {
-	if !h.allowSignIn(r) {
+	limit := 5
+	if register {
+		limit = 3
+	}
+	if !h.allowRate(map[bool]string{true: "register:", false: "login:"}[register]+clientAddress(r), limit) {
 		w.Header().Set("Retry-After", "60")
 		writeErr(w, http.StatusTooManyRequests, "操作过于频繁，请稍后重试")
 		return
@@ -107,8 +128,17 @@ func (h *Handler) signIn(w http.ResponseWriter, r *http.Request, register bool) 
 		return
 	}
 	username := strings.ToLower(strings.TrimSpace(body.Username))
-	if !usernamePattern.MatchString(username) || len(body.Password) < 12 || len(body.Password) > 256 {
-		writeErr(w, http.StatusBadRequest, "用户名须为 3–32 位字母、数字或下划线，密码须为 12–256 字节")
+	if !usernamePattern.MatchString(username) {
+		writeErr(w, http.StatusBadRequest, "用户名须为 3–32 位字母、数字或下划线")
+		return
+	}
+	if utf8.RuneCountInString(body.Password) < 6 || len(body.Password) > 256 {
+		writeErr(w, http.StatusBadRequest, "密码至少需要 6 个字符，最多 256 字节")
+		return
+	}
+	if !register && !h.allowRate("login-user:"+username, 5) {
+		w.Header().Set("Retry-After", "60")
+		writeErr(w, http.StatusTooManyRequests, "登录尝试过多，请稍后重试")
 		return
 	}
 	var userID string
@@ -142,6 +172,7 @@ func (h *Handler) signIn(w http.ResponseWriter, r *http.Request, register bool) 
 			return
 		}
 	} else if subtle.ConstantTimeCompare(hash, computed) != 1 || userID == "" {
+		_ = h.allowRate("login-fail:"+clientAddress(r)+":"+username, 5)
 		writeErr(w, http.StatusUnauthorized, "用户名或密码不正确")
 		return
 	}
@@ -191,6 +222,11 @@ func (h *Handler) setSessionCookie(w http.ResponseWriter, r *http.Request, token
 }
 
 func (h *Handler) logout(w http.ResponseWriter, r *http.Request) {
+	if !h.allowRate("logout:"+clientAddress(r), 30) {
+		w.Header().Set("Retry-After", "60")
+		writeErr(w, http.StatusTooManyRequests, "操作过于频繁，请稍后重试")
+		return
+	}
 	if digest, ok := sessionHash(r); ok {
 		if err := h.store.DeleteSession(digest[:]); err != nil {
 			writeErr(w, http.StatusInternalServerError, "退出失败")
@@ -203,10 +239,19 @@ func (h *Handler) logout(w http.ResponseWriter, r *http.Request) {
 
 func (h *Handler) withAccount(next func(http.ResponseWriter, *http.Request, string, string)) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
+		limit := 120
+		if r.Method != http.MethodGet {
+			limit = 60
+		}
 		w.Header().Set("Cache-Control", "no-store")
 		if digest, ok := sessionHash(r); ok {
 			uid, username, err := h.store.SessionAccount(digest[:])
 			if err == nil {
+				if !h.allowRate("account:"+uid+":"+r.Method, limit) {
+					w.Header().Set("Retry-After", "60")
+					writeErr(w, http.StatusTooManyRequests, "操作过于频繁，请稍后重试")
+					return
+				}
 				if r.Method != http.MethodGet && r.Header.Get("X-Learning-Account") != username {
 					writeErr(w, http.StatusConflict, "登录账号已变化，请重新打开课程")
 					return
