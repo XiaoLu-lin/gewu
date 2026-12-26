@@ -26,7 +26,7 @@ export function DataLab() {
   return (
     <div>
       <div className="rounded-2xl border border-border bg-card p-4">
-        <div className="flex h-40 items-end gap-3 sm:gap-5">
+        <div className="flex h-48 items-end gap-1.5 min-[390px]:gap-3 sm:h-40 sm:gap-5">
           {scores.map((v, i) => (
             <div key={i} className="flex flex-1 flex-col items-center gap-1">
               <span className="font-mono text-xs text-text-2">{v}</span>
@@ -37,11 +37,11 @@ export function DataLab() {
                 />
               </div>
               <span className="text-[11px] text-text-3">{NAMES[i]}</span>
-              <div className="flex gap-1">
-                <button onClick={() => bump(i, -1)} className="size-5 rounded border border-border text-xs leading-none text-text-2 hover:border-gw-coral hover:text-gw-coral" aria-label={`${NAMES[i]} 减 1`}>
+              <div className="flex flex-col gap-1 sm:flex-row">
+                <button onClick={() => bump(i, -1)} className="size-7 rounded border border-border text-xs leading-none text-text-2 hover:border-gw-coral hover:text-gw-coral min-[390px]:size-9 sm:size-5" aria-label={`${NAMES[i]} 减 1`}>
                   −
                 </button>
-                <button onClick={() => bump(i, 1)} className="size-5 rounded border border-border text-xs leading-none text-text-2 hover:border-gw-grape hover:text-gw-grape" aria-label={`${NAMES[i]} 加 1`}>
+                <button onClick={() => bump(i, 1)} className="size-7 rounded border border-border text-xs leading-none text-text-2 hover:border-gw-grape hover:text-gw-grape min-[390px]:size-9 sm:size-5" aria-label={`${NAMES[i]} 加 1`}>
                   +
                 </button>
               </div>
@@ -63,11 +63,11 @@ export function DataLab() {
               setScores([8, 9, 7, 8, 9, 0])
               snd.scrub(0)
             }}
-            className="rounded-full border border-gw-coral/40 px-3 py-1 text-gw-coral hover:bg-gw-coral-soft/60"
+            className="rounded-full border border-gw-coral/40 px-3 py-2.5 text-gw-coral hover:bg-gw-coral-soft/60 sm:py-1"
           >
             混进一个差评：6 号变 0 分
           </button>
-          <button onClick={() => setScores(INIT)} className="rounded-full border border-border px-3 py-1 text-text-3 hover:border-primary/40">
+          <button onClick={() => setScores(INIT)} className="rounded-full border border-border px-3 py-2.5 text-text-3 hover:border-primary/40 sm:py-1">
             复原
           </button>
         </div>

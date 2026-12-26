@@ -209,6 +209,15 @@
     @apply bg-background text-foreground;
     font-feature-settings: "tnum" on;
   }
+  /* 移动端：消除双击缩放与 300ms 点击延迟，同时保留双指缩放（无障碍） */
+  button,
+  a,
+  input,
+  select,
+  textarea,
+  [role="button"] {
+    touch-action: manipulation;
+  }
   ::selection {
     background: rgba(86, 69, 212, 0.18);
   }

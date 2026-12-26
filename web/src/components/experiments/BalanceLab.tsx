@@ -61,7 +61,7 @@ export function BalanceLab() {
             type="button"
             onClick={() => { setMode(k); snd.pick() }}
             className={cn(
-              'cursor-pointer rounded-lg px-3 py-1.5 transition-colors',
+              'cursor-pointer rounded-lg px-3 py-2.5 transition-colors sm:py-1.5',
               mode === k ? 'bg-card font-medium text-foreground shadow-sm' : 'text-text-3 hover:text-foreground',
             )}
           >

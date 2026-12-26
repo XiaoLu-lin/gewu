@@ -66,10 +66,10 @@ export function FractionCakeLab() {
               </div>
               <div className="flex items-center gap-2 text-xs text-text-3">
                 取几份
-                <Button size="icon" variant="soft" className="size-7" aria-label="少一份" onClick={() => clamp(nk, num - 1)}>
+                <Button size="icon" variant="soft" className="size-9 sm:size-7" aria-label="少一份" onClick={() => clamp(nk, num - 1)}>
                   <Minus className="size-3.5" />
                 </Button>
-                <Button size="icon" variant="soft" className="size-7" aria-label="多一份" onClick={() => clamp(nk, num + 1)}>
+                <Button size="icon" variant="soft" className="size-9 sm:size-7" aria-label="多一份" onClick={() => clamp(nk, num + 1)}>
                   <Plus className="size-3.5" />
                 </Button>
               </div>

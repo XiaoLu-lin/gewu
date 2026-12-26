@@ -41,10 +41,10 @@ export function ProbLab() {
           ))}
         </div>
         <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
-          <button onClick={() => roll(1)} className="rounded-lg border border-border bg-card px-3.5 py-1.5 text-sm hover:border-gw-grape">掷 1 次</button>
-          <button onClick={() => roll(20)} className="rounded-lg border border-border bg-card px-3.5 py-1.5 text-sm hover:border-gw-grape">掷 20 次</button>
-          <button onClick={() => roll(200)} className="rounded-lg border border-border bg-card px-3.5 py-1.5 text-sm hover:border-gw-grape">掷 200 次</button>
-          <button onClick={() => { setCounts([0, 0, 0, 0, 0, 0]); setTotal(0) }} className="rounded-lg px-3 py-1.5 text-sm text-text-3 hover:text-gw-coral">
+          <button onClick={() => roll(1)} className="rounded-lg border border-border bg-card px-3.5 py-2.5 text-sm hover:border-gw-grape sm:py-1.5">掷 1 次</button>
+          <button onClick={() => roll(20)} className="rounded-lg border border-border bg-card px-3.5 py-2.5 text-sm hover:border-gw-grape sm:py-1.5">掷 20 次</button>
+          <button onClick={() => roll(200)} className="rounded-lg border border-border bg-card px-3.5 py-2.5 text-sm hover:border-gw-grape sm:py-1.5">掷 200 次</button>
+          <button onClick={() => { setCounts([0, 0, 0, 0, 0, 0]); setTotal(0) }} className="rounded-lg px-3 py-2.5 text-sm text-text-3 hover:text-gw-coral sm:py-1.5">
             清零
           </button>
           <span className="ml-2 text-sm text-text-3">

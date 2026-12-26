@@ -67,10 +67,10 @@ export function DecimalShiftLab() {
         )}
       </div>
 
-      <div className="flex items-center justify-center gap-3">
-        <Button variant="soft" onClick={div10}>÷ 10（左移一格）</Button>
+      <div className="flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
+        <Button variant="soft" className="w-full sm:w-auto" onClick={div10}>÷ 10（左移一格）</Button>
         <span className="min-w-28 text-center font-mono text-xl font-bold">= {intPart}.{fracPart || '0'}</span>
-        <Button variant="gradient" onClick={times10}>× 10（右移一格）</Button>
+        <Button variant="gradient" className="w-full sm:w-auto" onClick={times10}>× 10（右移一格）</Button>
       </div>
 
       <div className="grid gap-3 text-[13px] sm:grid-cols-2">
@@ -85,7 +85,7 @@ export function DecimalShiftLab() {
 
       <p className="text-center text-xs text-text-3">
         位数不够时自动补 0（36 × 10 = 360，0.36 ÷ 10 = 0.036）
-        <button type="button" onClick={reset} className="ml-2 cursor-pointer text-primary underline-offset-2 hover:underline">
+        <button type="button" onClick={reset} className="ml-2 inline-flex min-h-9 cursor-pointer items-center px-1 text-primary underline-offset-2 hover:underline">
           重置回 36.0
         </button>
       </p>

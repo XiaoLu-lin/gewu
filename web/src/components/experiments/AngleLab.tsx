@@ -28,7 +28,7 @@ export function AngleLab() {
                   set(deg)
                   snd.pick()
                 }}
-                className={`rounded-lg border px-2.5 py-1 font-mono text-xs transition-colors ${
+                className={`min-h-9 rounded-lg border px-2.5 py-2 font-mono text-xs transition-colors sm:min-h-0 sm:py-1 ${
                   v === deg ? `border-transparent ${color} text-white` : 'border-border bg-card text-text-2 hover:border-primary/40'
                 }`}
               >
@@ -50,7 +50,7 @@ export function AngleLab() {
                 setOp(key)
                 snd.click()
               }}
-              className={`rounded-md px-3 py-1 text-xs transition-colors ${op === key ? 'bg-primary text-white' : 'text-text-2'}`}
+              className={`min-h-9 rounded-md px-3 py-2 text-xs transition-colors sm:min-h-0 sm:py-1 ${op === key ? 'bg-primary text-white' : 'text-text-2'}`}
             >
               {label}
             </button>

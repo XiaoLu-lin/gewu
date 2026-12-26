@@ -31,7 +31,7 @@ export function AppLayout() {
       <header className="sticky top-0 z-40 border-b border-border bg-background">
         <div className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between px-5">
           <Link to="/" className="group flex items-center gap-2.5 select-none">
-            <span className="flex size-8 items-center justify-center rounded-xl bg-primary text-sm font-bold text-white shadow-sm transition-transform ease-[var(--ease-spring)] group-hover:-rotate-6 group-hover:scale-105">
+            <span className="flex size-10 items-center justify-center rounded-xl bg-primary text-sm font-bold text-white shadow-sm transition-transform ease-[var(--ease-spring)] group-hover:-rotate-6 group-hover:scale-105 sm:size-8">
               格
             </span>
             <span className="font-display text-lg font-bold tracking-wide">格物</span>
@@ -68,7 +68,7 @@ export function AppLayout() {
           href="https://github.com/joeseesun/mathlearn"
           target="_blank"
           rel="noreferrer"
-          className="underline decoration-dotted underline-offset-2 hover:text-primary"
+          className="inline-block py-2.5 underline decoration-dotted underline-offset-2 hover:text-primary"
         >
           mathlearn
         </a>

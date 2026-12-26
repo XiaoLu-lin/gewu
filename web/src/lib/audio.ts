@@ -39,6 +39,37 @@ function tone(freq: number, dur: number, type: OscillatorType, vol: number) {
   osc.stop(ac.currentTime + dur + 0.02)
 }
 
+let unlocked = false
+
+/**
+ * iOS Safari 要求 AudioContext 的创建、resume 与音频节点排程都发生在
+ * 用户手势的同步调用栈内。首次轻触时在捕获阶段同步解锁音频通道。
+ */
+export function unlockAudio(): void {
+  if (unlocked || typeof window === 'undefined') return
+  const events: (keyof WindowEventMap)[] = ['pointerdown', 'touchstart', 'keydown']
+  const handler = () => {
+    const ac = ensureCtx()
+    if (ac) {
+      if (ac.state === 'suspended') void ac.resume()
+      try {
+        const osc = ac.createOscillator()
+        const gain = ac.createGain()
+        gain.gain.value = 0.0001
+        osc.connect(gain)
+        gain.connect(ac.destination)
+        osc.start()
+        osc.stop(ac.currentTime + 0.001)
+      } catch {
+        // 解锁失败时静默降级
+      }
+    }
+    unlocked = true
+    events.forEach((e) => window.removeEventListener(e, handler, true))
+  }
+  events.forEach((e) => window.addEventListener(e, handler, true))
+}
+
 export function beep(
   freq: number,
   dur = 0.07,
@@ -49,10 +80,8 @@ export function beep(
   try {
     const ac = ensureCtx()
     if (!ac) return
-    if (ac.state === 'suspended') {
-      ac.resume().then(() => tone(freq, dur, type, vol))
-      return
-    }
+    // 不把 tone() 放进 resume().then()：异步回调会脱离 iOS 的手势上下文
+    if (ac.state === 'suspended') void ac.resume()
     tone(freq, dur, type, vol)
   } catch {
     // 音频不可用时静默降级

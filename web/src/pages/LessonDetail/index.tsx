@@ -18,7 +18,7 @@ export function LessonDetail() {
   return (
     <div className="mx-auto w-full max-w-6xl px-5 pb-16">
       <div className="animate-rise py-6">
-        <Button asChild variant="ghost" size="sm" className="-ml-2">
+        <Button asChild variant="ghost" size="sm" className="-ml-2 h-10 sm:h-7">
           <Link to="/">
             <ArrowLeft className="size-3.5" />
             返回知识点墙

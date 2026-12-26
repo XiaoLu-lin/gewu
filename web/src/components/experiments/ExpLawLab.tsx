@@ -34,7 +34,7 @@ export function ExpLawLab() {
           <button
             key={t.key}
             onClick={() => { setMode(t.key); snd.pick() }}
-            className={`rounded-full border px-3.5 py-1.5 text-[13px] transition-colors ${
+            className={`rounded-full border px-3.5 py-2.5 text-[13px] transition-colors sm:py-1.5 ${
               mode === t.key ? 'border-primary bg-primary text-white' : 'border-border bg-card text-text-2 hover:border-primary/40'
             }`}
           >

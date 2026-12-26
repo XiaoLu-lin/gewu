@@ -181,7 +181,7 @@ export function Admin() {
             value={draft}
             onChange={(e) => setDraft(e.target.value)}
             placeholder="输入 GEWU_ADMIN_TOKEN"
-            className="mt-1.5 h-10 w-full rounded-xl border border-border bg-background px-3 text-sm outline-none focus:border-primary/50 focus:ring-4 focus:ring-primary/10"
+            className="mt-1.5 h-10 w-full rounded-xl border border-border bg-background px-3 text-base outline-none focus:border-primary/50 focus:ring-4 focus:ring-primary/10 sm:text-sm"
           />
           {error && <p className="mt-2 text-xs text-destructive">{error}</p>}
           <Button type="submit" variant="default" className="mt-4 w-full">
@@ -211,7 +211,7 @@ export function Admin() {
             <Button variant="ghost" size="sm" onClick={() => void load(token)} disabled={loading}>
               <RefreshCw className={`size-3.5 ${loading ? 'animate-spin' : ''}`} /> 刷新
             </Button>
-            <Link to="/" className="text-xs text-text-3 hover:text-primary">
+            <Link to="/" className="inline-flex items-center py-2 text-xs text-text-3 hover:text-primary">
               返回官网
             </Link>
             <Button variant="ghost" size="xs" onClick={logout}>

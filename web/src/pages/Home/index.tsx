@@ -57,7 +57,7 @@ export function Home() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="搜知识点或公式，如：抛物线、判别式、a²−b²…"
-            className="h-11 w-full rounded-2xl border border-border bg-background pr-10 pl-11 text-sm outline-none transition-shadow placeholder:text-text-3/70 focus:border-primary/50 focus:ring-4 focus:ring-primary/10"
+            className="h-11 w-full rounded-2xl border border-border bg-background pr-10 pl-11 text-base outline-none transition-shadow placeholder:text-text-3/70 focus:border-primary/50 focus:ring-4 focus:ring-primary/10 sm:text-sm"
             aria-label="搜索知识点"
           />
           {searching && (
@@ -78,7 +78,7 @@ export function Home() {
                 setQuery('')
                 jump(g.id)
               }}
-              className="rounded-full border border-border bg-card px-3.5 py-1.5 text-[13px] text-text-2 transition-colors hover:border-primary/40 hover:text-primary"
+              className="rounded-full border border-border bg-card px-3.5 py-2.5 text-[13px] text-text-2 transition-colors hover:border-primary/40 hover:text-primary sm:py-1.5"
             >
               {g.label} · {LESSONS.filter((l) => l.grade === g.id).length} 个
               <span className="ml-1.5 text-xs text-text-3">{g.note}</span>
@@ -125,7 +125,7 @@ export function Home() {
                     to={`/lesson/${id}`}
                     style={{ animationDelay: `${i * 60}ms` }}
                     onClick={() => snd.click()}
-                    className="group animate-rise flex items-center gap-4 rounded-2xl border border-border bg-card p-4 shadow-sm transition-[transform,box-shadow,border-color] duration-200 ease-[var(--ease-gw)] hover:-translate-y-1 hover:border-primary/35 hover:shadow-[0_2px_4px_rgba(33,31,43,0.05),0_18px_36px_-18px_rgba(33,31,43,0.32)]"
+                    className="group animate-rise flex min-w-0 items-center gap-4 rounded-2xl border border-border bg-card p-4 shadow-sm transition-[transform,box-shadow,border-color] duration-200 ease-[var(--ease-gw)] hover:-translate-y-1 hover:border-primary/35 hover:shadow-[0_2px_4px_rgba(33,31,43,0.05),0_18px_36px_-18px_rgba(33,31,43,0.32)]"
                   >
                     <span className={`flex size-14 shrink-0 items-center justify-center rounded-2xl transition-transform duration-200 ease-[var(--ease-spring)] group-hover:-rotate-6 group-hover:scale-110 ${FEATURED_ICON[lesson.grade]}`}>
                       <LessonIcon lesson={lesson} className="size-8" />
