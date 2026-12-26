@@ -120,7 +120,7 @@ function draw(canvas: HTMLCanvasElement, a: number, b: number, c: number) {
 }
 
 /** 二次函数实验台：拨 a/b/c 三根滑杆，实时看抛物线形变。 */
-export function FunctionLab() {
+export function FunctionLab({ demo = false }: { demo?: boolean }) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const [a, setA] = useState(1)
   const [b, setB] = useState(-2)
@@ -152,6 +152,25 @@ export function FunctionLab() {
       </div>
 
       <div className="flex flex-col gap-5">
+        {demo && (
+          <div className="flex flex-wrap gap-2" aria-label="抛物线演示预设" role="group">
+            {([
+              ['两个交点', -1],
+              ['一个切点', 0],
+              ['没有交点', 1],
+            ] as const).map(([label, intercept]) => (
+              <button
+                type="button"
+                key={label}
+                aria-pressed={a === 1 && b === 0 && c === intercept}
+                className="rounded-lg border border-border bg-card px-3 py-2 text-sm aria-pressed:border-primary aria-pressed:text-primary"
+                onClick={() => { setA(1); setB(0); setC(intercept); snd.click() }}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        )}
         <div
           key={formula}
           className="animate-bump rounded-xl border border-primary/20 bg-primary/5 px-4 py-3 text-center font-display text-lg font-semibold text-primary"

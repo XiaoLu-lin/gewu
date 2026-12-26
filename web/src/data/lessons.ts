@@ -1,7 +1,7 @@
 /*
  * 课程数据：学段 → 知识点实验。全部 ready，无占位。
  * 实验组件在 components/experiments 内按 ExperimentKey 注册。
- * quizzes 为随堂小测（基础 → 变式 → 挑战），纯本地反馈。
+ * quizzes 为随堂小测（基础 → 变式 → 挑战），登录后由服务端校验并保存答题。
  */
 
 export type GradeId = 'pri' | 'mid' | 'hi'

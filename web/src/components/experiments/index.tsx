@@ -1,46 +1,48 @@
-import { AngleLab } from './AngleLab'
-import { BalanceLab } from './BalanceLab'
-import { CircleAngleLab } from './CircleAngleLab'
-import { CircleAreaLab } from './CircleAreaLab'
-import { ConeCylinderLab } from './ConeCylinderLab'
-import { CoordLab } from './CoordLab'
-import { DataLab } from './DataLab'
-import { DecimalShiftLab } from './DecimalShiftLab'
-import { EquationLab } from './EquationLab'
-import { ExpLawLab } from './ExpLawLab'
-import { ExpLogLab } from './ExpLogLab'
-import { FactorLab } from './FactorLab'
-import { FractionCakeLab } from './FractionCakeLab'
-import { FunctionLab } from './FunctionLab'
-import { GraphTransformLab } from './GraphTransformLab'
-import { HyperbolaLab } from './HyperbolaLab'
-import { LinearLab } from './LinearLab'
-import { MeetingLab } from './MeetingLab'
-import { MirrorLab } from './MirrorLab'
-import { MultFormulaLab } from './MultFormulaLab'
-import { NumberLineLab } from './NumberLineLab'
-import { ParallelogramLab } from './ParallelogramLab'
-import { ProbLab } from './ProbLab'
-import { PythagoreanLab } from './PythagoreanLab'
-import { QuadFamilyLab } from './QuadFamilyLab'
-import { RadicalLab } from './RadicalLab'
-import { RootsLab } from './RootsLab'
-import { RotateLab } from './RotateLab'
-import { SequenceLab } from './SequenceLab'
-import { TangentLab } from './TangentLab'
-import { ThreeViewLab } from './ThreeViewLab'
-import { TrigLab } from './TrigLab'
-import { UnitCircleLab } from './UnitCircleLab'
-import { SetOpsLab } from './SetOpsLab'
-import { QuadIneqLab } from './QuadIneqLab'
-import { FuncPropsLab } from './FuncPropsLab'
+import { lazy } from 'react'
 import type { ExperimentKey, Lesson } from '@/data/lessons'
 
+const AngleLab = lazy(() => import('./AngleLab').then((module) => ({ default: module.AngleLab })))
+const BalanceLab = lazy(() => import('./BalanceLab').then((module) => ({ default: module.BalanceLab })))
+const CircleAngleLab = lazy(() => import('./CircleAngleLab').then((module) => ({ default: module.CircleAngleLab })))
+const CircleAreaLab = lazy(() => import('./CircleAreaLab').then((module) => ({ default: module.CircleAreaLab })))
+const ConeCylinderLab = lazy(() => import('./ConeCylinderLab').then((module) => ({ default: module.ConeCylinderLab })))
+const CoordLab = lazy(() => import('./CoordLab').then((module) => ({ default: module.CoordLab })))
+const DataLab = lazy(() => import('./DataLab').then((module) => ({ default: module.DataLab })))
+const DecimalShiftLab = lazy(() => import('./DecimalShiftLab').then((module) => ({ default: module.DecimalShiftLab })))
+const EquationLab = lazy(() => import('./EquationLab').then((module) => ({ default: module.EquationLab })))
+const ExpLawLab = lazy(() => import('./ExpLawLab').then((module) => ({ default: module.ExpLawLab })))
+const ExpLogLab = lazy(() => import('./ExpLogLab').then((module) => ({ default: module.ExpLogLab })))
+const FactorLab = lazy(() => import('./FactorLab').then((module) => ({ default: module.FactorLab })))
+const FractionCakeLab = lazy(() => import('./FractionCakeLab').then((module) => ({ default: module.FractionCakeLab })))
+const FunctionLab = lazy(() => import('./FunctionLab').then((module) => ({ default: module.FunctionLab })))
+const GraphTransformLab = lazy(() => import('./GraphTransformLab').then((module) => ({ default: module.GraphTransformLab })))
+const HyperbolaLab = lazy(() => import('./HyperbolaLab').then((module) => ({ default: module.HyperbolaLab })))
+const LinearLab = lazy(() => import('./LinearLab').then((module) => ({ default: module.LinearLab })))
+const MeetingLab = lazy(() => import('./MeetingLab').then((module) => ({ default: module.MeetingLab })))
+const MirrorLab = lazy(() => import('./MirrorLab').then((module) => ({ default: module.MirrorLab })))
+const MultFormulaLab = lazy(() => import('./MultFormulaLab').then((module) => ({ default: module.MultFormulaLab })))
+const NumberLineLab = lazy(() => import('./NumberLineLab').then((module) => ({ default: module.NumberLineLab })))
+const ParallelogramLab = lazy(() => import('./ParallelogramLab').then((module) => ({ default: module.ParallelogramLab })))
+const ProbLab = lazy(() => import('./ProbLab').then((module) => ({ default: module.ProbLab })))
+const PythagoreanLab = lazy(() => import('./PythagoreanLab').then((module) => ({ default: module.PythagoreanLab })))
+const QuadFamilyLab = lazy(() => import('./QuadFamilyLab').then((module) => ({ default: module.QuadFamilyLab })))
+const RadicalLab = lazy(() => import('./RadicalLab').then((module) => ({ default: module.RadicalLab })))
+const RootsLab = lazy(() => import('./RootsLab').then((module) => ({ default: module.RootsLab })))
+const RotateLab = lazy(() => import('./RotateLab').then((module) => ({ default: module.RotateLab })))
+const SequenceLab = lazy(() => import('./SequenceLab').then((module) => ({ default: module.SequenceLab })))
+const TangentLab = lazy(() => import('./TangentLab').then((module) => ({ default: module.TangentLab })))
+const ThreeViewLab = lazy(() => import('./ThreeViewLab').then((module) => ({ default: module.ThreeViewLab })))
+const TrigLab = lazy(() => import('./TrigLab').then((module) => ({ default: module.TrigLab })))
+const UnitCircleLab = lazy(() => import('./UnitCircleLab').then((module) => ({ default: module.UnitCircleLab })))
+const SetOpsLab = lazy(() => import('./SetOpsLab').then((module) => ({ default: module.SetOpsLab })))
+const QuadIneqLab = lazy(() => import('./QuadIneqLab').then((module) => ({ default: module.QuadIneqLab })))
+const FuncPropsLab = lazy(() => import('./FuncPropsLab').then((module) => ({ default: module.FuncPropsLab })))
+
 /** 实验注册表：知识点数据只声明 experiment key，页面按 key 取组件。 */
-export function LessonExperiment({ lesson }: { lesson: Lesson }) {
+export function LessonExperiment({ lesson, demo }: { lesson: Lesson; demo: boolean }) {
   switch (lesson.experiment as ExperimentKey) {
     case 'function':
-      return <FunctionLab />
+      return <FunctionLab demo={demo} />
     case 'numberline':
       // 小学侦探模式带任务目标，初中自由探索 + 绳子读数
       return <NumberLineLab target={lesson.id === 'number-detective' ? -2.5 : null} />
@@ -103,9 +105,9 @@ export function LessonExperiment({ lesson }: { lesson: Lesson }) {
     case 'trig':
       return <TrigLab />
     case 'circleangle':
-      return <CircleAngleLab />
+      return <CircleAngleLab demo={demo} />
     case 'prob':
-      return <ProbLab />
+      return <ProbLab demo={demo} />
     case 'setops':
       return <SetOpsLab />
     case 'quadineq':
@@ -116,41 +118,3 @@ export function LessonExperiment({ lesson }: { lesson: Lesson }) {
       return null
   }
 }
-
-export { FunctionLab } from './FunctionLab'
-export { NumberLineLab } from './NumberLineLab'
-export { HyperbolaLab } from './HyperbolaLab'
-export { RotateLab } from './RotateLab'
-export { UnitCircleLab } from './UnitCircleLab'
-export { FractionCakeLab } from './FractionCakeLab'
-export { MirrorLab } from './MirrorLab'
-export { CircleAreaLab } from './CircleAreaLab'
-export { DecimalShiftLab } from './DecimalShiftLab'
-export { ParallelogramLab } from './ParallelogramLab'
-export { ConeCylinderLab } from './ConeCylinderLab'
-export { MeetingLab } from './MeetingLab'
-export { ThreeViewLab } from './ThreeViewLab'
-export { BalanceLab } from './BalanceLab'
-export { LinearLab } from './LinearLab'
-export { PythagoreanLab } from './PythagoreanLab'
-export { GraphTransformLab } from './GraphTransformLab'
-export { SequenceLab } from './SequenceLab'
-export { TangentLab } from './TangentLab'
-export { ExpLogLab } from './ExpLogLab'
-export { AngleLab } from './AngleLab'
-export { CircleAngleLab } from './CircleAngleLab'
-export { CoordLab } from './CoordLab'
-export { DataLab } from './DataLab'
-export { EquationLab } from './EquationLab'
-export { ExpLawLab } from './ExpLawLab'
-export { FactorLab } from './FactorLab'
-export { MultFormulaLab } from './MultFormulaLab'
-export { ProbLab } from './ProbLab'
-export { QuadFamilyLab } from './QuadFamilyLab'
-export { RadicalLab } from './RadicalLab'
-export { RootsLab } from './RootsLab'
-export { TrigLab } from './TrigLab'
-export { SetOpsLab } from './SetOpsLab'
-export { QuadIneqLab } from './QuadIneqLab'
-export { FuncPropsLab } from './FuncPropsLab'
-export { QuizCard } from './QuizCard'

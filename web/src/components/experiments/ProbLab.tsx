@@ -2,15 +2,14 @@ import { useState } from 'react'
 import { snd } from '@/hooks/useSound'
 
 /** 概率初步：骰子掷 1 次像玄学，掷 1000 次频率自己向 1/6 收敛。 */
-export function ProbLab() {
+export function ProbLab({ demo = false }: { demo?: boolean }) {
   const [counts, setCounts] = useState<number[]>([0, 0, 0, 0, 0, 0])
-  const [total, setTotal] = useState(0)
+  const total = counts.reduce((sum, count) => sum + count, 0)
 
-  const roll = (n: number) => {
-    const next = [...counts]
+  const roll = (n: number, restart = false) => {
+    const next = restart ? [0, 0, 0, 0, 0, 0] : [...counts]
     for (let i = 0; i < n; i++) next[Math.floor(Math.random() * 6)]++
     setCounts(next)
-    setTotal(total + n)
     if (n === 1) snd.pick()
     else snd.ok()
   }
@@ -19,7 +18,17 @@ export function ProbLab() {
   return (
     <div>
       <div className="rounded-2xl border border-border bg-card p-4">
-        <div className="flex h-40 items-end gap-3">
+        {demo && (
+          <div className="mb-3 flex flex-wrap gap-2" role="group" aria-label="掷骰子演示预设">
+            {[20, 200, 1000].map((size) => (
+              <button key={size} type="button" onClick={() => roll(size, true)}
+                className="rounded-lg border border-border bg-card px-3 py-2 text-sm hover:border-primary">
+                重新掷 {size} 次
+              </button>
+            ))}
+          </div>
+        )}
+        <div className="flex h-40 items-stretch gap-1.5 sm:gap-3">
           {counts.map((c, i) => (
             <div key={i} className="relative flex flex-1 flex-col items-center gap-1">
               <span className="font-mono text-xs text-text-2">{total ? `${((c / total) * 100).toFixed(1)}%` : '—'}</span>
@@ -44,7 +53,7 @@ export function ProbLab() {
           <button onClick={() => roll(1)} className="rounded-lg border border-border bg-card px-3.5 py-2.5 text-sm hover:border-gw-grape sm:py-1.5">掷 1 次</button>
           <button onClick={() => roll(20)} className="rounded-lg border border-border bg-card px-3.5 py-2.5 text-sm hover:border-gw-grape sm:py-1.5">掷 20 次</button>
           <button onClick={() => roll(200)} className="rounded-lg border border-border bg-card px-3.5 py-2.5 text-sm hover:border-gw-grape sm:py-1.5">掷 200 次</button>
-          <button onClick={() => { setCounts([0, 0, 0, 0, 0, 0]); setTotal(0) }} className="rounded-lg px-3 py-2.5 text-sm text-text-3 hover:text-gw-coral sm:py-1.5">
+          <button onClick={() => setCounts([0, 0, 0, 0, 0, 0])} className="rounded-lg px-3 py-2.5 text-sm text-text-3 hover:text-gw-coral sm:py-1.5">
             清零
           </button>
           <span className="ml-2 text-sm text-text-3">
@@ -53,8 +62,8 @@ export function ProbLab() {
         </div>
       </div>
       <p className="mt-3 text-xs text-text-3">
-        橙色虚线是理论值 1/6 ≈ 16.7%。掷 20 次柱子高低错落叫<b>随机波动</b>；掷上千次后全贴到虚线上叫
-        <b>大数定律</b>——概率是"大量重复"才现形的规律，单局输赢说明不了什么。
+        橙色虚线是理论值 1/6 ≈ 16.7%。掷 20 次柱子高低错落叫<b>随机波动</b>；大量重复后，各柱通常更接近虚线，这体现了
+        <b>大数定律</b>——单局结果不能代表长期频率。
       </p>
     </div>
   )

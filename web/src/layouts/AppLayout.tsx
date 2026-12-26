@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { Link, Outlet, useLocation } from 'react-router-dom'
+import { Link, Outlet, ScrollRestoration, useLocation } from 'react-router-dom'
 import { Volume2, VolumeX } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { GRADES, findLesson } from '@/data/lessons'
@@ -12,9 +12,8 @@ export function AppLayout() {
   const muted = useMuted()
   const { pathname } = useLocation()
 
-  // 切换页面时重置滚动、同步标题与分享描述、上报页面访问
+  // 切换页面时同步标题与分享描述、上报页面访问
   useEffect(() => {
-    window.scrollTo(0, 0)
     trackPageView(pathname)
     const lessonId = pathname.startsWith('/lesson/') ? pathname.slice('/lesson/'.length) : ''
     const lesson = lessonId ? findLesson(lessonId) : undefined
@@ -39,20 +38,23 @@ export function AppLayout() {
               GeWu Lab
             </span>
           </Link>
-          <Button
-            variant="ghost"
-            size="icon"
-            aria-label={muted ? '开启音效' : '静音音效'}
-            title={muted ? '开启音效' : '静音音效'}
-            onClick={() => {
-              const next = !muted
-              setMuted(next)
-              if (!next) snd.click()
-            }}
-            className={muted ? 'text-text-3' : 'hover:text-primary'}
-          >
-            {muted ? <VolumeX className="size-4.5" /> : <Volume2 className="size-4.5" />}
-          </Button>
+          <div className="flex items-center gap-2">
+            <Link to="/learning" className="rounded-lg px-2 py-2 text-sm text-text-2 hover:text-primary">我的学习</Link>
+            <Button
+              variant="ghost"
+              size="icon"
+              aria-label={muted ? '开启音效' : '静音音效'}
+              title={muted ? '开启音效' : '静音音效'}
+              onClick={() => {
+                const next = !muted
+                setMuted(next)
+                if (!next) snd.click()
+              }}
+              className={muted ? 'text-text-3' : 'hover:text-primary'}
+            >
+              {muted ? <VolumeX className="size-4.5" /> : <Volume2 className="size-4.5" />}
+            </Button>
+          </div>
         </div>
       </header>
 
@@ -60,18 +62,11 @@ export function AppLayout() {
         <Outlet />
       </main>
 
+      <ScrollRestoration getKey={(location) => location.pathname === '/' ? location.pathname + location.search : location.key} />
+
       <footer className="border-t border-border/70 py-6 text-center text-xs text-text-3">
         格物 · 亲手拨动知识 —— 打开即用，无需注册
-        <span className="mx-1.5 text-border">|</span>
-        部分互动设计改编自 MIT 开源项目
-        <a
-          href="https://github.com/joeseesun/mathlearn"
-          target="_blank"
-          rel="noreferrer"
-          className="inline-block py-2.5 underline decoration-dotted underline-offset-2 hover:text-primary"
-        >
-          mathlearn
-        </a>
+        {/* 部分互动设计改编自 MIT 开源项目 mathlearn（https://github.com/joeseesun/mathlearn）。 */}
       </footer>
     </div>
   )

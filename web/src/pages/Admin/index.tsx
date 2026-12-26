@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowLeft, BarChart3, Eye, Lock, RefreshCw, Users } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { findLesson } from '@/data/lessons'
 import { setPageMeta } from '@/lib/pageMeta'
 
 interface DayStat {
@@ -18,6 +19,13 @@ interface TypeStat {
   type: string
   count: number
 }
+interface LessonStat {
+  path: string
+  viewSessions: number
+  interactSessions: number
+  submitSessions: number
+  completeSessions: number
+}
 interface Summary {
   days: number
   pv: number
@@ -27,6 +35,7 @@ interface Summary {
   daily: DayStat[]
   pages: PageStat[]
   types: TypeStat[]
+  lessons?: LessonStat[]
 }
 interface EventItem {
   eventId: string
@@ -331,6 +340,36 @@ export function Admin() {
             </div>
           </section>
         </div>
+
+        <section className="rounded-2xl border border-border bg-card p-5 shadow-sm">
+          <h3 className="text-sm font-semibold">课程参与</h3>
+          <p className="mt-1 text-xs text-text-3">各列按浏览会话去重。完成小测指同次打开课程期间提交了全部题目。</p>
+          <div className="mt-3 overflow-x-auto">
+            <table className="w-full min-w-[520px] text-sm">
+              <thead className="border-b border-border text-xs text-text-3">
+                <tr>
+                  <th scope="col" className="py-2 text-left font-medium">课程</th>
+                  {['打开详情', '操作实验', '提交小测', '完成小测'].map((label) => (
+                    <th key={label} scope="col" className="px-2 py-2 text-right font-medium">{label}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {(summary?.lessons ?? []).map((lesson) => (
+                  <tr key={lesson.path} className="border-b border-border/60 last:border-0">
+                    <td className="py-2">{findLesson(lesson.path.slice('/lesson/'.length))?.title ?? lesson.path}</td>
+                    {[lesson.viewSessions, lesson.interactSessions, lesson.submitSessions, lesson.completeSessions].map((count, index) => (
+                      <td key={index} className="px-2 py-2 text-right font-mono">{count}</td>
+                    ))}
+                  </tr>
+                ))}
+                {!summary?.lessons?.length && (
+                  <tr><td colSpan={5} className="py-6 text-center text-xs text-text-3">暂无课程参与数据</td></tr>
+                )}
+              </tbody>
+            </table>
+          </div>
+        </section>
 
         <section className="rounded-2xl border border-border bg-card p-5 shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-2">

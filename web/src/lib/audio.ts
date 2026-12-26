@@ -43,16 +43,28 @@ let unlocked = false
 
 /**
  * iOS Safari 要求 AudioContext 的创建、resume 与音频节点排程都发生在
- * 用户手势的同步调用栈内。首次轻触时在捕获阶段同步解锁音频通道。
+ * 用户手势的同步调用栈内。触屏在手指抬起时尝试解锁音频通道。
  */
 export function unlockAudio(): void {
   if (unlocked || typeof window === 'undefined') return
-  const events: (keyof WindowEventMap)[] = ['pointerdown', 'touchstart', 'keydown']
-  const handler = () => {
-    const ac = ensureCtx()
-    if (ac) {
-      if (ac.state === 'suspended') void ac.resume()
-      try {
+  const events: (keyof WindowEventMap)[] = ['pointerdown', 'pointerup', 'touchend', 'keydown']
+  const finish = (ac: AudioContext) => {
+    if (ac.state !== 'running') return
+    unlocked = true
+    events.forEach((e) => window.removeEventListener(e, handler, true))
+  }
+  const handler = (event: Event) => {
+    if (typeof PointerEvent !== 'undefined' && event instanceof PointerEvent) {
+      const isActivation = (event.type === 'pointerdown') === (event.pointerType === 'mouse')
+      if (!isActivation) return
+    }
+    try {
+      const ac = ensureCtx()
+      if (!ac) return
+      if (ac.state !== 'running') {
+        void ac.resume().then(() => finish(ac)).catch(() => {
+          // 保留监听，等下一次用户手势重试。
+        })
         const osc = ac.createOscillator()
         const gain = ac.createGain()
         gain.gain.value = 0.0001
@@ -60,12 +72,11 @@ export function unlockAudio(): void {
         gain.connect(ac.destination)
         osc.start()
         osc.stop(ac.currentTime + 0.001)
-      } catch {
-        // 解锁失败时静默降级
       }
+      finish(ac)
+    } catch {
+      // 解锁失败时静默降级
     }
-    unlocked = true
-    events.forEach((e) => window.removeEventListener(e, handler, true))
   }
   events.forEach((e) => window.addEventListener(e, handler, true))
 }
@@ -81,7 +92,11 @@ export function beep(
     const ac = ensureCtx()
     if (!ac) return
     // 不把 tone() 放进 resume().then()：异步回调会脱离 iOS 的手势上下文
-    if (ac.state === 'suspended') void ac.resume()
+    if (ac.state !== 'running') {
+      void ac.resume().catch(() => {
+        // 音频恢复失败时静默降级。
+      })
+    }
     tone(freq, dur, type, vol)
   } catch {
     // 音频不可用时静默降级

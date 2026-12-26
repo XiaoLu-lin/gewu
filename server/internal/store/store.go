@@ -63,6 +63,18 @@ func (s *Store) migrate() error {
 			id         TEXT PRIMARY KEY,
 			created_at TEXT NOT NULL
 		)`,
+		`CREATE TABLE IF NOT EXISTS accounts (
+			user_id TEXT PRIMARY KEY REFERENCES users(id), username TEXT NOT NULL UNIQUE,
+			salt BLOB NOT NULL, password_hash BLOB NOT NULL
+		)`,
+		`CREATE TABLE IF NOT EXISTS account_sessions (
+			token_hash BLOB PRIMARY KEY, user_id TEXT NOT NULL REFERENCES accounts(user_id), expires_at INTEGER NOT NULL
+		)`,
+		`CREATE INDEX IF NOT EXISTS idx_sessions_expiry ON account_sessions(expires_at)`,
+		`CREATE TABLE IF NOT EXISTS learning_submissions (
+			user_id TEXT NOT NULL REFERENCES users(id), submission_id TEXT NOT NULL,
+			PRIMARY KEY (user_id, submission_id)
+		)`,
 		`CREATE TABLE IF NOT EXISTS progress (
 			user_id    TEXT NOT NULL REFERENCES users(id),
 			lesson_id  TEXT NOT NULL,
@@ -184,11 +196,29 @@ func (s *Store) PutProgress(userID, lessonID, status string, score int) (Streak,
 
 // RecordAttempt 记一次答题：答错进错题本（累加计数），答对则移除该题错题记录。
 func (s *Store) RecordAttempt(userID, lessonID, questionID string, chosen int, correct bool) (Streak, error) {
+	return s.recordAttempt(userID, lessonID, questionID, chosen, correct, "", 0)
+}
+
+func (s *Store) recordAttempt(userID, lessonID, questionID string, chosen int, correct bool, submissionID string, quizCount int) (Streak, error) {
 	tx, err := s.db.Begin()
 	if err != nil {
 		return Streak{}, err
 	}
 	defer tx.Rollback()
+
+	if submissionID != "" {
+		result, err := tx.Exec(`INSERT INTO learning_submissions(user_id, submission_id) VALUES (?, ?) ON CONFLICT DO NOTHING`, userID, submissionID)
+		if err != nil {
+			return Streak{}, err
+		}
+		count, err := result.RowsAffected()
+		if err != nil {
+			return Streak{}, err
+		}
+		if count == 0 {
+			return Streak{}, nil
+		}
+	}
 
 	c := 0
 	if correct {
@@ -216,6 +246,26 @@ func (s *Store) RecordAttempt(userID, lessonID, questionID string, chosen int, c
 			return Streak{}, err
 		}
 	}
+	if quizCount > 0 {
+		var answered, earned int
+		if err := tx.QueryRow(`SELECT COUNT(*), COALESCE(SUM(correct), 0) FROM quiz_attempts WHERE id IN (
+			SELECT MAX(id) FROM quiz_attempts WHERE user_id = ? AND lesson_id = ? GROUP BY question_id
+		)`, userID, lessonID).Scan(&answered, &earned); err != nil {
+			return Streak{}, err
+		}
+		status := "learning"
+		if answered >= quizCount {
+			status = "done"
+		}
+		if _, err := tx.Exec(`INSERT INTO progress(user_id, lesson_id, status, best_score, updated_at) VALUES (?, ?, ?, ?, ?)
+			ON CONFLICT(user_id, lesson_id) DO UPDATE SET
+			status = CASE WHEN progress.status = 'done' THEN 'done' ELSE excluded.status END,
+			best_score = MAX(progress.best_score, excluded.best_score), updated_at = excluded.updated_at`,
+			userID, lessonID, status, earned*100/quizCount, now()); err != nil {
+			return Streak{}, err
+		}
+	}
+
 	streak, err := s.touchStreakTx(tx, userID)
 	if err != nil {
 		return Streak{}, err
@@ -281,4 +331,4 @@ func (s *Store) touchStreakTx(tx *sql.Tx, userID string) (Streak, error) {
 	return st, nil
 }
 
-func now() string { return time.Now().UTC().Format(time.RFC3339) }
+func now() string { return time.Now().UTC().Format(time.RFC3339Nano) }

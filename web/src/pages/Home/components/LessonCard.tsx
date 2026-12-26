@@ -19,11 +19,12 @@ const ACCENT_TEXT = {
 } as const
 
 /** 首页知识点卡片：演示台视觉块 + 公式片段 + 点击进入实验。 */
-export function LessonCard({ lesson, index }: { lesson: Lesson; index: number }) {
+export function LessonCard({ lesson, index, backTo }: { lesson: Lesson; index: number; backTo: string }) {
   const peek = LESSON_INSIGHTS[lesson.id]?.formulas[0]?.expr ?? ''
   return (
     <Link
       to={`/lesson/${lesson.id}`}
+      state={{ backTo }}
       style={{ animationDelay: `${Math.min(index, 8) * 60}ms` }}
       onClick={() => snd.click()}
       className="group animate-rise block rounded-2xl border border-border bg-card p-3 text-card-foreground shadow-[0_1px_2px_rgba(33,31,43,0.04),0_10px_28px_-18px_rgba(33,31,43,0.25)] transition-[transform,box-shadow,border-color] duration-200 ease-[var(--ease-gw)] hover:-translate-y-1 hover:border-primary/35 hover:shadow-[0_2px_4px_rgba(33,31,43,0.05),0_18px_36px_-18px_rgba(33,31,43,0.32)]"

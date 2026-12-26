@@ -53,8 +53,45 @@
     "tagline": "对称轴两边到底像不像",
     "glyph": "🪞",
     "difficulty": 1,
-    "status": "soon",
-    "quizzes": []
+    "status": "ready",
+    "quizzes": [
+      {
+        "id": "shape-mirror:q1",
+        "prompt": "点 A(−3, 2) 关于 y 轴对称的点的坐标是？",
+        "options": [
+          "(3, 2)",
+          "(−3, −2)",
+          "(−3, 2)",
+          "(3, −2)"
+        ],
+        "answer": 0,
+        "explain": "关于 y 轴对称：横坐标变相反数，纵坐标不动。"
+      },
+      {
+        "id": "shape-mirror:q2",
+        "prompt": "下列字母中是轴对称图形的是？",
+        "options": [
+          "F",
+          "A",
+          "G",
+          "R"
+        ],
+        "answer": 1,
+        "explain": "A 沿竖直中线对折，左右两半完全重合；F、G、R 都找不到这样一条折线。"
+      },
+      {
+        "id": "shape-mirror:q3",
+        "prompt": "轴对称图形中，对应点的连线与对称轴的关系是？",
+        "options": [
+          "互相平行",
+          "被对称轴垂直平分",
+          "只是被平分",
+          "只是垂直"
+        ],
+        "answer": 1,
+        "explain": "对称轴垂直平分任意一对对应点所连的线段——这是轴对称的性质定理。"
+      }
+    ]
   },
   {
     "id": "fraction-cake",
@@ -63,8 +100,374 @@
     "tagline": "1/2 和 2/4 为什么一样大",
     "glyph": "🍰",
     "difficulty": 2,
-    "status": "soon",
-    "quizzes": []
+    "status": "ready",
+    "quizzes": [
+      {
+        "id": "fraction-cake:q1",
+        "prompt": "1/2 + 1/3 等于？",
+        "options": [
+          "2/5",
+          "5/6",
+          "2/3",
+          "1/6"
+        ],
+        "answer": 1,
+        "explain": "通分到 6：3/6 + 2/6 = 5/6。分子、分母分别相加是经典错误。"
+      },
+      {
+        "id": "fraction-cake:q2",
+        "prompt": "1/2 和 2/4 的大小关系是？",
+        "options": [
+          "1/2 大",
+          "2/4 大",
+          "完全相等",
+          "没法比"
+        ],
+        "answer": 2,
+        "explain": "把 1/2 的两半再各对半切，正好得到 4 份中的 2 份——份数变了，总量没变。"
+      },
+      {
+        "id": "fraction-cake:q3",
+        "prompt": "3/4 − 1/6 等于？",
+        "options": [
+          "7/12",
+          "2/2",
+          "5/12",
+          "1/3"
+        ],
+        "answer": 0,
+        "explain": "公分母 12：9/12 − 2/12 = 7/12。先统一切法，再动分子。"
+      }
+    ]
+  },
+  {
+    "id": "circle-area",
+    "grade": "pri",
+    "title": "圆面积推导",
+    "tagline": "把圆切拼成一个长方形",
+    "glyph": "🥧",
+    "difficulty": 2,
+    "status": "ready",
+    "quizzes": [
+      {
+        "id": "circle-area:q1",
+        "prompt": "半径 2 的圆，面积是？",
+        "options": [
+          "4π",
+          "2π",
+          "8π",
+          "π"
+        ],
+        "answer": 0,
+        "explain": "S = πr² = π × 2² = 4π。先平方再乘 π。"
+      },
+      {
+        "id": "circle-area:q2",
+        "prompt": "圆的半径扩大到 2 倍，面积扩大到？",
+        "options": [
+          "2 倍",
+          "3 倍",
+          "4 倍",
+          "不变"
+        ],
+        "answer": 2,
+        "explain": "S = πr² 里 r 是平方：r → 2r 时面积 = 4πr²。周长只翻 2 倍，面积翻 4 倍。"
+      },
+      {
+        "id": "circle-area:q3",
+        "prompt": "拼出的近似长方形，它的\"长\"等于？",
+        "options": [
+          "r",
+          "πr",
+          "2πr",
+          "πr²"
+        ],
+        "answer": 1,
+        "explain": "上下两条边各是半个圆周：2πr ÷ 2 = πr。"
+      }
+    ]
+  },
+  {
+    "id": "decimal-point",
+    "grade": "pri",
+    "title": "小数点搬家",
+    "tagline": "数字不动，点位动",
+    "glyph": "🚚",
+    "difficulty": 1,
+    "status": "ready",
+    "quizzes": [
+      {
+        "id": "decimal-point:q1",
+        "prompt": "3.05 × 100 = ？",
+        "options": [
+          "305",
+          "30.5",
+          "3.0500",
+          "0.305"
+        ],
+        "answer": 0,
+        "explain": "×100 小数点右移两位：3.05 → 305，位数不够补一个 0。"
+      },
+      {
+        "id": "decimal-point:q2",
+        "prompt": "把 42 的小数点向左移动三位得到？",
+        "options": [
+          "0.042",
+          "4.2",
+          "0.42",
+          "42000"
+        ],
+        "answer": 0,
+        "explain": "左移：4.2 → 0.42 → 0.042，每多移一位前面补一个 0 占位。"
+      },
+      {
+        "id": "decimal-point:q3",
+        "prompt": "0.9 米等于多少厘米？",
+        "options": [
+          "9 厘米",
+          "90 厘米",
+          "900 厘米",
+          "0.09 厘米"
+        ],
+        "answer": 1,
+        "explain": "1 米 = 100 厘米，0.9 × 100 = 90 厘米（也就是 9 分米）。"
+      }
+    ]
+  },
+  {
+    "id": "parallelogram-cut",
+    "grade": "pri",
+    "title": "平行四边形变身",
+    "tagline": "剪一刀平移就是长方形",
+    "glyph": "✂️",
+    "difficulty": 2,
+    "status": "ready",
+    "quizzes": [
+      {
+        "id": "parallelogram-cut:q1",
+        "prompt": "底 8 厘米、高 3 厘米的平行四边形面积是？",
+        "options": [
+          "24 平方厘米",
+          "11 平方厘米",
+          "要斜边才知道",
+          "算不出来"
+        ],
+        "answer": 0,
+        "explain": "S = 底 × 高 = 8 × 3 = 24，和斜边长度毫无关系。"
+      },
+      {
+        "id": "parallelogram-cut:q2",
+        "prompt": "把活动框架拉扁一些（高变小），面积会？",
+        "options": [
+          "变大",
+          "变小",
+          "不变",
+          "无法判断"
+        ],
+        "answer": 1,
+        "explain": "四条边没动所以周长不变；高变小 → 底×高变小。"
+      },
+      {
+        "id": "parallelogram-cut:q3",
+        "prompt": "等底等高的两个平行四边形，一定相等的是？",
+        "options": [
+          "周长",
+          "面积",
+          "形状",
+          "对角线"
+        ],
+        "answer": 1,
+        "explain": "面积只认底和高；倾斜程度可以完全不同，周长随之不同。"
+      }
+    ]
+  },
+  {
+    "id": "cylinder-cone",
+    "grade": "pri",
+    "title": "圆柱与圆锥",
+    "tagline": "三次倒水倒出来的 1/3",
+    "glyph": "🥤",
+    "difficulty": 3,
+    "status": "ready",
+    "quizzes": [
+      {
+        "id": "cylinder-cone:q1",
+        "prompt": "圆柱体积 30 立方厘米，与它等底等高的圆锥体积是？",
+        "options": [
+          "10",
+          "15",
+          "20",
+          "90"
+        ],
+        "answer": 0,
+        "explain": "等底等高时 V锥 = ⅓ V柱 = 10 立方厘米。"
+      },
+      {
+        "id": "cylinder-cone:q2",
+        "prompt": "底面积 6 平方厘米、高 2 厘米的圆锥体积是？",
+        "options": [
+          "12",
+          "4",
+          "2",
+          "36"
+        ],
+        "answer": 1,
+        "explain": "V = ⅓ × 6 × 2 = 4 立方厘米。先乘再除 3，别忘那个 ⅓。"
+      },
+      {
+        "id": "cylinder-cone:q3",
+        "prompt": "\"倒 3 次装满\"成立的关键条件是？",
+        "options": [
+          "杯子材质相同",
+          "圆锥圆柱等底等高",
+          "圆锥必须更高",
+          "圆柱必须更粗"
+        ],
+        "answer": 1,
+        "explain": "只有等底等高才保证 V锥 = ⅓V柱，这是实验成立的前提。"
+      }
+    ]
+  },
+  {
+    "id": "meeting-problem",
+    "grade": "pri",
+    "title": "相遇问题",
+    "tagline": "线段图上两人同时出发",
+    "glyph": "🤝",
+    "difficulty": 3,
+    "status": "ready",
+    "quizzes": [
+      {
+        "id": "meeting-problem:q1",
+        "prompt": "两地相距 600 米，两人分别以 60、40 米/分同时相对而行，几分钟后相遇？",
+        "options": [
+          "5 分钟",
+          "6 分钟",
+          "10 分钟",
+          "12 分钟"
+        ],
+        "answer": 1,
+        "explain": "速度和 100 米/分：600 ÷ 100 = 6 分钟。"
+      },
+      {
+        "id": "meeting-problem:q2",
+        "prompt": "相遇地点偏向哪边？",
+        "options": [
+          "走得快的一边",
+          "走得慢的一边",
+          "正中间",
+          "看谁先出发"
+        ],
+        "answer": 1,
+        "explain": "时间相同，速度慢的人走的路程短，相遇点自然挨着\"走得慢\"的那一方。"
+      },
+      {
+        "id": "meeting-problem:q3",
+        "prompt": "\"每分钟两人之间的距离缩短 100 米\"说的是？",
+        "options": [
+          "快者的速度",
+          "速度和",
+          "平均速度",
+          "路程差"
+        ],
+        "answer": 1,
+        "explain": "相对而行时每分钟共同\"吃掉\" (v₁ + v₂) 米，缩短量就是速度和。"
+      }
+    ]
+  },
+  {
+    "id": "three-view",
+    "grade": "pri",
+    "title": "观察物体三视图",
+    "tagline": "同一堆积木三种剪影",
+    "glyph": "🧊",
+    "difficulty": 2,
+    "status": "ready",
+    "quizzes": [
+      {
+        "id": "three-view:q1",
+        "prompt": "从上面看是一个 1×1 正方形，从正面看高 3 层，这堆积木至少有几块？",
+        "options": [
+          "3 块",
+          "4 块",
+          "5 块",
+          "9 块"
+        ],
+        "answer": 0,
+        "explain": "地上只占一格、摞三层：3 块就够了。"
+      },
+      {
+        "id": "three-view:q2",
+        "prompt": "能反映\"前后位置\"关系的是哪个视图？",
+        "options": [
+          "正视图",
+          "左视图",
+          "俯视图",
+          "B 和 C 都行"
+        ],
+        "answer": 3,
+        "explain": "左视图和俯视图都包含前后方向的维度；只有正视图是\"压扁\"了前后的。"
+      },
+      {
+        "id": "three-view:q3",
+        "prompt": "往模型上再加 1 块积木，三个视图可以？",
+        "options": [
+          "必须都变",
+          "至少变一个",
+          "可能一个都不变",
+          "只变俯视图"
+        ],
+        "answer": 2,
+        "explain": "把新方块正好摆在某个已有方块的正后方/正下方等\"被挡住\"的位置，三张照片可以一张都不变。"
+      }
+    ]
+  },
+  {
+    "id": "op-laws",
+    "grade": "pri",
+    "title": "运算律的天平",
+    "tagline": "怎么拨都永远平的那杆秤",
+    "glyph": "⚖️",
+    "difficulty": 1,
+    "status": "ready",
+    "quizzes": [
+      {
+        "id": "op-laws:q1",
+        "prompt": "25 × 44 = 25 × 40 + 25 × 4 运用了？",
+        "options": [
+          "交换律",
+          "结合律",
+          "分配律",
+          "以上都不对"
+        ],
+        "answer": 2,
+        "explain": "把 44 拆成 40+4 分别去乘再相加——乘法分配律，口算神器。"
+      },
+      {
+        "id": "op-laws:q2",
+        "prompt": "下面属于结合律的是？",
+        "options": [
+          "3+5 = 5+3",
+          "(2+3)+4 = 2+(3+4)",
+          "2×(3+5) = 2×3+2×5",
+          "a+b = b+a"
+        ],
+        "answer": 1,
+        "explain": "A、D 是交换律，C 是分配律；只有 B 换了\"先算谁\"的分组，是结合律。"
+      },
+      {
+        "id": "op-laws:q3",
+        "prompt": "计算 102 × 15 最顺路的拆法是？",
+        "options": [
+          "100×15 + 2",
+          "(100+2)×15 = 1500+30",
+          "102×10 + 5",
+          "101×15 + 1"
+        ],
+        "answer": 1,
+        "explain": "分配律：102×15 = (100+2)×15 = 1500+30 = 1530。选项 A 少乘了个 15。"
+      }
+    ]
   },
   {
     "id": "rational-line",
@@ -255,6 +658,711 @@
     ]
   },
   {
+    "id": "linear-function",
+    "grade": "mid",
+    "title": "一次函数图像",
+    "tagline": "k 管坡、b 管起点",
+    "glyph": "📈",
+    "difficulty": 2,
+    "status": "ready",
+    "quizzes": [
+      {
+        "id": "linear-function:q1",
+        "prompt": "y = −2x + 4 与 x 轴的交点是？",
+        "options": [
+          "(2, 0)",
+          "(−2, 0)",
+          "(0, 4)",
+          "(4, 0)"
+        ],
+        "answer": 0,
+        "explain": "令 y = 0：−2x + 4 = 0 → x = 2。(0, 4) 是与 y 轴的交点，别混淆。"
+      },
+      {
+        "id": "linear-function:q2",
+        "prompt": "直线过 (0, −3) 且 y 随 x 增大而增大，它可能是？",
+        "options": [
+          "y = −2x − 3",
+          "y = 2x − 3",
+          "y = 2x + 3",
+          "y = −3x"
+        ],
+        "answer": 1,
+        "explain": "b = −3 定出发点，增减性要求 k > 0——只有 2x − 3 两头都对。"
+      },
+      {
+        "id": "linear-function:q3",
+        "prompt": "保持 b 不变、把 k 从 2 滑到 −2，直线如何运动？",
+        "options": [
+          "上下平移",
+          "绕点 (0, b) 旋转",
+          "绕原点旋转",
+          "完全不变"
+        ],
+        "answer": 1,
+        "explain": "b 不变 → 恒过 (0, b)；斜率换号 → 上坡变下坡，整条线绕那个出发点转。"
+      }
+    ]
+  },
+  {
+    "id": "pythagorean",
+    "grade": "mid",
+    "title": "勾股定理弦图",
+    "tagline": "赵爽藏在七巧板里的定理",
+    "glyph": "🧭",
+    "difficulty": 3,
+    "status": "ready",
+    "quizzes": [
+      {
+        "id": "pythagorean:q1",
+        "prompt": "两直角边为 6 和 8，斜边是？",
+        "options": [
+          "10",
+          "12",
+          "14",
+          "24"
+        ],
+        "answer": 0,
+        "explain": "√(36 + 64) = √100 = 10。3-4-5 的 2 倍放大，是高频勾股数。"
+      },
+      {
+        "id": "pythagorean:q2",
+        "prompt": "以下哪组边长能构成直角三角形？",
+        "options": [
+          "5, 6, 7",
+          "8, 15, 17",
+          "4, 5, 6",
+          "7, 8, 9"
+        ],
+        "answer": 1,
+        "explain": "8² + 15² = 64 + 225 = 289 = 17²。其余组都不满足平方和关系。"
+      },
+      {
+        "id": "pythagorean:q3",
+        "prompt": "斜边 13、一条直角边 5，另一条直角边是？",
+        "options": [
+          "8",
+          "12",
+          "√194",
+          "11"
+        ],
+        "answer": 1,
+        "explain": "√(169 − 25) = √144 = 12。是\"平方差再开方\"，不是 13 − 5。"
+      }
+    ]
+  },
+  {
+    "id": "power-laws",
+    "grade": "mid",
+    "title": "幂的运算",
+    "tagline": "指数是珠子个数，运算就是数珠子",
+    "glyph": "🧮",
+    "difficulty": 2,
+    "status": "ready",
+    "quizzes": [
+      {
+        "id": "power-laws:q1",
+        "prompt": "2³ × 2⁴ 等于？",
+        "options": [
+          "2⁷",
+          "2¹²",
+          "4⁷",
+          "2¹"
+        ],
+        "answer": 0,
+        "explain": "同底数相乘指数相加：3 + 4 = 7。底数不变——珠子串还是 a 串，只是变长。"
+      },
+      {
+        "id": "power-laws:q2",
+        "prompt": "(a³)² 等于？",
+        "options": [
+          "a⁵",
+          "a⁶",
+          "a⁹",
+          "a³"
+        ],
+        "answer": 1,
+        "explain": "幂的乘方指数相乘：3 × 2 = 6。两串各 3 个，一共 6 个。"
+      },
+      {
+        "id": "power-laws:q3",
+        "prompt": "5⁰ 等于？",
+        "options": [
+          "0",
+          "1",
+          "5",
+          "没意义"
+        ],
+        "answer": 1,
+        "explain": "任何非零数的 0 次方都是 1：5² ÷ 5² = 5⁰，而它显然等于 1。"
+      }
+    ]
+  },
+  {
+    "id": "mult-formula",
+    "grade": "mid",
+    "title": "乘法公式面积模型",
+    "tagline": "(a+b)² 剪开拼图，面积自己会算",
+    "glyph": "🟦",
+    "difficulty": 2,
+    "status": "ready",
+    "quizzes": [
+      {
+        "id": "mult-formula:q1",
+        "prompt": "(x + 3)² 展开等于？",
+        "options": [
+          "x² + 9",
+          "x² + 3x + 9",
+          "x² + 6x + 9",
+          "x² + 6x + 3"
+        ],
+        "answer": 2,
+        "explain": "中间项是两块 3x：x² + 2·3·x + 3² = x² + 6x + 9。面积图上那两条橙色长方形。"
+      },
+      {
+        "id": "mult-formula:q2",
+        "prompt": "101² − 99² 最快怎么算？",
+        "options": [
+          "逐个平方再减",
+          "(101+99)(101−99) = 400",
+          "≈200",
+          "算不出来"
+        ],
+        "answer": 1,
+        "explain": "平方差公式：a²−b² = (a+b)(a−b) = 200 × 2 = 400，比硬平方快十倍。"
+      },
+      {
+        "id": "mult-formula:q3",
+        "prompt": "x² + kx + 9 是完全平方式，k = ？",
+        "options": [
+          "3",
+          "6",
+          "±6",
+          "9"
+        ],
+        "answer": 2,
+        "explain": "(x±3)² = x² ± 6x + 9，中间项可正可负，所以 k = ±6——漏负根是经典失分。"
+      }
+    ]
+  },
+  {
+    "id": "one-variable-eq",
+    "grade": "mid",
+    "title": "一元一次方程",
+    "tagline": "天平两头同增同减，x 自己站出来",
+    "glyph": "🟰",
+    "difficulty": 2,
+    "status": "ready",
+    "quizzes": [
+      {
+        "id": "one-variable-eq:q1",
+        "prompt": "解 2x + 1 = 7，x = ？",
+        "options": [
+          "2",
+          "3",
+          "4",
+          "7"
+        ],
+        "answer": 1,
+        "explain": "两边先 −1 得 2x = 6，再 ÷2 得 x = 3。"
+      },
+      {
+        "id": "one-variable-eq:q2",
+        "prompt": "3x − 5 = x + 3 的解是？",
+        "options": [
+          "x = 1",
+          "x = 3",
+          "x = 4",
+          "x = 8"
+        ],
+        "answer": 1,
+        "explain": "移项：3x − x = 3 + 5，2x = 8，x = 3。移项要变号——−5 过去变 +5。"
+      },
+      {
+        "id": "one-variable-eq:q3",
+        "prompt": "解方程时\"去分母\"，应该？",
+        "options": [
+          "分子分母都乘",
+          "每一项都乘最小公分母",
+          "只乘含 x 的项",
+          "直接约分"
+        ],
+        "answer": 1,
+        "explain": "天平原则：整条方程每一项同乘公分母，常数项最容易漏乘。"
+      }
+    ]
+  },
+  {
+    "id": "angle-set-square",
+    "grade": "mid",
+    "title": "一副三角板拼角",
+    "tagline": "30°、45°、60°、90° 里藏着所有 15° 的倍数",
+    "glyph": "📐",
+    "difficulty": 1,
+    "status": "ready",
+    "quizzes": [
+      {
+        "id": "angle-set-square:q1",
+        "prompt": "下面哪个角用一副三角板拼不出来？",
+        "options": [
+          "75°",
+          "105°",
+          "25°",
+          "15°"
+        ],
+        "answer": 2,
+        "explain": "75 = 45+30，105 = 60+45，15 = 45−30；25° 不是 15° 的倍数，拼不出。"
+      },
+      {
+        "id": "angle-set-square:q2",
+        "prompt": "135° 怎么拼？",
+        "options": [
+          "90° + 45°",
+          "60° + 75°",
+          "30° + 105°",
+          "拼不出"
+        ],
+        "answer": 0,
+        "explain": "直角板 + 等腰板的 45° 角背靠背：90 + 45 = 135。"
+      },
+      {
+        "id": "angle-set-square:q3",
+        "prompt": "两块 30-60-90 板能拼出多少个小于平角的不同的角？",
+        "options": [
+          "4 个",
+          "5 个",
+          "6 个",
+          "无数个"
+        ],
+        "answer": 1,
+        "explain": "30、60、90（两块 30+60 或 3 个 30）、120、150 共 5 个——都在 15 的倍数里但受限于手里的角。"
+      }
+    ]
+  },
+  {
+    "id": "coord-plane",
+    "grade": "mid",
+    "title": "坐标平面三面镜",
+    "tagline": "点 P 关于 x 轴、y 轴、原点的对称",
+    "glyph": "📍",
+    "difficulty": 2,
+    "status": "ready",
+    "quizzes": [
+      {
+        "id": "coord-plane:q1",
+        "prompt": "点 (3, −2) 在第几象限？",
+        "options": [
+          "第一",
+          "第二",
+          "第三",
+          "第四"
+        ],
+        "answer": 3,
+        "explain": "x 正 y 负 → 第四象限。口诀：符号 (+,−) 是四象限的身份证。"
+      },
+      {
+        "id": "coord-plane:q2",
+        "prompt": "点 (−2, 5) 关于 x 轴的对称点是？",
+        "options": [
+          "(2, 5)",
+          "(−2, −5)",
+          "(2, −5)",
+          "(5, −2)"
+        ],
+        "answer": 1,
+        "explain": "关于 x 轴对称：横坐标不变、纵坐标变号。"
+      },
+      {
+        "id": "coord-plane:q3",
+        "prompt": "点 A(1, −3) 关于原点对称的点是？",
+        "options": [
+          "(−1, 3)",
+          "(−1, −3)",
+          "(1, 3)",
+          "(3, −1)"
+        ],
+        "answer": 0,
+        "explain": "关于原点对称：两个坐标都变号。x 轴镜像再 y 轴镜像 = 原点镜像。"
+      }
+    ]
+  },
+  {
+    "id": "radical-sqrt",
+    "grade": "mid",
+    "title": "二次根式",
+    "tagline": "√12 是多大？画个面积 12 的正方形",
+    "glyph": "🧱",
+    "difficulty": 2,
+    "status": "ready",
+    "quizzes": [
+      {
+        "id": "radical-sqrt:q1",
+        "prompt": "√18 化简等于？",
+        "options": [
+          "2√3",
+          "3√2",
+          "9√2",
+          "√18 已最简"
+        ],
+        "answer": 1,
+        "explain": "√18 = √(9×2) = 3√2。找最大平方因子 9 搬出来。"
+      },
+      {
+        "id": "radical-sqrt:q2",
+        "prompt": "√7 在哪两个整数之间？",
+        "options": [
+          "1 和 2",
+          "2 和 3",
+          "3 和 4",
+          "7 和 8"
+        ],
+        "answer": 1,
+        "explain": "4 < 7 < 9，开方得 2 < √7 < 3。夹逼法：找最近的完全平方数。"
+      },
+      {
+        "id": "radical-sqrt:q3",
+        "prompt": "√(3²) 等于？",
+        "options": [
+          "±3",
+          "3",
+          "9",
+          "√3"
+        ],
+        "answer": 1,
+        "explain": "根号只取非负：√(3²) = |3| = 3。±3 是方程 x² = 9 的解，别混。"
+      }
+    ]
+  },
+  {
+    "id": "factor-tiles",
+    "grade": "mid",
+    "title": "因式分解拼图",
+    "tagline": "x² + 5x + 6 拼回长方形",
+    "glyph": "🧩",
+    "difficulty": 2,
+    "status": "ready",
+    "quizzes": [
+      {
+        "id": "factor-tiles:q1",
+        "prompt": "x² + 7x + 12 分解为？",
+        "options": [
+          "(x+2)(x+6)",
+          "(x+3)(x+4)",
+          "(x+1)(x+12)",
+          "(x−3)(x−4)"
+        ],
+        "answer": 1,
+        "explain": "找和为 7、积为 12 的一对：3 和 4。"
+      },
+      {
+        "id": "factor-tiles:q2",
+        "prompt": "x² − 5x + 6 分解为？",
+        "options": [
+          "(x−2)(x−3)",
+          "(x+2)(x+3)",
+          "(x−1)(x−6)",
+          "(x+1)(x−6)"
+        ],
+        "answer": 0,
+        "explain": "和 −5、积 +6：两个都得是负数，−2 和 −3。常数项为正时两根同号，看一次项定符号。"
+      },
+      {
+        "id": "factor-tiles:q3",
+        "prompt": "因式分解和整式乘法的关系是？",
+        "options": [
+          "完全相同",
+          "互逆运算",
+          "没关系",
+          "前者更难"
+        ],
+        "answer": 1,
+        "explain": "乘法把 (x+2)(x+3) 摊成 x²+5x+6；因式分解再把它拼回长方形。可以互相验算。"
+      }
+    ]
+  },
+  {
+    "id": "quad-family",
+    "grade": "mid",
+    "title": "平行四边形家族",
+    "tagline": "矩形、菱形、正方形都是它亲戚",
+    "glyph": "🚪",
+    "difficulty": 2,
+    "status": "ready",
+    "quizzes": [
+      {
+        "id": "quad-family:q1",
+        "prompt": "对角线互相垂直的平行四边形一定是？",
+        "options": [
+          "矩形",
+          "菱形",
+          "正方形",
+          "梯形"
+        ],
+        "answer": 1,
+        "explain": "垂直加在平行四边形上得到菱形；还想是正方形需要再补\"对角线相等（直角）\"。"
+      },
+      {
+        "id": "quad-family:q2",
+        "prompt": "矩形具有而一般平行四边形没有的性质是？",
+        "options": [
+          "对边相等",
+          "对角线相等",
+          "对角线互相平分",
+          "邻角互补"
+        ],
+        "answer": 1,
+        "explain": "把倾斜滑回 0° 看：只有矩形对角线一样长。其余三条大家都有。"
+      },
+      {
+        "id": "quad-family:q3",
+        "prompt": "伸缩门利用的正是平行四边形的？",
+        "options": [
+          "轴对称性",
+          "不稳定性（易变形）",
+          "对角线相等",
+          "四边相等"
+        ],
+        "answer": 1,
+        "explain": "边长定了形状还能动（角度可变），所以能收能放；三角形才稳定。"
+      }
+    ]
+  },
+  {
+    "id": "data-analysis",
+    "grade": "mid",
+    "title": "数据的分析",
+    "tagline": "平均 8 分的奶茶，真的一定好喝吗",
+    "glyph": "🧋",
+    "difficulty": 2,
+    "status": "ready",
+    "quizzes": [
+      {
+        "id": "data-analysis:q1",
+        "prompt": "数据 2, 3, 3, 5, 7 的中位数是？",
+        "options": [
+          "3",
+          "5",
+          "4",
+          "3.8"
+        ],
+        "answer": 0,
+        "explain": "排序后取正中间：第 3 个数是 3。平均数 (4) 才是被 7 拉高的。"
+      },
+      {
+        "id": "data-analysis:q2",
+        "prompt": "射击选拔：甲乙平均环数相同，甲方差 0.8、乙方差 1.6，选谁？",
+        "options": [
+          "甲，成绩更稳定",
+          "乙，波动大有潜力",
+          "一样",
+          "无法判断"
+        ],
+        "answer": 0,
+        "explain": "方差小 = 波动小 = 发挥稳。比赛要的是\"次次好\"，不是\"平均好\"。"
+      },
+      {
+        "id": "data-analysis:q3",
+        "prompt": "鞋店进货最该关注销量的？",
+        "options": [
+          "平均数",
+          "中位数",
+          "众数",
+          "方差"
+        ],
+        "answer": 2,
+        "explain": "店主要知道\"卖得最多的码\"，正是众数。平均鞋码（如 23.6 码）没有意义。"
+      }
+    ]
+  },
+  {
+    "id": "quadratic-roots",
+    "grade": "mid",
+    "title": "一元二次方程",
+    "tagline": "扔小球看抛物线，落地几次就是几个根",
+    "glyph": "🎯",
+    "difficulty": 3,
+    "status": "ready",
+    "quizzes": [
+      {
+        "id": "quadratic-roots:q1",
+        "prompt": "x² − 4x + 4 = 0 的根的情况是？",
+        "options": [
+          "两个不等实根",
+          "两个相等实根 x=2",
+          "无实根",
+          "只有一个根 0"
+        ],
+        "answer": 1,
+        "explain": "Δ = 16 − 16 = 0，抛物线恰好相切：x = 4/2 = 2，重根。"
+      },
+      {
+        "id": "quadratic-roots:q2",
+        "prompt": "x² + x + 1 = 0 有几个实数根？",
+        "options": [
+          "2 个",
+          "1 个",
+          "0 个",
+          "无数"
+        ],
+        "answer": 2,
+        "explain": "Δ = 1 − 4 = −3 < 0：抛物线整个浮在 x 轴上方，不落地、无实根。"
+      },
+      {
+        "id": "quadratic-roots:q3",
+        "prompt": "方程 x² − 5x + 6 = 0 的两根是？",
+        "options": [
+          "2 和 3",
+          "−2 和 −3",
+          "1 和 6",
+          "−1 和 6"
+        ],
+        "answer": 0,
+        "explain": "因式分解 (x−2)(x−3)：交点在 2 和 3——正好的和 5 积 6 那一对。"
+      }
+    ]
+  },
+  {
+    "id": "acute-trig",
+    "grade": "mid",
+    "title": "锐角三角函数",
+    "tagline": "滑梯陡不陡，量一个角就知道",
+    "glyph": "🛝",
+    "difficulty": 3,
+    "status": "ready",
+    "quizzes": [
+      {
+        "id": "acute-trig:q1",
+        "prompt": "sin 30° 等于？",
+        "options": [
+          "1/2",
+          "√2/2",
+          "√3/2",
+          "√3"
+        ],
+        "answer": 0,
+        "explain": "30° 直角三角形里对边是斜边的一半。特殊值必须刻进肌肉记忆。"
+      },
+      {
+        "id": "acute-trig:q2",
+        "prompt": "滑梯高 3 米、坡角 45°，水平占地约？",
+        "options": [
+          "3 米",
+          "4.2 米",
+          "6 米",
+          "1.5 米"
+        ],
+        "answer": 0,
+        "explain": "tan 45° = 高/水平 = 1，所以水平 = 3 米。45° 滑梯又陡又省地。"
+      },
+      {
+        "id": "acute-trig:q3",
+        "prompt": "α 从 30° 增大到 60°，tan α 怎么变？",
+        "options": [
+          "变小",
+          "不变",
+          "从 √3/3 增到 √3",
+          "先增后减"
+        ],
+        "answer": 2,
+        "explain": "tan 30° = √3/3 ≈ 0.58，tan 60° = √3 ≈ 1.73：角越大坡越陡，tan 一路增大。"
+      }
+    ]
+  },
+  {
+    "id": "circle-inscribed",
+    "grade": "mid",
+    "title": "圆周角定理",
+    "tagline": "站在圆周任何位置看同一段弧，张角都一样",
+    "glyph": "🍥",
+    "difficulty": 3,
+    "status": "ready",
+    "quizzes": [
+      {
+        "id": "circle-inscribed:q1",
+        "prompt": "弧 BC 所对圆心角 100°，同弧圆周角是？",
+        "options": [
+          "100°",
+          "50°",
+          "200°",
+          "80°"
+        ],
+        "answer": 1,
+        "explain": "圆周角定理：一半。且 A 在优弧上任意位置都成立。"
+      },
+      {
+        "id": "circle-inscribed:q2",
+        "prompt": "∠BAC 是直径 AB 所对的圆周角，它等于？",
+        "options": [
+          "45°",
+          "60°",
+          "90°",
+          "随 A 位置变"
+        ],
+        "answer": 2,
+        "explain": "直径对 180° 圆心角，圆周角取其半 = 90°——与 A 在哪无关。"
+      },
+      {
+        "id": "circle-inscribed:q3",
+        "prompt": "圆内接四边形对角互补，是因为？",
+        "options": [
+          "对称",
+          "两组对角各对整圆 360° 的两段弧",
+          "边长相等",
+          "与圆周角无关"
+        ],
+        "answer": 1,
+        "explain": "一对对角分别对着两段弧，合起来是整个圆周 360°，圆周角各取一半之和 180°。"
+      }
+    ]
+  },
+  {
+    "id": "probability-dice",
+    "grade": "mid",
+    "title": "概率初步",
+    "tagline": "掷 1000 次骰子，频率自己走向 1/6",
+    "glyph": "🎲",
+    "difficulty": 1,
+    "status": "ready",
+    "quizzes": [
+      {
+        "id": "probability-dice:q1",
+        "prompt": "掷一枚均匀骰子，出现偶数的概率是？",
+        "options": [
+          "1/6",
+          "1/3",
+          "1/2",
+          "2/3"
+        ],
+        "answer": 2,
+        "explain": "偶数有 2、4、6 三面，3/6 = 1/2。"
+      },
+      {
+        "id": "probability-dice:q2",
+        "prompt": "连续掷 20 次没有出现 6，说明？",
+        "options": [
+          "骰子坏了",
+          "下一次必出 6",
+          "正常波动，每次仍 1/6",
+          "出 6 概率变小了"
+        ],
+        "answer": 2,
+        "explain": "骰子没有记忆，20 次不出 6 概率 (5/6)²⁰ ≈ 2.6% 不算罕见；下一掷依旧 1/6。"
+      },
+      {
+        "id": "probability-dice:q3",
+        "prompt": "同时掷两枚硬币，都正面朝上的概率是？",
+        "options": [
+          "1/2",
+          "1/3",
+          "1/4",
+          "2/4"
+        ],
+        "answer": 2,
+        "explain": "等可能结果：正正、正反、反正、反反 共 4 种，都正只有 1 种。列表/树状图是防漏神器。"
+      }
+    ]
+  },
+  {
     "id": "unit-circle",
     "grade": "hi",
     "title": "单位圆与三角函数",
@@ -302,14 +1410,145 @@
     ]
   },
   {
+    "id": "graph-transform",
+    "grade": "hi",
+    "title": "函数图象变换",
+    "tagline": "四个旋钮各管一件事",
+    "glyph": "🎛️",
+    "difficulty": 2,
+    "status": "ready",
+    "quizzes": [
+      {
+        "id": "graph-transform:q1",
+        "prompt": "y = sin 2x 的最小正周期是？",
+        "options": [
+          "π",
+          "2π",
+          "π/2",
+          "4π"
+        ],
+        "answer": 0,
+        "explain": "T = 2π/b = 2π/2 = π——b = 2 把波形横向压成原来的一半。"
+      },
+      {
+        "id": "graph-transform:q2",
+        "prompt": "把 y = sin x 的图像向左平移 π/3 个单位，得到？",
+        "options": [
+          "y = sin(x − π/3)",
+          "y = sin(x + π/3)",
+          "y = sin x + π/3",
+          "y = sin 2x"
+        ],
+        "answer": 1,
+        "explain": "\"左加右减\"作用在 x 本身：x → x + π/3。+π/3 加在括号外是整体上移，不是左移。"
+      },
+      {
+        "id": "graph-transform:q3",
+        "prompt": "把 sin x 振幅扩大 2 倍再整体上移 1，解析式是？",
+        "options": [
+          "y = 2sin x + 1",
+          "y = sin 2x + 1",
+          "y = 2sin(x + 1)",
+          "y = 2(sin x + 1)"
+        ],
+        "answer": 0,
+        "explain": "振幅乘在外面（2sin x），平移加在最后（+1）。B 是压周期，C 是左右移，D 把 +1 也放大了。"
+      }
+    ]
+  },
+  {
+    "id": "sequences",
+    "grade": "hi",
+    "title": "等差数列求和",
+    "tagline": "高斯十岁的那招拼楼梯",
+    "glyph": "🪜",
+    "difficulty": 2,
+    "status": "ready",
+    "quizzes": [
+      {
+        "id": "sequences:q1",
+        "prompt": "等差数列 2, 5, 8, … 的第 10 项是？",
+        "options": [
+          "29",
+          "30",
+          "32",
+          "27"
+        ],
+        "answer": 0,
+        "explain": "a₁₀ = 2 + (10−1) × 3 = 29。项数减一才乘公差。"
+      },
+      {
+        "id": "sequences:q2",
+        "prompt": "1 + 2 + 3 + … + 100 = ？",
+        "options": [
+          "5000",
+          "5050",
+          "5100",
+          "10100"
+        ],
+        "answer": 1,
+        "explain": "S = 100 × (1 + 100) ÷ 2 = 5050——高斯速算题的矩形原理。"
+      },
+      {
+        "id": "sequences:q3",
+        "prompt": "公式 Sₙ = n(a₁+aₙ)/2 适用于？",
+        "options": [
+          "任何数列",
+          "等差数列",
+          "递增数列",
+          "项数为偶数时"
+        ],
+        "answer": 1,
+        "explain": "\"倒序每列等和\"只在等差时成立；等比数列要用另一个求和公式。"
+      }
+    ]
+  },
+  {
     "id": "derivative-slope",
     "grade": "hi",
     "title": "导数：切线的诞生",
     "tagline": "让割线缩到极限变成切线",
     "glyph": "📐",
     "difficulty": 3,
-    "status": "soon",
-    "quizzes": []
+    "status": "ready",
+    "quizzes": [
+      {
+        "id": "derivative-slope:q1",
+        "prompt": "f(x) = x² 在 x = 2 处的导数是？",
+        "options": [
+          "2",
+          "4",
+          "8",
+          "6"
+        ],
+        "answer": 1,
+        "explain": "[(2+h)² − 4]/h = 4 + h → 4（h → 0）。f′(x) = 2x，f′(2) = 4。"
+      },
+      {
+        "id": "derivative-slope:q2",
+        "prompt": "f′(x₀) 的几何意义是？",
+        "options": [
+          "割线斜率",
+          "切线斜率",
+          "曲线面积",
+          "法线斜率"
+        ],
+        "answer": 1,
+        "explain": "导数 = 曲线在 (x₀, f(x₀)) 处切线的斜率；物理里位移导数是速度。"
+      },
+      {
+        "id": "derivative-slope:q3",
+        "prompt": "f(x) = 3x + 1，曲线上任意一点处切线斜率是？",
+        "options": [
+          "3x",
+          "1",
+          "3",
+          "随 x 变化"
+        ],
+        "answer": 2,
+        "explain": "直线本身就是\"自己的切线\"：处处斜率 3。一次函数的导数是常数。"
+      }
+    ]
   },
   {
     "id": "exp-vs-log",
@@ -318,7 +1557,185 @@
     "tagline": "关于 y = x 对称的两种生长",
     "glyph": "🌡️",
     "difficulty": 2,
-    "status": "soon",
-    "quizzes": []
+    "status": "ready",
+    "quizzes": [
+      {
+        "id": "exp-vs-log:q1",
+        "prompt": "log₂ 8 = ？",
+        "options": [
+          "2",
+          "3",
+          "4",
+          "8"
+        ],
+        "answer": 1,
+        "explain": "2³ = 8，所以以 2 为底 8 的对数是 3。对数问的是\"次方是几\"。"
+      },
+      {
+        "id": "exp-vs-log:q2",
+        "prompt": "函数 y = log₃ x 恒过的定点是？",
+        "options": [
+          "(0, 1)",
+          "(1, 1)",
+          "(1, 0)",
+          "(3, 3)"
+        ],
+        "answer": 2,
+        "explain": "log₃ 1 = 0，恒过 (1, 0)——和 3ˣ 的 (0, 1) 关于 y = x 成镜像。"
+      },
+      {
+        "id": "exp-vs-log:q3",
+        "prompt": "若 0 < a < 1，则 y = aˣ 与 y = logₐ x 的增减性是？",
+        "options": [
+          "都递增",
+          "都递减",
+          "一增一减",
+          "无法确定"
+        ],
+        "answer": 1,
+        "explain": "互为反函数单调性一致；底数小于 1 时两者一起递减。"
+      }
+    ]
+  },
+  {
+    "id": "set-ops",
+    "grade": "hi",
+    "title": "集合与韦恩图",
+    "tagline": "把集合画成圈，交并补一眼看清",
+    "glyph": "⭕",
+    "difficulty": 1,
+    "status": "ready",
+    "quizzes": [
+      {
+        "id": "set-ops:q1",
+        "prompt": "A = {1, 2, 3}，B = {2, 3, 4}，则 A ∩ B = ?",
+        "options": [
+          "{1, 2, 3, 4}",
+          "{2, 3}",
+          "{1, 4}",
+          "∅"
+        ],
+        "answer": 1,
+        "explain": "交集只取两个集合共有的元素：2 和 3。"
+      },
+      {
+        "id": "set-ops:q2",
+        "prompt": "U = {1, 2, 3, 4, 5, 6}，A = {1, 2, 3}，B = {3, 4}，则 ∁ᵤ(A ∪ B) = ?",
+        "options": [
+          "{5, 6}",
+          "{3}",
+          "{1, 2, 4}",
+          "{1, 2, 3, 4}"
+        ],
+        "answer": 0,
+        "explain": "先并得 {1, 2, 3, 4}，再在全集 U 中取剩下的 {5, 6}。"
+      },
+      {
+        "id": "set-ops:q3",
+        "prompt": "A = {x | x > 1}，B = {x | x < 3}，则 A ∩ B = ?",
+        "options": [
+          "{x | x > 1 或 x < 3}",
+          "{x | 1 < x < 3}",
+          "ℝ",
+          "∅"
+        ],
+        "answer": 1,
+        "explain": "同时大于 1 且小于 3，就是开区间 (1, 3)。"
+      }
+    ]
+  },
+  {
+    "id": "quad-ineq",
+    "grade": "hi",
+    "title": "一元二次不等式",
+    "tagline": "抛物线在哪段高于 x 轴，解集就在哪",
+    "glyph": "📈",
+    "difficulty": 2,
+    "status": "ready",
+    "quizzes": [
+      {
+        "id": "quad-ineq:q1",
+        "prompt": "(x − 1)(x − 3) > 0 的解集是？",
+        "options": [
+          "1 < x < 3",
+          "x < 1 或 x > 3",
+          "x > 3",
+          "x < 1"
+        ],
+        "answer": 1,
+        "explain": "开口向上、大于零取两根之外：x < 1 或 x > 3。"
+      },
+      {
+        "id": "quad-ineq:q2",
+        "prompt": "x² − 4 ≤ 0 的解集是？",
+        "options": [
+          "−2 < x < 2",
+          "x ≤ −2 或 x ≥ 2",
+          "−2 ≤ x ≤ 2",
+          "∅"
+        ],
+        "answer": 2,
+        "explain": "两根 ±2，小于等于零取中间且含端点：−2 ≤ x ≤ 2。"
+      },
+      {
+        "id": "quad-ineq:q3",
+        "prompt": "x² + 1 > 0 的解集是？",
+        "options": [
+          "∅",
+          "全体实数 ℝ",
+          "x > 1",
+          "x ≠ 0"
+        ],
+        "answer": 1,
+        "explain": "方程无实根且开口向上，抛物线恒在 x 轴上方，所以恒成立。"
+      }
+    ]
+  },
+  {
+    "id": "func-props",
+    "grade": "hi",
+    "title": "函数的单调与奇偶",
+    "tagline": "对称看镜像，增减看走势",
+    "glyph": "🪞",
+    "difficulty": 2,
+    "status": "ready",
+    "quizzes": [
+      {
+        "id": "func-props:q1",
+        "prompt": "f(x) = x³ 的性质是？",
+        "options": [
+          "偶函数，在 ℝ 上先减后增",
+          "奇函数，在 ℝ 上单调递增",
+          "非奇非偶",
+          "奇函数，在 ℝ 上单调递减"
+        ],
+        "answer": 1,
+        "explain": "f(−x) = −x³ = −f(x) 为奇函数；立方函数在整个实数集上递增。"
+      },
+      {
+        "id": "func-props:q2",
+        "prompt": "f(x) = x² + 1 在区间 (−∞, 0] 上的单调性是？",
+        "options": [
+          "单调递增",
+          "单调递减",
+          "先增后减",
+          "常数"
+        ],
+        "answer": 1,
+        "explain": "开口向上，对称轴 x = 0，左侧随 x 增大而下降。"
+      },
+      {
+        "id": "func-props:q3",
+        "prompt": "图象关于 y 轴对称的函数满足？",
+        "options": [
+          "f(−x) = −f(x)",
+          "f(−x) = f(x)",
+          "f(x + 1) = f(x)",
+          "f(x) > 0"
+        ],
+        "answer": 1,
+        "explain": "y 轴左右等距处函数值相同，即偶函数定义 f(−x) = f(x)。"
+      }
+    ]
   }
 ]

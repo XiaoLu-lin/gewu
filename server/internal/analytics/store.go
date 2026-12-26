@@ -44,15 +44,24 @@ type TypeStat struct {
 	Count int    `json:"count"`
 }
 
+type LessonStat struct {
+	Path             string `json:"path"`
+	ViewSessions     int    `json:"viewSessions"`
+	InteractSessions int    `json:"interactSessions"`
+	SubmitSessions   int    `json:"submitSessions"`
+	CompleteSessions int    `json:"completeSessions"`
+}
+
 type Summary struct {
-	Days   int        `json:"days"`
-	PV     int        `json:"pv"`
-	UV     int        `json:"uv"`
-	Events int        `json:"events"`
-	Today  DayStat    `json:"today"`
-	Daily  []DayStat  `json:"daily"`
-	Pages  []PageStat `json:"pages"`
-	Types  []TypeStat `json:"types"`
+	Days    int          `json:"days"`
+	PV      int          `json:"pv"`
+	UV      int          `json:"uv"`
+	Events  int          `json:"events"`
+	Today   DayStat      `json:"today"`
+	Daily   []DayStat    `json:"daily"`
+	Pages   []PageStat   `json:"pages"`
+	Types   []TypeStat   `json:"types"`
+	Lessons []LessonStat `json:"lessons"`
 }
 
 type EventFilter struct {
@@ -131,7 +140,7 @@ func (s *Store) Summary(ctx context.Context, days int) (Summary, error) {
 	if days > 90 {
 		days = 90
 	}
-	from := time.Now().AddDate(0, 0, -(days - 1)).Format(dateLayout) + "T00:00:00"
+	from := time.Now().AddDate(0, 0, -(days-1)).Format(dateLayout) + "T00:00:00"
 	out := Summary{Days: days, Daily: []DayStat{}, Pages: []PageStat{}, Types: []TypeStat{}}
 
 	if err := s.db.QueryRowContext(ctx,
@@ -213,7 +222,35 @@ func (s *Store) Summary(ctx context.Context, days int) (Summary, error) {
 		}
 		out.Types = append(out.Types, t)
 	}
-	return out, typeRows.Err()
+	if err := typeRows.Err(); err != nil {
+		return out, err
+	}
+	typeRows.Close()
+
+	lessonRows, err := s.db.QueryContext(ctx,
+		`SELECT path,
+		        COUNT(DISTINCT CASE WHEN type='page_view' THEN session_id END) AS views,
+		        COUNT(DISTINCT CASE WHEN type='interact' AND target='lesson_experiment_started' THEN session_id END) AS interactions,
+		        COUNT(DISTINCT CASE WHEN type='interact' AND target='lesson_quiz_submitted' THEN session_id END) AS submissions,
+		        COUNT(DISTINCT CASE WHEN type='interact' AND target='lesson_quiz_completed' THEN session_id END) AS completions
+		 FROM analytics_events
+		 WHERE created_at >= ? AND path LIKE '/lesson/%' AND session_id <> ''
+		 GROUP BY path
+		 HAVING views + interactions + submissions + completions > 0
+		 ORDER BY views DESC, interactions DESC, path`, from)
+	if err != nil {
+		return out, err
+	}
+	defer lessonRows.Close()
+	out.Lessons = []LessonStat{}
+	for lessonRows.Next() {
+		var lesson LessonStat
+		if err := lessonRows.Scan(&lesson.Path, &lesson.ViewSessions, &lesson.InteractSessions, &lesson.SubmitSessions, &lesson.CompleteSessions); err != nil {
+			return out, err
+		}
+		out.Lessons = append(out.Lessons, lesson)
+	}
+	return out, lessonRows.Err()
 }
 
 // Events 按时间倒序返回明细日志与符合条件的总数。

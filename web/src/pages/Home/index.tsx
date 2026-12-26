@@ -1,13 +1,13 @@
-import { useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { useMemo } from 'react'
+import { Link, useSearchParams } from 'react-router-dom'
 import { ArrowRight, Flame, Search, X } from 'lucide-react'
 import { LessonCard } from './components/LessonCard'
 import { LessonIcon } from '@/components/LessonIcon'
-import { GRADES, LESSONS, LESSON_INSIGHTS, type Lesson, type GradeId } from '@/data/lessons'
+import { GRADES, LESSONS, type GradeId } from '@/data/lessons'
 import { snd } from '@/hooks/useSound'
 
-/** 首页招牌实验：老师最常拿来开场的三支。 */
-const FEATURED = ['parabola-lab', 'circle-inscribed', 'probability-dice']
+import { FEATURED_LESSONS, matchesLesson, readGrade } from '@/data/lessonNavigation'
+import { useLearning } from '@/lib/learning'
 
 const GRADE_LABEL: Record<GradeId, string> = { pri: '小学', mid: '初中', hi: '高中' }
 const FEATURED_ICON = {
@@ -16,29 +16,26 @@ const FEATURED_ICON = {
   hi: 'bg-gw-teal-soft text-gw-teal',
 } as const
 
-function matches(lesson: Lesson, q: string): boolean {
-  if (!q.trim()) return true
-  const insight = LESSON_INSIGHTS[lesson.id]
-  const hay = [
-    lesson.title,
-    lesson.tagline,
-    lesson.hook,
-    insight?.pitfall ?? '',
-    ...(insight?.formulas.flatMap((f) => [f.expr, f.name, f.tip]) ?? []),
-  ]
-    .join(' ')
-    .toLowerCase()
-  return hay.includes(q.trim().toLowerCase())
-}
-
 export function Home() {
-  const [query, setQuery] = useState('')
+  const [params, setParams] = useSearchParams()
+  const query = params.get('q') ?? ''
+  const grade = readGrade(params.get('grade'))
   const searching = query.trim().length > 0
+  const filtered = useMemo(
+    () => LESSONS.filter((lesson) => (!grade || lesson.grade === grade) && matchesLesson(lesson, query)),
+    [grade, query],
+  )
+  const backTo = params.size ? `/?${params}` : '/'
+  const { records } = useLearning()
+  const recentLesson = [...LESSONS]
+    .filter((lesson) => records[lesson.id])
+    .sort((a, b) => records[b.id].visitedAt - records[a.id].visitedAt)[0]
 
-  const filtered = useMemo(() => LESSONS.filter((l) => matches(l, query)), [query])
-
-  const jump = (id: GradeId) => {
-    document.getElementById(`grade-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  function updateFilters(nextQuery: string, nextGrade = grade, replace = false) {
+    const next = new URLSearchParams()
+    if (nextQuery) next.set('q', nextQuery)
+    if (nextGrade) next.set('grade', nextGrade)
+    setParams(next, { replace, preventScrollReset: true })
   }
 
   return (
@@ -55,14 +52,14 @@ export function Home() {
           <Search className="absolute top-1/2 left-4 size-4 -translate-y-1/2 text-text-3" />
           <input
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => updateFilters(e.target.value, grade, true)}
             placeholder="搜知识点或公式，如：抛物线、判别式、a²−b²…"
             className="h-11 w-full rounded-2xl border border-border bg-background pr-10 pl-11 text-base outline-none transition-shadow placeholder:text-text-3/70 focus:border-primary/50 focus:ring-4 focus:ring-primary/10 sm:text-sm"
             aria-label="搜索知识点"
           />
           {searching && (
             <button
-              onClick={() => setQuery('')}
+              onClick={() => updateFilters('', grade, true)}
               className="absolute top-1/2 right-3 -translate-y-1/2 text-text-3 hover:text-gw-coral"
               aria-label="清空搜索"
             >
@@ -74,11 +71,17 @@ export function Home() {
           {GRADES.map((g) => (
             <button
               key={g.id}
+              aria-pressed={grade === g.id}
               onClick={() => {
-                setQuery('')
-                jump(g.id)
+                if (grade === g.id) {
+                  const next = new URLSearchParams(params)
+                  next.delete('grade')
+                  setParams(next, { preventScrollReset: true })
+                } else {
+                  updateFilters(query, g.id)
+                }
               }}
-              className="rounded-full border border-border bg-card px-3.5 py-2.5 text-[13px] text-text-2 transition-colors hover:border-primary/40 hover:text-primary sm:py-1.5"
+              className="rounded-full border border-border bg-card px-3.5 py-2.5 text-[13px] text-text-2 transition-colors hover:border-primary/40 hover:text-primary aria-pressed:border-primary aria-pressed:text-primary sm:py-1.5"
             >
               {g.label} · {LESSONS.filter((l) => l.grade === g.id).length} 个
               <span className="ml-1.5 text-xs text-text-3">{g.note}</span>
@@ -87,16 +90,25 @@ export function Home() {
         </div>
       </section>
 
-      {searching ? (
+      {recentLesson && !searching && !grade && (
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-card p-4">
+          <Link to={`/lesson/${recentLesson.id}`} state={{ backTo }} className="text-sm font-semibold text-primary">
+            继续学习 · {recentLesson.title}
+          </Link>
+          <Link to="/learning" className="text-sm text-text-2 underline underline-offset-4">查看学习记录</Link>
+        </div>
+      )}
+
+      {searching || grade ? (
         /* 搜索结果：跨学段平铺 */
         <section>
           <p className="mb-3 text-sm text-text-3">
-            找到 <span className="font-mono font-semibold text-primary">{filtered.length}</span> 个与「{query.trim()}」相关的实验
+            <span role="status">找到 <span className="font-mono font-semibold text-primary">{filtered.length}</span> 个{searching ? `与「${query.trim()}」相关的` : ''}实验</span>
           </p>
           {filtered.length > 0 ? (
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {filtered.map((lesson, i) => (
-                <LessonCard key={lesson.id} lesson={lesson} index={i} />
+                <LessonCard key={lesson.id} lesson={lesson} index={i} backTo={backTo} />
               ))}
             </div>
           ) : (
@@ -117,12 +129,13 @@ export function Home() {
               <span className="text-xs text-text-3">开课热场三连，点开就能演示</span>
             </div>
             <div className="grid gap-4 md:grid-cols-3">
-              {FEATURED.map((id, i) => {
+              {FEATURED_LESSONS.map((id, i) => {
                 const lesson = LESSONS.find((l) => l.id === id)!
                 return (
                   <Link
                     key={id}
                     to={`/lesson/${id}`}
+                    state={{ backTo }}
                     style={{ animationDelay: `${i * 60}ms` }}
                     onClick={() => snd.click()}
                     className="group animate-rise flex min-w-0 items-center gap-4 rounded-2xl border border-border bg-card p-4 shadow-sm transition-[transform,box-shadow,border-color] duration-200 ease-[var(--ease-gw)] hover:-translate-y-1 hover:border-primary/35 hover:shadow-[0_2px_4px_rgba(33,31,43,0.05),0_18px_36px_-18px_rgba(33,31,43,0.32)]"
@@ -164,7 +177,7 @@ export function Home() {
                 </div>
                 <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                   {lessons.map((lesson, i) => (
-                    <LessonCard key={lesson.id} lesson={lesson} index={i} />
+                    <LessonCard key={lesson.id} lesson={lesson} index={i} backTo={backTo} />
                   ))}
                 </div>
               </section>

@@ -3,7 +3,7 @@ import type { ComponentProps } from 'react'
 import { cn } from '@/lib/utils'
 
 /** 单值滑块（实验参数用），thumb 按压回弹配合全局 spring 缓动。 */
-function Slider({ className, ...props }: ComponentProps<typeof SliderPrimitive.Root>) {
+function Slider({ className, 'aria-label': label, 'aria-labelledby': labelledBy, ...props }: ComponentProps<typeof SliderPrimitive.Root>) {
   const values = Array.isArray(props.value)
     ? props.value
     : Array.isArray(props.defaultValue)
@@ -14,7 +14,7 @@ function Slider({ className, ...props }: ComponentProps<typeof SliderPrimitive.R
     <SliderPrimitive.Root
       data-slot="slider"
       className={cn(
-        'relative flex h-5 w-full touch-none items-center select-none data-[disabled]:opacity-50',
+        'relative flex h-8 sm:h-6 w-full touch-none items-center select-none data-[disabled]:opacity-50',
         className,
       )}
       {...props}
@@ -25,6 +25,8 @@ function Slider({ className, ...props }: ComponentProps<typeof SliderPrimitive.R
       {values.map((_, i) => (
         <SliderPrimitive.Thumb
           key={i}
+          aria-label={label}
+          aria-labelledby={labelledBy}
           className="relative z-10 block size-4.5 shrink-0 rounded-full border-2 border-primary bg-card shadow-sm transition-transform ease-[var(--ease-spring)] hover:scale-115 focus-visible:ring-2 focus-visible:ring-ring/40 active:scale-95"
         />
       ))}

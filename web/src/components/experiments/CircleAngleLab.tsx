@@ -8,7 +8,7 @@ function cssVar(name: string, fallback: string): string {
 }
 
 /** 圆周角定理：同一段弧，圆心角永远是圆周角的两倍——拖 A 点怎么动都不破。 */
-export function CircleAngleLab() {
+export function CircleAngleLab({ demo = false }: { demo?: boolean }) {
   const [halfArc, setHalfArc] = useState(40) // 弧 BC 的半张角（圆心侧）
   const [posA, setPosA] = useState(200) // A 在大弧上的位置（度）
   const canvasRef = useRef<HTMLCanvasElement>(null)
@@ -130,6 +130,25 @@ export function CircleAngleLab() {
 
   return (
     <div>
+      {demo && (
+        <div className="mb-3 flex flex-wrap gap-2" role="group" aria-label="圆周角演示预设">
+          {([
+            ['同弧：左侧', 40, 175],
+            ['同弧：右侧', 40, 350],
+            ['直径所对的直角', 90, 270],
+          ] as const).map(([label, arc, point]) => (
+            <button
+              type="button"
+              key={label}
+              aria-pressed={halfArc === arc && posA === point}
+              className="rounded-lg border border-border bg-card px-3 py-2 text-sm aria-pressed:border-primary aria-pressed:text-primary"
+              onClick={() => { setHalfArc(arc); setPosA(point); snd.click() }}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      )}
       <div className="rounded-2xl border border-border bg-card p-2 shadow-sm">
         <canvas
           ref={canvasRef}
@@ -141,9 +160,14 @@ export function CircleAngleLab() {
       </div>
       <div className="mt-4 flex items-center gap-3 text-sm">
         <span className="w-36 shrink-0 font-mono text-gw-teal">弧 BC 张角 {central}°</span>
-        <Slider value={[halfArc]} min={15} max={80} step={1} onValueChange={([v]) => { setHalfArc(v); snd.scrub(v) }} aria-label="弧的大小" />
+        <Slider value={[halfArc]} min={15} max={90} step={1} onValueChange={([v]) => { setHalfArc(v); setPosA((point) => Math.min(448 - v, Math.max(92 + v, point < 90 ? point + 360 : point)) % 360); snd.scrub(v) }} aria-label="弧的大小" />
       </div>
-      <div className="mt-3 flex justify-center gap-3 font-mono text-sm">
+      <div className="mt-3 flex items-center gap-3 text-sm">
+        <span className="w-36 shrink-0 font-mono">点 A 的位置</span>
+        <Slider value={[posA < 90 ? posA + 360 : posA]} min={92 + halfArc} max={448 - halfArc} step={1}
+          onValueChange={([value]) => { setPosA(value % 360); snd.scrub(value / 10) }} aria-label="点 A 的位置" />
+      </div>
+      <div className="mt-3 flex flex-wrap justify-center gap-3 font-mono text-sm">
         <span className="rounded-full bg-gw-grape-soft px-4 py-1.5 text-gw-grape">圆心角 ∠BOC = {central}°</span>
         <span className="rounded-full bg-gw-coral-soft px-4 py-1.5 text-gw-coral">圆周角 ∠BAC = {inscribed}°</span>
       </div>

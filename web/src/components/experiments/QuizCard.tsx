@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { fireConfetti } from '@/components/Confetti'
 import { Button } from '@/components/ui/button'
 import { snd } from '@/hooks/useSound'
@@ -11,14 +11,51 @@ interface QuizCardProps {
   quiz: Quiz
   /** 第几题 / 共几题，用于标题角标 */
   order?: { index: number; total: number }
-  /** 每次点击"检查答案"后回调（含答错），供进度与错题本上报 */
-  onResult?: (chosen: number, correct: boolean) => void
+  previousChoice?: number
+  previousCorrect?: boolean
+  /** 登录后由后端保存并返回判分结果。 */
+  onResult?: (chosen: number, submissionId: string) => Promise<boolean>
 }
 
 /** 随堂小测：选中 → 检查 → 对错反馈（音效 + 彩带 + 讲解）。 */
-export function QuizCard({ quiz, order, onResult }: QuizCardProps) {
-  const [sel, setSel] = useState<number | null>(null)
-  const [state, setState] = useState<'idle' | 'right' | 'wrong'>('idle')
+export function QuizCard({ quiz, order, previousChoice, previousCorrect, onResult }: QuizCardProps) {
+  const [sel, setSel] = useState<number | null>(previousChoice ?? null)
+  const [state, setState] = useState<'idle' | 'right' | 'wrong'>(
+    previousChoice === undefined ? 'idle' : (previousCorrect ?? (previousChoice === quiz.answer)) ? 'right' : 'wrong',
+  )
+
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+  const submission = useRef<{ chosen: number; id: string } | null>(null)
+
+  async function checkAnswer() {
+    if (sel === null || busy) return
+    const chosen = sel
+    setBusy(true)
+    setError('')
+    try {
+      let correct = chosen === quiz.answer
+      if (onResult) {
+        if (submission.current?.chosen !== chosen) {
+          const bytes = crypto.getRandomValues(new Uint8Array(16))
+          submission.current = { chosen, id: Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('') }
+        }
+        correct = await onResult(chosen, submission.current.id)
+      }
+      submission.current = null
+      setState(correct ? 'right' : 'wrong')
+      if (correct) {
+        snd.ok()
+        fireConfetti()
+      } else {
+        snd.bad()
+      }
+    } catch (error) {
+      setError(error instanceof Error ? error.message : '保存答题失败，请重试。')
+    } finally {
+      setBusy(false)
+    }
+  }
 
   const reset = () => {
     setSel(null)
@@ -43,7 +80,8 @@ export function QuizCard({ quiz, order, onResult }: QuizCardProps) {
             <button
               key={opt}
               type="button"
-              disabled={state !== 'idle'}
+              aria-pressed={chosen}
+              disabled={state !== 'idle' || busy}
               onClick={() => {
                 setSel(i)
                 snd.tick()
@@ -80,27 +118,19 @@ export function QuizCard({ quiz, order, onResult }: QuizCardProps) {
       </div>
 
       {state === 'idle' ? (
-        <Button
-          variant="gradient"
-          className="mt-4 w-full"
-          disabled={sel === null}
-          onClick={() => {
-            const correct = sel === quiz.answer
-            if (correct) {
-              setState('right')
-              snd.ok()
-              fireConfetti()
-            } else {
-              setState('wrong')
-              snd.bad()
-            }
-            onResult?.(sel ?? -1, correct)
-          }}
-        >
-          检查答案
-        </Button>
+        <>
+          <Button
+            variant="gradient"
+            className="mt-4 w-full"
+            disabled={sel === null || busy}
+            onClick={checkAnswer}
+          >
+            {busy ? '正在检查…' : '检查答案'}
+          </Button>
+          {error && <p role="alert" className="mt-2 text-sm text-destructive">{error}</p>}
+        </>
       ) : (
-        <div
+        <div role="status"
           className={cn(
             'animate-pop mt-4 rounded-xl border px-4 py-3 text-sm',
             state === 'right'

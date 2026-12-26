@@ -210,3 +210,35 @@ func TestPruneOldEvents(t *testing.T) {
 		t.Fatalf("清理后应仅剩 e-new，得到 total=%d items=%+v", total, items)
 	}
 }
+
+func TestLessonSummaryCountsDistinctSessions(t *testing.T) {
+	a, _ := newTestAnalytics(t)
+	ctx := context.Background()
+	now := time.Now().Format(time.RFC3339)
+	path := "/lesson/parabola-lab"
+	events := []Event{
+		{EventID: "v1", SessionID: "session-1", Path: path, Type: "page_view"},
+		{EventID: "v2", SessionID: "session-1", Path: path, Type: "page_view"},
+		{EventID: "v3", SessionID: "session-2", Path: path, Type: "page_view"},
+		{EventID: "i1", SessionID: "session-1", Path: path, Type: "interact", Target: "lesson_experiment_started"},
+		{EventID: "i2", SessionID: "session-1", Path: path, Type: "interact", Target: "lesson_quiz_submitted"},
+		{EventID: "i3", SessionID: "session-1", Path: path, Type: "interact", Target: "lesson_quiz_submitted"},
+		{EventID: "i4", SessionID: "session-1", Path: path, Type: "interact", Target: "lesson_quiz_completed"},
+		{EventID: "c1", SessionID: "session-2", Path: path, Type: "click", Target: "lesson_quiz_completed"},
+	}
+	for _, event := range events {
+		event.CreatedAt = now
+		event.VisitorID = "visitor-1"
+		if err := a.Record(ctx, event); err != nil {
+			t.Fatal(err)
+		}
+	}
+	summary, err := a.Summary(ctx, 7)
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := LessonStat{Path: path, ViewSessions: 2, InteractSessions: 1, SubmitSessions: 1, CompleteSessions: 1}
+	if len(summary.Lessons) != 1 || summary.Lessons[0] != want {
+		t.Fatalf("课程参与统计期望 %+v，得到 %+v", want, summary.Lessons)
+	}
+}

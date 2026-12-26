@@ -8,6 +8,7 @@ import (
 	"os"
 	"regexp"
 	"strings"
+	"sync"
 
 	"gewu/server/internal/store"
 )
@@ -21,25 +22,27 @@ type Quiz struct {
 }
 
 type Lesson struct {
-	ID         string  `json:"id"`
-	Grade      string  `json:"grade"`
-	Title      string  `json:"title"`
-	Tagline    string  `json:"tagline"`
-	Glyph      string  `json:"glyph"`
-	Difficulty int     `json:"difficulty"`
-	Status     string  `json:"status"`
-	Quizzes    []Quiz  `json:"quizzes,omitempty"`
+	ID         string `json:"id"`
+	Grade      string `json:"grade"`
+	Title      string `json:"title"`
+	Tagline    string `json:"tagline"`
+	Glyph      string `json:"glyph"`
+	Difficulty int    `json:"difficulty"`
+	Status     string `json:"status"`
+	Quizzes    []Quiz `json:"quizzes,omitempty"`
 }
 
 var userIDRe = regexp.MustCompile(`^[A-Za-z0-9_-]{8,64}$`)
 
 type Handler struct {
-	store   *store.Store
-	lessons []Lesson
+	store        *store.Store
+	lessons      []Lesson
+	authMu       sync.Mutex
+	authAttempts map[string]attemptWindow
 }
 
 func New(st *store.Store, lessons []Lesson) *Handler {
-	return &Handler{store: st, lessons: lessons}
+	return &Handler{store: st, lessons: lessons, authAttempts: make(map[string]attemptWindow)}
 }
 
 // Routes 返回业务路由表；跨域中间件与附加路由由 main 统一装配。
@@ -54,6 +57,7 @@ func (h *Handler) Routes() *http.ServeMux {
 	mux.HandleFunc("POST /api/v1/quiz-attempts", h.auth(h.postAttempt))
 	mux.HandleFunc("GET /api/v1/wrong-questions", h.auth(h.listWrong))
 	mux.HandleFunc("DELETE /api/v1/wrong-questions/{lessonId}/{questionId}", h.auth(h.dismissWrong))
+	h.accountRoutes(mux)
 	return mux
 }
 
@@ -156,8 +160,8 @@ func (h *Handler) listWrong(w http.ResponseWriter, r *http.Request, uid string) 
 	// 关联本地目录，补全题目与知识点信息，前端可直接渲染
 	type enriched struct {
 		store.Wrong
-		LessonTitle string `json:"lessonTitle"`
-		Prompt      string `json:"prompt"`
+		LessonTitle string   `json:"lessonTitle"`
+		Prompt      string   `json:"prompt"`
 		Options     []string `json:"options"`
 		Answer      int      `json:"answer"`
 		Explain     string   `json:"explain"`
