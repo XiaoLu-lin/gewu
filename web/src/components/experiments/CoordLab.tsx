@@ -1,3 +1,4 @@
+import { useCanvasDrag } from '@/hooks/useCanvasDrag'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { snd } from '@/hooks/useSound'
 
@@ -109,7 +110,6 @@ export function CoordLab() {
   }, [draw])
 
   const onPointer = (e: React.PointerEvent<HTMLCanvasElement>) => {
-    if (e.buttons !== 1 && e.pointerType === 'mouse') return
     const rect = e.currentTarget.getBoundingClientRect()
     const unit = Math.min(rect.width, rect.height) / 12
     const gx = Math.round((e.clientX - rect.left - rect.width / 2) / unit * 2) / 2
@@ -122,6 +122,14 @@ export function CoordLab() {
     }
   }
 
+  const drag = useCanvasDrag(
+    (width, height) => {
+      const unit = Math.min(width, height) / 12
+      return [{ x: width / 2 + pos.x * unit, y: height / 2 - pos.y * unit }]
+    },
+    onPointer,
+  )
+
   return (
     <div>
       <div className="rounded-2xl border border-border bg-card p-2 shadow-sm">
@@ -129,8 +137,7 @@ export function CoordLab() {
           ref={canvasRef}
           className="h-[340px] w-full touch-none select-none"
           aria-label="坐标系对称实验"
-          onPointerDown={onPointer}
-          onPointerMove={onPointer}
+          {...drag}
         />
       </div>
       <div className="mt-3 flex flex-wrap items-center justify-center gap-2 text-[13px]">

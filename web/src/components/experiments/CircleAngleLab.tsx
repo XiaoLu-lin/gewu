@@ -1,3 +1,4 @@
+import { useCanvasDrag } from '@/hooks/useCanvasDrag'
 import { useEffect, useRef, useState } from 'react'
 import { snd } from '@/hooks/useSound'
 import { Slider } from '@/components/ui/slider'
@@ -115,7 +116,6 @@ export function CircleAngleLab({ demo = false }: { demo?: boolean }) {
   }, [halfArc, posA, central, inscribed])
 
   const onPointer = (e: React.PointerEvent<HTMLCanvasElement>) => {
-    if (e.buttons !== 1 && e.pointerType === 'mouse') return
     const rect = e.currentTarget.getBoundingClientRect()
     const cx = rect.width / 2
     const cy = rect.height / 2
@@ -127,6 +127,15 @@ export function CircleAngleLab({ demo = false }: { demo?: boolean }) {
     if (ang > lo - 2 && ang < hi + 2) ang = ang < 90 ? lo - 2 : hi + 2
     setPosA(Math.round(ang))
   }
+
+  const drag = useCanvasDrag(
+    (width, height) => {
+      const radius = Math.min(width, height) * 0.38
+      const radians = posA * Math.PI / 180
+      return [{ x: width / 2 + radius * Math.cos(radians), y: height / 2 - radius * Math.sin(radians) }]
+    },
+    onPointer,
+  )
 
   return (
     <div>
@@ -154,8 +163,7 @@ export function CircleAngleLab({ demo = false }: { demo?: boolean }) {
           ref={canvasRef}
           className="h-[320px] w-full touch-none select-none"
           aria-label="圆周角定理"
-          onPointerDown={onPointer}
-          onPointerMove={onPointer}
+          {...drag}
         />
       </div>
       <div className="mt-4 flex items-center gap-3 text-sm">

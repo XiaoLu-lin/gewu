@@ -218,6 +218,9 @@
   [role="button"] {
     touch-action: manipulation;
   }
+  :where(button:enabled, [role="button"]:not([aria-disabled="true"]):not(:disabled)) {
+    cursor: pointer;
+  }
   ::selection {
     background: rgba(86, 69, 212, 0.18);
   }

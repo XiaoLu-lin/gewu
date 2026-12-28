@@ -1,3 +1,4 @@
+import { useCanvasDrag } from '@/hooks/useCanvasDrag'
 import { useEffect, useRef, useState } from 'react'
 import { Slider } from '@/components/ui/slider'
 import { snd } from '@/hooks/useSound'
@@ -5,6 +6,12 @@ import { clamp, fmtNum, snap } from '@/lib/math'
 
 const LO = -6
 const HI = 6
+
+// Keep the handle inside the plotted y range even near the asymptote.
+function visibleX(x: number, k: number) {
+  const minimum = Math.ceil(Math.abs(k) / (HI / 2 - 0.2) * 2) / 2
+  return (x < 0 ? -1 : 1) * clamp(Math.abs(x), minimum, HI)
+}
 
 function cssVar(name: string, fallback: string): string {
   if (typeof window === 'undefined') return fallback
@@ -98,48 +105,33 @@ export function HyperbolaLab() {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const [k, setK] = useState(4)
   const [px, setPx] = useState(2)
-  const [dragging, setDragging] = useState(false)
 
   useEffect(() => {
     if (canvasRef.current) draw(canvasRef.current, k, px)
   }, [k, px])
 
-  useEffect(() => {
-    if (!dragging) return
-    const onMove = (e: PointerEvent) => {
-      const canvas = canvasRef.current
-      if (!canvas) return
-      const rect = canvas.getBoundingClientRect()
-      const raw = LO + ((e.clientX - rect.left) / rect.width) * (HI - LO)
-      const next = clamp(snap(raw === 0 ? 0.5 : raw, 0.5), LO, HI)
-      setPx((prev) => {
-        if (prev !== next) snd.scrub(Math.abs(next) + 1)
-        return next
-      })
-    }
-    const onUp = () => setDragging(false)
-    window.addEventListener('pointermove', onMove)
-    window.addEventListener('pointerup', onUp)
-    return () => {
-      window.removeEventListener('pointermove', onMove)
-      window.removeEventListener('pointerup', onUp)
-    }
-  }, [dragging])
+  const drag = useCanvasDrag(
+    (width, height) => [{ x: ((px - LO) / (HI - LO)) * width, y: height / 2 - (k / px / HI) * height }],
+    (event) => {
+      const { left, width } = event.currentTarget.getBoundingClientRect()
+      const raw = LO + ((event.clientX - left) / width) * (HI - LO)
+      const next = visibleX(snap(raw, 0.5), k)
+      if (next !== px) {
+        setPx(next)
+        snd.scrub(Math.abs(next) + 1)
+      }
+    },
+    snd.pick,
+  )
 
   return (
     <div>
       <div className="rounded-2xl border border-border bg-card p-2 shadow-sm">
         <canvas
           ref={canvasRef}
-          className="h-[300px] w-full cursor-grab touch-none select-none active:cursor-grabbing"
+          className="h-[300px] w-full touch-none select-none"
           aria-label="反比例函数双曲线"
-          onPointerDown={(e) => {
-            snd.pick()
-            setDragging(true)
-            const rect = e.currentTarget.getBoundingClientRect()
-            const raw = LO + ((e.clientX - rect.left) / rect.width) * (HI - LO)
-            setPx(clamp(snap(raw === 0 ? 0.5 : raw, 0.5), LO, HI))
-          }}
+          {...drag}
         />
       </div>
       <div className="mt-4 flex items-center gap-4">
@@ -152,6 +144,7 @@ export function HyperbolaLab() {
           onValueChange={([v]) => {
             const next = v === 0 ? 1 : v
             setK(next)
+            setPx((x) => visibleX(x, next))
             snd.tick()
           }}
           aria-label="比例系数 k"

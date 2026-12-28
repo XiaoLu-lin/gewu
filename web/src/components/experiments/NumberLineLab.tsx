@@ -1,3 +1,4 @@
+import { useCanvasDrag } from '@/hooks/useCanvasDrag'
 import { useEffect, useRef, useState } from 'react'
 import { fireConfetti } from '@/components/Confetti'
 import { snd } from '@/hooks/useSound'
@@ -132,7 +133,6 @@ interface NumberLineLabProps {
 export function NumberLineLab({ target = null }: NumberLineLabProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const [value, setValue] = useState(1.5)
-  const [dragging, setDragging] = useState(false)
   const [done, setDone] = useState(false)
   const valueRef = useRef(value)
   valueRef.current = value
@@ -143,22 +143,18 @@ export function NumberLineLab({ target = null }: NumberLineLabProps) {
     if (canvasRef.current) draw(canvasRef.current, value, target, done)
   }, [value, target, done])
 
-  useEffect(() => {
-    if (!dragging) return
-    const fromX = (clientX: number) => {
-      const canvas = canvasRef.current
-      if (!canvas) return
-      const rect = canvas.getBoundingClientRect()
-      const raw = LO + ((clientX - rect.left) / rect.width) * (HI - LO)
-      const next = clamp(snap(raw, 0.5), LO, HI)
-      setValue((prev) => {
-        if (Math.abs(prev - next) > 1e-6) snd.scrub(Math.abs(next) + 1)
-        return next
-      })
-    }
-    const onMove = (e: PointerEvent) => fromX(e.clientX)
-    const onUp = () => {
-      setDragging(false)
+  const drag = useCanvasDrag(
+    (width, height) => [{ x: ((value - LO) / (HI - LO)) * width, y: height / 2 + 14 }],
+    (event) => {
+      const { left, width } = event.currentTarget.getBoundingClientRect()
+      const next = clamp(snap(LO + ((event.clientX - left) / width) * (HI - LO), 0.5), LO, HI)
+      if (next === valueRef.current) return
+      valueRef.current = next
+      setValue(next)
+      snd.scrub(Math.abs(next) + 1)
+    },
+    snd.pick,
+    () => {
       if (target !== null && !doneRef.current && Math.abs(valueRef.current - target) < 1e-6) {
         setDone(true)
         snd.done()
@@ -168,30 +164,17 @@ export function NumberLineLab({ target = null }: NumberLineLabProps) {
       } else {
         snd.pick()
       }
-    }
-    // 用 window 级监听而非 setPointerCapture：指针移出画布也能继续拖与正确收尾
-    window.addEventListener('pointermove', onMove)
-    window.addEventListener('pointerup', onUp)
-    return () => {
-      window.removeEventListener('pointermove', onMove)
-      window.removeEventListener('pointerup', onUp)
-    }
-  }, [dragging, target])
+    },
+  )
 
   return (
     <div>
       <div className="rounded-2xl border border-border bg-card p-2 shadow-sm">
         <canvas
           ref={canvasRef}
-          className="h-[180px] w-full cursor-grab touch-none select-none active:cursor-grabbing"
+          className="h-[180px] w-full touch-none select-none"
           aria-label="可拖拽数轴"
-          onPointerDown={(e) => {
-            snd.pick()
-            setDragging(true)
-            const rect = e.currentTarget.getBoundingClientRect()
-            const next = clamp(snap(LO + ((e.clientX - rect.left) / rect.width) * (HI - LO), 0.5), LO, HI)
-            setValue(next)
-          }}
+          {...drag}
         />
       </div>
       <div className="mt-3 flex flex-wrap items-center gap-2 text-[13px]">

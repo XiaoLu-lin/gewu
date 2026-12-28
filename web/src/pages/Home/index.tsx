@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useMemo, useRef } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { ArrowRight, Flame, Search, X } from 'lucide-react'
 import { LessonCard } from './components/LessonCard'
@@ -18,6 +18,7 @@ const FEATURED_ICON = {
 
 export function Home() {
   const [params, setParams] = useSearchParams()
+  const searchRef = useRef<HTMLInputElement>(null)
   const query = params.get('q') ?? ''
   const grade = readGrade(params.get('grade'))
   const searching = query.trim().length > 0
@@ -51,6 +52,7 @@ export function Home() {
         <div className="relative mx-auto mt-5 max-w-xl">
           <Search className="absolute top-1/2 left-4 size-4 -translate-y-1/2 text-text-3" />
           <input
+            ref={searchRef}
             value={query}
             onChange={(e) => updateFilters(e.target.value, grade, true)}
             placeholder="搜知识点或公式，如：抛物线、判别式、a²−b²…"
@@ -59,7 +61,10 @@ export function Home() {
           />
           {searching && (
             <button
-              onClick={() => updateFilters('', grade, true)}
+              onClick={() => {
+                updateFilters('', grade, true)
+                searchRef.current?.focus()
+              }}
               className="absolute top-1/2 right-3 -translate-y-1/2 text-text-3 hover:text-gw-coral"
               aria-label="清空搜索"
             >
@@ -114,6 +119,17 @@ export function Home() {
           ) : (
             <div className="rounded-2xl border border-dashed border-border bg-card/50 px-6 py-12 text-center text-sm text-text-3">
               没有匹配的知识点——试试「函数」「面积」「概率」这类词。
+              <button
+                type="button"
+                className="mx-auto mt-4 block rounded-lg border border-border bg-card px-3 py-2 text-primary hover:border-primary"
+                onClick={() => {
+                  const next = new URLSearchParams(params)
+                  next.delete('grade')
+                  setParams(next, { replace: true, preventScrollReset: true })
+                }}
+              >
+                查看全部学段
+              </button>
             </div>
           )}
         </section>
@@ -164,9 +180,9 @@ export function Home() {
             const lessons = LESSONS.filter((l) => l.grade === g.id)
             return (
               <section key={g.id} id={`grade-${g.id}`} className="mb-10 scroll-mt-20">
-                <div className="mb-3 flex items-baseline gap-3">
+                <div className="mb-3 flex items-center gap-3">
                   <span
-                    className={`inline-block h-4 w-1.5 rounded-full ${
+                    className={`inline-block h-4 w-1.5 shrink-0 rounded-full ${
                       g.id === 'pri' ? 'bg-gw-coral' : g.id === 'hi' ? 'bg-gw-teal' : 'bg-primary'
                     }`}
                   />

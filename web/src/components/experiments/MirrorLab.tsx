@@ -1,3 +1,4 @@
+import { useCanvasDrag } from '@/hooks/useCanvasDrag'
 import { useEffect, useRef, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { snd } from '@/hooks/useSound'
@@ -20,7 +21,6 @@ const INIT: Pt[] = [
 export function MirrorLab() {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const [pts, setPts] = useState<Pt[]>(INIT)
-  const dragRef = useRef<number | null>(null)
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -135,6 +135,20 @@ export function MirrorLab() {
     }
   }
 
+  const drag = useCanvasDrag(
+    (width, height) => {
+      const unit = Math.min(width / 13, height / 9.5)
+      return pts.map((point) => ({ x: width / 2 + point.x * unit, y: height * 0.55 - point.y * unit }))
+    },
+    (event, index) => {
+      const point = toWorld(event)
+      setPts((prev) => prev.map((vertex, i) => i === index
+        ? { x: Math.max(-6, Math.min(-0.5, point.x)), y: Math.max(-3, Math.min(4.5, point.y)) }
+        : vertex))
+    },
+    snd.pick,
+  )
+
   return (
     <div>
       <div className="rounded-2xl border border-border bg-card p-2 shadow-sm">
@@ -142,32 +156,7 @@ export function MirrorLab() {
           ref={canvasRef}
           className="h-[320px] w-full touch-none select-none"
           aria-label="镜面对称实验"
-          onPointerDown={(e) => {
-            const p = toWorld(e)
-            let best = -1
-            let bd = 1
-            pts.forEach((q, i) => {
-              const d = Math.hypot(q.x - p.x, q.y - p.y)
-              if (d < bd) { bd = d; best = i }
-            })
-            if (best >= 0) {
-              dragRef.current = best
-              snd.pick()
-              e.currentTarget.setPointerCapture(e.pointerId)
-            }
-          }}
-          onPointerMove={(e) => {
-            if (dragRef.current === null) return
-            const p = toWorld(e)
-            setPts((prev) =>
-              prev.map((q, i) =>
-                i === dragRef.current
-                  ? { x: Math.max(-6, Math.min(-0.5, p.x)), y: Math.max(-3, Math.min(4.5, p.y)) }
-                  : q,
-              ),
-            )
-          }}
-          onPointerUp={() => (dragRef.current = null)}
+          {...drag}
         />
       </div>
       <div className="mt-3 flex flex-wrap items-center gap-2 text-[13px]">

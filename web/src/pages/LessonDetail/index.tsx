@@ -32,6 +32,10 @@ function LessonContent({ lesson }: { lesson: Lesson }) {
   const progress = lessonProgress(lesson, records[lesson.id])
   const related = relatedLessons(lesson)
 
+  function scrollToSection(id: string) {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
+
   function recordVisit(account: string) {
     setVisitError(false)
     return visitLesson(lesson.id, account).catch(() => setVisitError(true))
@@ -93,9 +97,9 @@ function LessonContent({ lesson }: { lesson: Lesson }) {
 
       {!demo && (
         <nav aria-label="课程章节" className="sticky top-14 z-20 mb-5 flex flex-wrap items-center gap-2 border-b border-border bg-background py-2">
-          <Button asChild variant="ghost" size="sm"><a href="#experiment">实验</a></Button>
-          {insight && <Button asChild variant="ghost" size="sm"><a href="#formulas">公式</a></Button>}
-          {quizzes.length > 0 && <Button asChild variant="ghost" size="sm"><a href="#quiz">小测</a></Button>}
+          <Button variant="ghost" size="sm" onClick={() => scrollToSection('experiment')}>实验</Button>
+          {insight && <Button variant="ghost" size="sm" onClick={() => scrollToSection('formulas')}>公式</Button>}
+          {quizzes.length > 0 && <Button variant="ghost" size="sm" onClick={() => scrollToSection('quiz')}>小测</Button>}
           <Button variant="soft" size="sm" className="ml-auto" onClick={toggleDemo}>开始演示</Button>
         </nav>
       )}
